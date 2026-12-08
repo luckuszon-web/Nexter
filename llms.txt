@@ -21,13 +21,6 @@ Sprog: dansk (da-DK). Område: hele Danmark. Kontakt: Kontakt@nexter.dk. Sidst o
 - SEO & SEM: Kommende ydelse (organisk synlighed og betalte søgeannoncer).
 - Vedligehold & support: Kommende ydelse som fast aftale efter de første 30 dages support.
 
-## Sådan foregår et forløb
-
-1. Samtale: Gratis samtale om virksomheden, målene og behovene.
-2. Design: Skræddersyet designforslag, som kunden godkender.
-3. Udvikling: Hjemmesiden bygges hurtigt, og kunden følger med og godkender undervejs.
-4. Go live: Siden går live, og Nexter støtter videre efter lancering.
-
 ## Integrationer
 
 Hjemmesiderne kan kobles til Meta Pixel, Klaviyo, Mailchimp, Google Analytics, Google Tag Manager og HubSpot.

@@ -19,7 +19,7 @@
   <meta name="twitter:title" content="Nexter | Hjemmesider til lokale virksomheder i Danmark" />
   <meta name="twitter:description" content="Dansk webbureau for lokale virksomheder. Skræddersyede hjemmesider, leveret på gennemsnitligt 5 dage." />
   <meta name="twitter:image" content="https://nexter.dk/screenshots/nikolaj-hoyer.jpg" />
-  <!-- Schema.org (GEO: entitet, tilbud, FAQ, proces, eksempler) -->
+  <!-- Schema.org (GEO: entitet, tilbud, FAQ, eksempler) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -205,38 +205,6 @@
         ]
       },
       {
-        "@type": "HowTo",
-        "@id": "https://nexter.dk/#proces",
-        "name": "Sådan får du en ny hjemmeside hos Nexter",
-        "totalTime": "P5D",
-        "step": [
-          {
-            "@type": "HowToStep",
-            "position": 1,
-            "name": "Samtale",
-            "text": "Gratis samtale om din virksomhed, dine mål og hvad du har brug for."
-          },
-          {
-            "@type": "HowToStep",
-            "position": 2,
-            "name": "Design",
-            "text": "Skræddersyet designforslag til din godkendelse."
-          },
-          {
-            "@type": "HowToStep",
-            "position": 3,
-            "name": "Udvikling",
-            "text": "Nexter bygger hurtigt, og du følger med og godkender undervejs."
-          },
-          {
-            "@type": "HowToStep",
-            "position": 4,
-            "name": "Go live",
-            "text": "Din side er live, og Nexter støtter dig fremover."
-          }
-        ]
-      },
-      {
         "@type": "ItemList",
         "@id": "https://nexter.dk/#eksempler",
         "name": "Udvalgte hjemmesider bygget af Nexter",
@@ -389,19 +357,6 @@
     .svc-card-text { font-size: 14px; color: var(--muted); line-height: 1.7; font-weight: 400; flex: 1; }
     .svc-card-link { font-size: 13px; font-weight: 600; color: var(--accent2); margin-top: 22px; }
 
-    /* PROCESS */
-    .process-section { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 96px 56px; }
-    .process-intro { max-width: 1200px; margin: 0 auto 48px; }
-    .process-intro .s-title { color: var(--text); margin-bottom: 16px; }
-    .process-intro p { font-size: 17px; color: var(--muted); font-weight: 400; line-height: 1.7; }
-    .p-icon-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
-    .p-icon-card { background: var(--bg); border: 1px solid var(--border); border-radius: 24px; padding: 28px; }
-    .p-icon-card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; }
-    .p-step-icon { width: 48px; height: 48px; border-radius: 14px; background: rgba(37,99,235,0.1); color: var(--accent2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .p-step-bignum { font-family: var(--font-head); font-size: 48px; font-weight: 800; opacity: 0.1; line-height: 1; color: var(--text); }
-    .p-title { font-family: var(--font-head); font-size: 17px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; color: var(--text); }
-    .p-text { font-size: 14px; color: var(--muted); line-height: 1.7; font-weight: 400; }
-
     /* AUDIENCE PHOTO */
     .aud-photo-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 48px; }
     .aud-photo-card { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4/5; }
@@ -484,10 +439,6 @@
       /* SERVICES */
       .svc-card-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
 
-      /* PROCESS */
-      .process-section { padding: 64px 20px; }
-      .p-icon-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
-      .p-step-bignum { font-size: 36px; }
 
       /* AUDIENCE */
       .aud-photo-grid { grid-template-columns: 1fr; gap: 16px; }
@@ -604,7 +555,6 @@
     @media (max-width: 600px) {
       .port-grid { grid-template-columns: 1fr; }
       .svc-card-grid { grid-template-columns: 1fr; }
-      .p-icon-grid { grid-template-columns: 1fr; }
       .about-actions .btn-primary, .about-actions .btn-secondary, .incl-actions .btn-primary, .incl-actions .btn-secondary { flex: 1 1 100%; text-align: center; }
     }
     @media (max-width: 500px) {
@@ -624,7 +574,6 @@
     <li><a href="#services">Ydelser</a></li>
     <li><a href="#integrations">Integrationer</a></li>
     <li><a href="#portfolio">Vores arbejde</a></li>
-    <li><a href="#process">Proces</a></li>
   </ul>
   <a href="beregn-pris.html" class="nav-btn">Beregn pris</a>
   <button class="hamburger" id="hamburger" aria-label="Åbn menu" aria-expanded="false" aria-controls="mobileMenu">
@@ -636,7 +585,6 @@
   <a href="#services" class="mob-link">Ydelser</a>
   <a href="#integrations" class="mob-link">Integrationer</a>
   <a href="#portfolio" class="mob-link">Vores arbejde</a>
-  <a href="#process" class="mob-link">Proces</a>
   <a href="beregn-pris.html" class="nav-btn">Beregn pris</a>
 </div>
 
@@ -870,55 +818,6 @@
           </div>
         </div>
       </a>
-    </div>
-  </div>
-</section>
-
-<section id="process" class="process-section" aria-labelledby="proces-title">
-  <div class="process-intro reveal-left">
-    <h2 class="s-title" id="proces-title">Fra idé til livesite</h2>
-    <p>Enkel, gennemsigtig og hurtig. Du ved altid hvad der sker.</p>
-  </div>
-  <div class="p-icon-grid" role="list">
-    <div class="p-icon-card reveal delay-1" role="listitem">
-      <div class="p-icon-card-top">
-        <div class="p-step-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        </div>
-        <div class="p-step-bignum">01</div>
-      </div>
-      <h3 class="p-title">Samtale</h3>
-      <p class="p-text">Gratis samtale om din virksomhed, dine mål og hvad du har brug for.</p>
-    </div>
-    <div class="p-icon-card reveal delay-2" role="listitem">
-      <div class="p-icon-card-top">
-        <div class="p-step-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-        </div>
-        <div class="p-step-bignum">02</div>
-      </div>
-      <h3 class="p-title">Design</h3>
-      <p class="p-text">Skræddersyet designforslag til din godkendelse.</p>
-    </div>
-    <div class="p-icon-card reveal delay-3" role="listitem">
-      <div class="p-icon-card-top">
-        <div class="p-step-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        </div>
-        <div class="p-step-bignum">03</div>
-      </div>
-      <h3 class="p-title">Udvikling</h3>
-      <p class="p-text">Vi bygger hurtigt. Du følger med og godkender undervejs.</p>
-    </div>
-    <div class="p-icon-card reveal delay-4" role="listitem">
-      <div class="p-icon-card-top">
-        <div class="p-step-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>
-        </div>
-        <div class="p-step-bignum">04</div>
-      </div>
-      <h3 class="p-title">Go live</h3>
-      <p class="p-text">Din side er live, og vi er klar til at støtte dig fremover.</p>
     </div>
   </div>
 </section>
