@@ -30,26 +30,29 @@
       '<div class="footer-top">' +
         '<div class="footer-brand">' +
           '<a href="./" class="logo">next<span class="logo-dot">er</span></a>' +
-          '<p class="footer-tagline">Professionelle hjemmesider til lokale virksomheder. Hurtigt, enkelt og effektivt.</p>' +
+          '<p class="footer-tagline">Dansk webbureau for lokale virksomheder. Skræddersyede hjemmesider, klar til Google og AI-søgning.</p>' +
         '</div>' +
         '<div class="footer-col"><h5>Ydelser</h5>' +
           '<a href="' + home + '#services">Webdesign &amp; udvikling</a>' +
           '<a href="' + home + '#services">Meta og email marketing</a>' +
           '<a href="' + home + '#services">SEO, SEM &amp; GEO</a>' +
-          '<a href="' + home + '#services">Vedligehold</a>' +
+          '<a href="' + home + '#services">Vedligehold &amp; support</a>' +
         '</div>' +
-        '<div class="footer-col"><h5>Virksomhed</h5>' +
+        '<div class="footer-col"><h5>Nexter</h5>' +
           '<a href="' + home + '#om-nexter">Om Nexter</a>' +
-          '<a href="beregn-pris.html">Beregn min pris</a>' +
+          '<a href="' + home + '#hvorfor-nexter">Hvorfor Nexter</a>' +
+          '<a href="' + home + '#portfolio">Vores arbejde</a>' +
           '<a href="' + home + '#faq">Ofte stillede spørgsmål</a>' +
         '</div>' +
         '<div class="footer-col"><h5>Kontakt</h5>' +
           '<a href="mailto:Kontakt@nexter.dk">Kontakt@nexter.dk</a>' +
+          '<a href="' + home + '#kontakt">Kontakt os</a>' +
+          '<a href="beregn-pris.html">Beregn din pris</a>' +
         '</div>' +
       '</div>' +
       '<div class="footer-bottom">' +
         '<span>© ' + new Date().getFullYear() + ' Nexter. Alle rettigheder forbeholdes.</span>' +
-        '<a href="privatlivspolitik.html">Privatlivspolitik · Cookies</a>' +
+        '<span class="footer-legal"><a href="privatlivspolitik.html">Privatlivspolitik · Cookies</a><a href="llms.txt">llms.txt</a></span>' +
       '</div>' +
     '</footer>';
 
