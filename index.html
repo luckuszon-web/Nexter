@@ -147,6 +147,22 @@
           },
           {
             "@type": "Question",
+            "name": "Hvordan adskiller Nexter sig fra et traditionelt webbureau?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nexter bygger hjemmesider fra bunden uden skabeloner og tunge systemer, optimerer til både Google (SEO) og AI-svar (GEO) med llms.txt og struktureret data, leverer på gennemsnitligt 5 dage og lader dig eje kode og design. Du betaler ikke et fast, dyrt beløb hvert år, hvis der ikke er ændringer på hjemmesiden."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hvad er llms.txt, og hvorfor har min hjemmeside brug for det?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "llms.txt er en lille tekstfil i hjemmesidens rod, der giver AI-modeller som ChatGPT, Gemini og Perplexity et kort overblik over, hvem du er, hvad du tilbyder, og hvilke sider der er vigtigst. Det gør det nemmere for AI at forstå og citere din virksomhed korrekt. Nexter opretter den sammen med struktureret data og tydelige svar, så din hjemmeside er klar til AI-søgning."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Ejer jeg selv min hjemmeside?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -311,6 +327,15 @@
     @keyframes floatBadge { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
 
 
+    /* HVORFOR NEXTER */
+    .why { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .why-title { font-family: var(--font-head); font-size: clamp(22px,2.2vw,28px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 14px; }
+    .why-them, .why-us { font-size: 16px; line-height: 1.7; max-width: 580px; }
+    .why-them { color: var(--muted); }
+    .why-us { margin-top: 8px; }
+    .why-them b, .why-us b { font-weight: 700; }
+    .why-us b { color: var(--accent2); }
+
     /* INTEGRATIONS */
     .int-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; max-width: 1200px; margin: 0 auto; }
     .int-check-list { display: flex; flex-direction: column; gap: 20px; margin-top: 32px; }
@@ -333,15 +358,15 @@
     .s-sub { max-width: 560px; }
 
     /* SERVICES */
-    .svc { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 72px; align-items: start; }
-    .svc-intro { position: sticky; top: 120px; }
-    .svc-list { list-style: none; border-top: 1px solid var(--border); }
-    .svc-item { padding: 40px 0; border-bottom: 1px solid var(--border); }
+    .split { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 72px; align-items: start; }
+    .split-intro { position: sticky; top: 120px; }
+    .rows { list-style: none; border-top: 1px solid var(--border); }
+    .row { padding: 40px 0; border-bottom: 1px solid var(--border); }
     .svc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
     .svc-name { font-family: var(--font-head); font-size: clamp(32px,3.6vw,50px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
     .svc-name span { font-weight: 400; color: var(--muted); }
     .svc-name b { font-weight: 800; transition: color 0.25s; }
-    .svc-item:hover .svc-name b { color: var(--accent2); }
+    .row:hover .svc-name b { color: var(--accent2); }
     .svc-kind { margin-top: 14px; font-size: 16px; font-weight: 700; }
     .svc-text { margin-top: 6px; font-size: 16px; line-height: 1.7; color: var(--muted); max-width: 520px; }
 
@@ -484,9 +509,9 @@
       .port-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
     }
     @media (max-width: 900px) {
-      .svc { grid-template-columns: 1fr; gap: 32px; }
-      .svc-intro { position: static; }
-      .svc-item { padding: 28px 0; }
+      .split { grid-template-columns: 1fr; gap: 32px; }
+      .split-intro { position: static; }
+      .row { padding: 28px 0; }
       #integrations, #portfolio, #inkluderet, .about { padding: 72px 20px; }
       .about-grid { grid-template-columns: 1fr; gap: 40px; }
       .facts-card { padding: 24px 22px; border-radius: 22px; }
@@ -571,39 +596,80 @@
 </section>
 
 <section id="services" aria-labelledby="svc-title">
-  <div class="wrap svc">
-    <div class="svc-intro reveal-left">
+  <div class="wrap split">
+    <div class="split-intro reveal-left">
       <h2 class="s-title" id="svc-title">Hvad vi tilbyder</h2>
       <p class="s-sub">Fra første søgning til tilbagevendende kunde. Ét team, ét ansvar.</p>
     </div>
-    <ul class="svc-list">
-      <li class="svc-item reveal delay-1">
+    <ul class="rows">
+      <li class="row reveal delay-1">
         <div class="svc-head">
           <h3 class="svc-name"><span>Bliv</span> <b>fundet</b></h3>
         </div>
         <p class="svc-kind">SEO, SEM &amp; GEO</p>
         <p class="svc-text">Vis dig på Google og i AI-svar fra ChatGPT, Gemini og Perplexity – med SEO, søgeannoncer og GEO.</p>
       </li>
-      <li class="svc-item reveal delay-2">
+      <li class="row reveal delay-2">
         <div class="svc-head">
           <h3 class="svc-name"><span>Bliv</span> <b>valgt</b></h3>
         </div>
         <p class="svc-kind">Webdesign &amp; udvikling</p>
         <p class="svc-text">Skræddersyet design, der afspejler din identitet og omdanner besøgende til betalende kunder.</p>
       </li>
-      <li class="svc-item reveal delay-3">
+      <li class="row reveal delay-3">
         <div class="svc-head">
           <h3 class="svc-name"><span>Bliv</span> <b>husket</b></h3>
         </div>
         <p class="svc-kind">Meta og email marketing</p>
         <p class="svc-text">Meta Pixel og Klaviyo følger op på dem, der har kigget forbi, så du kan målrette de rigtige kunder og øge salget.</p>
       </li>
-      <li class="svc-item reveal delay-4">
+      <li class="row reveal delay-4">
         <div class="svc-head">
           <h3 class="svc-name"><span>Bliv</span> <b>passet på</b></h3>
         </div>
         <p class="svc-kind">Vedligehold &amp; support</p>
         <p class="svc-text">Vi er din digitale partner også efter lancering. Opdateringer og support er inkluderet.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="hvorfor-nexter" class="why" aria-labelledby="why-title">
+  <div class="wrap split">
+    <div class="split-intro reveal-left">
+      <h2 class="s-title" id="why-title">Et moderne alternativ til det traditionelle webbureau</h2>
+      <p class="s-sub">Mange webbureauer bygger stadig på tunge systemer og gamle skabeloner, og sender en fast regning hvert år. Vi gør det anderledes.</p>
+    </div>
+    <ul class="rows">
+      <li class="row reveal delay-1">
+        <h3 class="why-title">Bygget fra bunden, ikke på en skabelon</h3>
+        <p class="why-them"><b>Mange bureauer</b> genbruger en skabelon eller et tungt system med plugins, der skal opdateres og kan blive en sikkerhedsrisiko.</p>
+        <p class="why-us"><b>Nexter</b> bygger din hjemmeside skræddersyet i ren, hurtig kode, så den både loader hurtigt og er nem at holde i gang.</p>
+      </li>
+      <li class="row reveal delay-2">
+        <h3 class="why-title">Klar til både Google og AI-svar</h3>
+        <p class="why-them"><b>Mange bureauer</b> stopper ved klassisk SEO, hvis de overhovedet tænker på søgning.</p>
+        <p class="why-us"><b>Nexter</b> bygger til Google (SEO) og til AI-svar fra ChatGPT, Gemini og Perplexity (GEO), fordi det er dér, flere og flere starter deres søgning.</p>
+      </li>
+      <li class="row reveal delay-3">
+        <h3 class="why-title">llms.txt og struktureret data</h3>
+        <p class="why-them"><b>Mange hjemmesider</b> er skrevet til mennesker alene, så AI må gætte, hvad virksomheden laver.</p>
+        <p class="why-us"><b>Nexter</b> tilføjer en llms.txt, en lille tekstfil der giver AI et kort, ærligt overblik over, hvem du er, hvad du tilbyder og hvilke sider der er vigtigst, samt struktureret data (schema.org) og tydelige svar, som AI kan citere korrekt.</p>
+      </li>
+      <li class="row reveal delay-4">
+        <h3 class="why-title">Ingen fast, dyr regning hvert år</h3>
+        <p class="why-them"><b>Mange bureauer</b> tager et fast og dyrt beløb hvert år for drift og vedligehold, uanset om der er sket noget på hjemmesiden.</p>
+        <p class="why-us"><b>Nexter</b> tager ikke et fast beløb hvert år, hvis der ikke er ændringer på hjemmesiden. Du betaler for arbejde, ikke for en aftale.</p>
+      </li>
+      <li class="row reveal delay-4">
+        <h3 class="why-title">Du ejer det hele</h3>
+        <p class="why-them"><b>Nogle bureauer</b> låser hjemmesiden til deres eget system, så den er svær at flytte.</p>
+        <p class="why-us"><b>Nexter</b> lader dig eje 100% af kode og design, når hjemmesiden er leveret og betalt.</p>
+      </li>
+      <li class="row reveal delay-4">
+        <h3 class="why-title">Leveret på dage, ikke måneder</h3>
+        <p class="why-them"><b>Lange projektforløb</b> med mange møder er ikke ualmindeligt.</p>
+        <p class="why-us"><b>Nexter</b> leverer på gennemsnitligt 5 dage, fordi vi arbejder direkte og uden unødige led.</p>
       </li>
     </ul>
   </div>
@@ -798,6 +864,14 @@
       <details class="qa-item" name="faq">
         <summary><h3>Hvad er inkluderet i en hjemmeside fra Nexter?</h3><span class="qa-icon" aria-hidden="true"></span></summary>
         <div class="qa-answer"><p>Skræddersyet design uden skabeloner, mobilvenlig og hurtig hjemmeside, SEO-optimering fra dag ét, kontaktformular med lead-funktion, opsætning af domæne og 30 dages support efter lancering.</p></div>
+      </details>
+      <details class="qa-item" name="faq">
+        <summary><h3>Hvordan adskiller Nexter sig fra et traditionelt webbureau?</h3><span class="qa-icon" aria-hidden="true"></span></summary>
+        <div class="qa-answer"><p>Nexter bygger hjemmesider fra bunden uden skabeloner og tunge systemer, optimerer til både Google (SEO) og AI-svar (GEO) med llms.txt og struktureret data, leverer på gennemsnitligt 5 dage og lader dig eje kode og design. Du betaler ikke et fast, dyrt beløb hvert år, hvis der ikke er ændringer på hjemmesiden.</p></div>
+      </details>
+      <details class="qa-item" name="faq">
+        <summary><h3>Hvad er llms.txt, og hvorfor har min hjemmeside brug for det?</h3><span class="qa-icon" aria-hidden="true"></span></summary>
+        <div class="qa-answer"><p>llms.txt er en lille tekstfil i hjemmesidens rod, der giver AI-modeller som ChatGPT, Gemini og Perplexity et kort overblik over, hvem du er, hvad du tilbyder, og hvilke sider der er vigtigst. Det gør det nemmere for AI at forstå og citere din virksomhed korrekt. Nexter opretter den sammen med struktureret data og tydelige svar, så din hjemmeside er klar til AI-søgning.</p></div>
       </details>
       <details class="qa-item" name="faq">
         <summary><h3>Ejer jeg selv min hjemmeside?</h3><span class="qa-icon" aria-hidden="true"></span></summary>

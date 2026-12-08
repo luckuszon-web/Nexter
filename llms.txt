@@ -14,6 +14,15 @@ Sprog: dansk (da-DK). Område: hele Danmark. Kontakt: Kontakt@nexter.dk. Sidst o
 - Design: Skræddersyet fra bunden, ingen skabeloner. Designforslag godkendes af kunden inden færdiggørelse.
 - Svartid: Uforpligtende samtale, og svar inden for 24 timer.
 
+## Hvorfor Nexter frem for et traditionelt webbureau
+
+- Bygget fra bunden: Ingen skabeloner og ingen tunge systemer med plugins. Skræddersyet design i ren, hurtig kode.
+- Klar til både Google og AI-svar: Optimering til SEO og GEO (Generative Engine Optimization), så virksomheden kan findes i søgning og citeres i svar fra ChatGPT, Gemini og Perplexity.
+- llms.txt og struktureret data: En llms.txt (denne type fil), schema.org-markup og tydelige svar gør det nemmere for AI at forstå, hvem virksomheden er.
+- Ingen fast, dyr årlig regning: Der betales ikke et fast beløb hvert år, hvis der ikke er ændringer på hjemmesiden. Der betales for arbejde, ikke for en aftale.
+- Ejerskab: Kunden ejer 100% af kode og design.
+- Hurtig levering: Gennemsnitligt 5 dage.
+
 ## Ydelser
 
 - Webdesign & udvikling: Skræddersyet, mobilvenlig og hurtig hjemmeside med SEO-optimering fra dag ét, kontaktformular med lead-funktion, opsætning af domæne og 30 dages support efter lancering.
