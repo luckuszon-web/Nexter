@@ -316,14 +316,6 @@
     .hero-proof-text { font-size: 12px; color: var(--muted); }
     @keyframes floatBadge { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
 
-    /* STATS */
-    .stats-bar { padding: 0; display: flex; background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden; width: 100%; }
-    .stat-item { flex: 1; padding: 40px 24px; position: relative; overflow: hidden; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .stat-item:not(:last-child) { border-right: 1px solid var(--border); }
-    .stat-item::before { display: none; }
-    .stat-number { font-family: var(--font-head); font-size: clamp(22px,2.5vw,36px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: var(--accent); white-space: nowrap; }
-    .stat-label { font-size: 13px; color: var(--muted); margin-top: 8px; font-weight: 400; text-align: center; line-height: 1.4; }
-
 
     /* INTEGRATIONS */
     .int-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; max-width: 1200px; margin: 0 auto; }
@@ -416,7 +408,7 @@
     @media (max-width: 900px) {
       /* OVERFLOW FIX */
       *, *::before, *::after { max-width: 100%; }
-      section, .stats-bar, footer { width: 100%; overflow-x: hidden; }
+      section, footer { width: 100%; overflow-x: hidden; }
       .cta-section { width: calc(100% - 24px); overflow-x: hidden; }
 
       /* HERO */
@@ -429,12 +421,6 @@
 
       /* SECTIONS */
       section { padding: 72px 20px; }
-
-      /* STATS */
-      .stats-bar { padding: 0; flex-wrap: wrap; }
-      .stat-item { flex: none; width: 50%; padding: 28px 16px; }
-      .stat-number { font-size: clamp(20px, 6vw, 30px); white-space: normal; }
-      .stat-label { font-size: 12px; }
 
       /* SERVICES */
       .svc-card-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -468,7 +454,6 @@
 
     @media (max-width: 500px) {
       .hero-title, .s-title, .cta-title { overflow-wrap: break-word; }
-      .stat-item { width: 50%; }
     }
 
     /* ===== GEO-sektioner, layout og finpudsning ===== */
@@ -624,13 +609,6 @@
     </div>
   </div>
 </section>
-
-<div class="stats-bar">
-  <div class="stat-item reveal delay-1"><div class="stat-number">+50</div><div class="stat-label">Hjemmesider leveret</div></div>
-  <div class="stat-item reveal delay-2"><div class="stat-number">5 dage</div><div class="stat-label">Gennemsnitlig leveringstid</div></div>
-  <div class="stat-item reveal delay-3"><div class="stat-number">100%</div><div class="stat-label">Tilfredse kunder</div></div>
-  <div class="stat-item reveal delay-4"><div class="stat-number">24/7</div><div class="stat-label">Dansk support</div></div>
-</div>
 
 
 <section id="om-nexter" class="about" aria-labelledby="om-title">
