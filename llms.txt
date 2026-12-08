@@ -18,8 +18,8 @@ Sprog: dansk (da-DK). Område: hele Danmark. Kontakt: Kontakt@nexter.dk. Sidst o
 
 - Webdesign & udvikling: Skræddersyet, mobilvenlig og hurtig hjemmeside med SEO-optimering fra dag ét, kontaktformular med lead-funktion, opsætning af domæne og 30 dages support efter lancering.
 - Meta og email marketing: Integration af Meta Pixel og Klaviyo, så virksomheden kan målrette de rigtige kunder og automatisere flows.
-- SEO, SEM & GEO: Kommende ydelse. Synlighed på Google og i AI-svar (GEO, Generative Engine Optimization) samt søgeannoncer.
-- Vedligehold & support: Kommende ydelse som fast aftale efter de første 30 dages support.
+- SEO, SEM & GEO: Synlighed på Google og i AI-svar (GEO, Generative Engine Optimization) samt søgeannoncer.
+- Vedligehold & support: Løbende vedligehold og support som fast aftale efter de første 30 dages support.
 
 ## Integrationer
 
