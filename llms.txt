@@ -16,8 +16,8 @@ Sprog: dansk (da-DK). Område: hele Danmark. Kontakt: Kontakt@nexter.dk. Sidst o
 
 ## Ydelser
 
-- [Webdesign & udvikling](https://nexter.dk/webdesign.html): Skræddersyet, mobilvenlig og hurtig hjemmeside med SEO-optimering fra dag ét, kontaktformular med lead-funktion, opsætning af domæne og 30 dages support efter lancering.
-- [Meta og email marketing](https://nexter.dk/meta-email-marketing.html): Integration af Meta Pixel og Klaviyo, så virksomheden kan målrette de rigtige kunder og automatisere flows.
+- Webdesign & udvikling: Skræddersyet, mobilvenlig og hurtig hjemmeside med SEO-optimering fra dag ét, kontaktformular med lead-funktion, opsætning af domæne og 30 dages support efter lancering.
+- Meta og email marketing: Integration af Meta Pixel og Klaviyo, så virksomheden kan målrette de rigtige kunder og automatisere flows.
 - SEO, SEM & GEO: Kommende ydelse. Synlighed på Google og i AI-svar (GEO, Generative Engine Optimization) samt søgeannoncer.
 - Vedligehold & support: Kommende ydelse som fast aftale efter de første 30 dages support.
 
@@ -28,7 +28,7 @@ Hjemmesiderne kan kobles til Meta Pixel, Klaviyo, Google Analytics, Google Tag M
 ## Eksempler på leverede hjemmesider
 
 - [Nikolaj Høyer](https://luckuszon-web.github.io/NikolajHoyer/): Tømrermester i Nordsjælland.
-- [Charlotte Kuszon](https://akupunktoeren.com/): Akupunktør i Rungsted Kyst.
+- [Akupunktoeren.com](https://akupunktoeren.com/): Akupunktør i Rungsted Kyst.
 - [Boisen Erhverv](https://www.boisen-erhverv.dk/): Erhvervsejendomme i Nordsjælland.
 - [Nadja Kuszon](https://nadjakuszon.dk/): Astrolog med personlig horoskoptydning online.
 

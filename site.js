@@ -1,0 +1,90 @@
+/* Fælles menu, mobilmenu og footer for alle sider. Rediger links her, ét sted. */
+(function () {
+  var onHome = /(^\/$|\/index\.html$)/.test(location.pathname);
+  var home = onHome ? '' : 'index.html';
+
+  var links = [
+    ['Ydelser', home + '#services'],
+    ['Integrationer', home + '#integrations'],
+    ['Vores arbejde', home + '#portfolio']
+  ];
+
+  var navHTML =
+    '<nav id="nav" aria-label="Hovednavigation">' +
+      '<a href="./" class="logo">next<span class="logo-dot">er</span></a>' +
+      '<ul class="nav-links">' +
+        links.map(function (l) { return '<li><a href="' + l[1] + '">' + l[0] + '</a></li>'; }).join('') +
+      '</ul>' +
+      '<a href="beregn-pris.html" class="nav-btn">Beregn pris</a>' +
+      '<button class="hamburger" id="hamburger" aria-label="Åbn menu" aria-expanded="false" aria-controls="mobileMenu">' +
+        '<span></span><span></span><span></span>' +
+      '</button>' +
+    '</nav>' +
+    '<div class="mobile-menu" id="mobileMenu">' +
+      links.map(function (l) { return '<a href="' + l[1] + '" class="mob-link">' + l[0] + '</a>'; }).join('') +
+      '<a href="beregn-pris.html" class="nav-btn">Beregn pris</a>' +
+    '</div>';
+
+  var footerHTML =
+    '<footer>' +
+      '<div class="footer-top">' +
+        '<div class="footer-brand">' +
+          '<a href="./" class="logo">next<span class="logo-dot">er</span></a>' +
+          '<p class="footer-tagline">Professionelle hjemmesider til lokale virksomheder. Hurtigt, enkelt og effektivt.</p>' +
+        '</div>' +
+        '<div class="footer-col"><h5>Ydelser</h5>' +
+          '<a href="' + home + '#services">Webdesign &amp; udvikling</a>' +
+          '<a href="' + home + '#services">Meta og email marketing</a>' +
+          '<a href="' + home + '#services">SEO, SEM &amp; GEO</a>' +
+          '<a href="' + home + '#services">Vedligehold</a>' +
+        '</div>' +
+        '<div class="footer-col"><h5>Virksomhed</h5>' +
+          '<a href="' + home + '#om-nexter">Om Nexter</a>' +
+          '<a href="beregn-pris.html">Beregn min pris</a>' +
+          '<a href="' + home + '#faq">Ofte stillede spørgsmål</a>' +
+        '</div>' +
+        '<div class="footer-col"><h5>Kontakt</h5>' +
+          '<a href="mailto:Kontakt@nexter.dk">Kontakt@nexter.dk</a>' +
+        '</div>' +
+      '</div>' +
+      '<div class="footer-bottom">' +
+        '<span>© ' + new Date().getFullYear() + ' Nexter. Alle rettigheder forbeholdes.</span>' +
+        '<a href="privatlivspolitik.html">Privatlivspolitik · Cookies</a>' +
+      '</div>' +
+    '</footer>';
+
+  // Menuen indsættes synkront, hvor scriptet står (øverst i <body>), så der ikke er flimmer.
+  document.currentScript.insertAdjacentHTML('beforebegin', navHTML);
+
+  function init() {
+    document.body.insertAdjacentHTML('beforeend', footerHTML);
+
+    var nav = document.getElementById('nav');
+    var burger = document.getElementById('hamburger');
+    var menu = document.getElementById('mobileMenu');
+
+    function setMenu(open) {
+      menu.classList.toggle('open', open);
+      burger.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    burger.addEventListener('click', function () { setMenu(!menu.classList.contains('open')); });
+    menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+    function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 60); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(function (el) { io.observe(el); });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

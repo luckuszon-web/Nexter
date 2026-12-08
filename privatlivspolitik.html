@@ -6,178 +6,45 @@
   <title>Privatlivspolitik | Nexter</title>
   <meta name="description" content="Læs Nexters privatlivspolitik: hvordan vi indsamler, bruger og beskytter dine personoplysninger og cookies på nexter.dk." />
   <link rel="canonical" href="https://nexter.dk/privatlivspolitik.html" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&display=swap" />
+  <link rel="stylesheet" href="style.css" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: #f8fafc;
-      color: #1e293b;
-      line-height: 1.75;
-      font-size: 16px;
-    }
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 60px 32px 100px;
-    }
-    header {
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 32px;
-      margin-bottom: 48px;
-    }
-    .logo {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      margin-bottom: 24px;
-    }
-    .logo .next { color: #1e293b; }
-    .logo .er   { color: #1e6eff; }
-    h1 {
-      font-size: 2rem;
-      font-weight: 800;
-      color: #0f172a;
-      margin-bottom: 8px;
-      line-height: 1.2;
-    }
-    .meta {
-      font-size: 14px;
-      color: #64748b;
-      margin-top: 8px;
-    }
-    .intro-box {
-      background: #eff6ff;
-      border-left: 4px solid #1e6eff;
-      border-radius: 0 8px 8px 0;
-      padding: 18px 22px;
-      margin-bottom: 48px;
-      font-size: 15px;
-      color: #1e40af;
-    }
-    section {
-      margin-bottom: 44px;
-    }
-    h2 {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid #e2e8f0;
-      counter-increment: section;
-    }
-    h2::before {
-      content: counter(section) ". ";
-      color: #1e6eff;
-    }
-    body { counter-reset: section; }
-    p {
-      margin-bottom: 12px;
-      color: #334155;
-    }
-    ul {
-      list-style: none;
-      margin: 10px 0 14px 0;
-    }
-    ul li {
-      padding: 5px 0 5px 22px;
-      position: relative;
-      color: #334155;
-    }
-    ul li::before {
-      content: "→";
-      position: absolute;
-      left: 0;
-      color: #1e6eff;
-      font-weight: 700;
-      font-size: 13px;
-      top: 6px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 14px 0;
-      font-size: 15px;
-    }
-    th {
-      background: #f1f5f9;
-      text-align: left;
-      padding: 10px 14px;
-      font-weight: 600;
-      color: #0f172a;
-      border: 1px solid #e2e8f0;
-    }
-    td {
-      padding: 10px 14px;
-      border: 1px solid #e2e8f0;
-      color: #334155;
-      vertical-align: top;
-    }
-    tr:nth-child(even) td { background: #f8fafc; }
-    a {
-      color: #1e6eff;
-      text-decoration: none;
-    }
-    a:hover { text-decoration: underline; }
-    .rights-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin: 14px 0;
-    }
-    .right-card {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 14px 16px;
-    }
-    .right-card strong {
-      display: block;
-      color: #0f172a;
-      font-size: 14px;
-      margin-bottom: 4px;
-    }
-    .right-card span {
-      font-size: 13px;
-      color: #64748b;
-    }
-    .contact-box {
-      background: #fff;
-      color: #1e293b;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 28px 32px;
-      margin-top: 48px;
-    }
-    .contact-box h3 {
-      font-size: 1.1rem;
-      color: #0f172a;
-      margin-bottom: 12px;
-    }
-    .contact-box p { color: #64748b; margin-bottom: 6px; }
-    .contact-box a { color: #1e40af; }
-    footer {
-      margin-top: 60px;
-      padding-top: 24px;
-      border-top: 1px solid #e2e8f0;
-      font-size: 13px;
-      color: #94a3b8;
-      text-align: center;
-    }
-    @media (max-width: 600px) {
-      .rights-grid { grid-template-columns: 1fr; }
-      .container { padding: 40px 20px 60px; }
-      h1 { font-size: 1.6rem; }
-    }
+    .legal { max-width: 820px; margin: 0 auto; padding: 150px 56px 100px; counter-reset: section; font-size: 16px; line-height: 1.75; }
+    .legal h1 { font-family: var(--font-head); font-size: clamp(32px,4vw,48px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 8px; }
+    .legal .meta { font-size: 14px; color: var(--muted); margin-bottom: 40px; }
+    .legal .intro-box { background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 22px 26px; margin-bottom: 48px; font-size: 15px; line-height: 1.7; }
+    .legal section { margin-bottom: 44px; }
+    .legal h2 { font-family: var(--font-head); font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); counter-increment: section; }
+    .legal h2::before { content: counter(section) ". "; color: var(--accent2); }
+    .legal p { margin-bottom: 12px; color: #334155; }
+    .legal ul { list-style: none; margin: 10px 0 14px; }
+    .legal li { padding: 5px 0 5px 22px; position: relative; color: #334155; }
+    .legal li::before { content: "→"; position: absolute; left: 0; top: 6px; color: var(--accent2); font-weight: 700; font-size: 13px; }
+    .legal table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
+    .legal th { background: var(--surface2); text-align: left; padding: 10px 14px; font-weight: 600; border: 1px solid var(--border); }
+    .legal td { padding: 10px 14px; border: 1px solid var(--border); color: #334155; vertical-align: top; }
+    .legal a { color: var(--accent2); text-decoration: none; }
+    .legal a:hover { text-decoration: underline; }
+    .rights-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+    .right-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; }
+    .right-card strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .right-card span { font-size: 13px; color: var(--muted); }
+    .contact-box { background: #fff; border: 1px solid var(--border); border-radius: 24px; padding: 28px 32px; margin-top: 48px; }
+    .contact-box h3 { font-family: var(--font-head); font-size: 1.1rem; margin-bottom: 12px; }
+    .contact-box p { margin-bottom: 6px; }
+    @media (max-width: 900px) { .legal { padding: 118px 20px 72px; } }
+    @media (max-width: 600px) { .rights-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-<div class="container">
-  <header>
-    <div class="logo"><a href="/" style="text-decoration:none;"><span class="next">next</span><span class="er">er</span></a></div>
-    <h1>Privatlivspolitik</h1>
-    <p class="meta">Sidst opdateret: 11. marts 2026 &nbsp;·&nbsp; Version 1.0</p>
-  </header>
+<script src="site.js"></script>
+
+<main id="main" class="legal">
+  <h1>Privatlivspolitik</h1>
+  <p class="meta">Sidst opdateret: 11. marts 2026 &nbsp;·&nbsp; Version 1.0</p>
   <div class="intro-box">
     Hos Nexter tager vi beskyttelsen af dine personoplysninger alvorligt. Denne politik beskriver, hvordan vi indsamler, anvender og beskytter dine oplysninger i overensstemmelse med EU's Databeskyttelsesforordning (GDPR) og den danske databeskyttelseslov.
   </div>
@@ -336,13 +203,10 @@
   <div class="contact-box">
     <h3>Kontakt os</h3>
     <p>Har du spørgsmål til vores behandling af personoplysninger, eller ønsker du at udøve dine rettigheder?</p>
-    <p style="margin-top:12px;">📧 Kontakt os via formularen på <a href="https://nexter.dk">nexter.dk</a></p>
-    <p>🌐 <a href="https://nexter.dk">nexter.dk</a></p>
+    <p style="margin-top:12px;">Kontakt os via formularen på <a href="https://nexter.dk">nexter.dk</a></p>
+    <p><a href="https://nexter.dk">nexter.dk</a></p>
     <p style="margin-top: 12px; font-size: 13px; color: #64748b;">Vi bestræber os på at besvare alle henvendelser inden for 5 hverdage.</p>
   </div>
-  <footer>
-    &copy; 2026 Nexter &nbsp;·&nbsp; <a href="https://nexter.dk">nexter.dk</a> &nbsp;·&nbsp; Privatlivspolitik v1.0
-  </footer>
-</div>
+</main>
 </body>
 </html>
