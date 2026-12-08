@@ -279,6 +279,19 @@
                 "@id": "https://nexter.dk/#business"
               }
             }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "WebSite",
+              "name": "Nadja Kuszon",
+              "url": "https://nadjakuszon.dk/",
+              "description": "Hjemmeside for astrolog med personlig horoskoptydning online",
+              "creator": {
+                "@id": "https://nexter.dk/#business"
+              }
+            }
           }
         ]
       }
@@ -534,11 +547,11 @@
 
     /* Portfolio */
     .work-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 48px; }
-    .port-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .port-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
     .work-link { display: block; text-decoration: none; color: inherit; }
     .work-frame { border-radius: 24px; overflow: hidden; border: 1px solid var(--border); background: #fff; box-shadow: 0 20px 50px -20px rgba(30,64,175,0.14); transition: transform 0.3s, box-shadow 0.3s; }
     .work-link:hover .work-frame, .work-link:focus-visible .work-frame { transform: translateY(-6px); box-shadow: 0 28px 60px -20px rgba(30,64,175,0.28); }
-    .work-shot { aspect-ratio: 4/3; overflow: hidden; }
+    .work-shot { aspect-ratio: 5/3; overflow: hidden; }
     .work-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform 0.7s ease; }
     .work-link:hover .work-shot img { transform: scale(1.04); }
     .work-meta { margin-top: 20px; }
@@ -547,6 +560,7 @@
     .work-arrow { color: var(--accent2); font-size: 18px; transition: transform 0.2s; }
     .work-link:hover .work-arrow { transform: translateX(4px); }
     .port-tag { color: var(--muted); }
+    .work-meta .port-tag { letter-spacing: 0.08em; }
 
     /* Pris */
     .incl-note { margin-top: 14px; font-size: 15px; color: var(--muted); line-height: 1.6; max-width: 320px; }
@@ -570,6 +584,9 @@
     .qa-answer { padding: 0 26px 24px; font-size: 15px; line-height: 1.75; color: var(--muted); max-width: 70ch; }
     .qa-answer a { color: var(--accent2); font-weight: 600; }
 
+    @media (max-width: 1100px) {
+      .port-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+    }
     @media (max-width: 900px) {
       #integrations, #portfolio, #inkluderet, .about, .faq-section { padding: 72px 20px; }
       .about-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -838,6 +855,19 @@
           <div class="port-tag">Erhvervsejendomme · Nordsjælland</div>
           <div class="work-meta-row">
             <h3 class="port-name">Boisen Erhverv</h3>
+            <span class="work-arrow" aria-hidden="true">→</span>
+          </div>
+        </div>
+      </a>
+      <a href="https://nadjakuszon.dk/" target="_blank" rel="noopener" class="work-link reveal delay-2">
+        <div class="work-frame">
+          <div class="port-chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="work-shot"><img src="screenshots/nadjakuszon.jpg" alt="Hjemmeside bygget til Nadja Kuszon, astrolog med personlig horoskoptydning online" loading="lazy" decoding="async" width="1280" height="768"></div>
+        </div>
+        <div class="work-meta">
+          <div class="port-tag">Astrolog · Online</div>
+          <div class="work-meta-row">
+            <h3 class="port-name">Nadja Kuszon</h3>
             <span class="work-arrow" aria-hidden="true">→</span>
           </div>
         </div>
