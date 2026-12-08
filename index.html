@@ -837,17 +837,26 @@
   </div>
 </section>
 
-<div class="cta-section reveal" id="kontakt">
-  <div class="cta-content">
-    <h2 class="cta-title">Klar til din næste hjemmeside?</h2>
-    <p class="cta-sub">Uforpligtende samtale. Svar inden for 24 timer.</p>
+<section class="cta" id="kontakt" aria-labelledby="cta-title">
+  <div class="wrap cta-grid">
+    <div class="cta-main reveal-left">
+      <h2 class="cta-title" id="cta-title">Klar til din næste hjemmeside?</h2>
+      <p class="cta-sub">Uforpligtende samtale. Svar inden for 24 timer.</p>
+      <a href="beregn-pris.html" class="btn-primary">Beregn min pris →</a>
+    </div>
+    <div class="cta-side reveal-right">
+      <p class="cta-side-title">Foretrækker du at tale med os?</p>
+      <a href="mailto:Kontakt@nexter.dk" class="cta-row">
+        <span><strong>Skriv til os</strong><small>Kontakt@nexter.dk</small></span>
+        <span class="cta-arrow" aria-hidden="true">→</span>
+      </a>
+      <button type="button" class="cta-row" onclick="document.getElementById('leadModal').classList.add('open')">
+        <span><strong>Bliv ringet op</strong><small>Vi ringer dig op inden for 24 timer</small></span>
+        <span class="cta-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
   </div>
-  <div class="cta-actions">
-    <a href="beregn-pris.html" class="btn-white">Beregn min pris →</a>
-    <a href="mailto:Kontakt@nexter.dk" class="btn-white-outline">Skriv til os</a>
-    <button class="btn-white-outline" onclick="document.getElementById('leadModal').classList.add('open')">Bliv ringet op</button>
-  </div>
-</div>
+</section>
 
 </main>
 
