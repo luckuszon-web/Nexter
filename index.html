@@ -76,7 +76,7 @@
                 "@type": "Service",
                 "name": "Meta og email marketing",
                 "url": "https://nexter.dk/meta-email-marketing.html",
-                "description": "Integration af Meta Pixel, Klaviyo og Mailchimp så virksomheden kan målrette og automatisere sin markedsføring."
+                "description": "Integration af Meta Pixel og Klaviyo så virksomheden kan målrette og automatisere sin markedsføring."
               }
             },
             {
@@ -183,7 +183,7 @@
             "name": "Hvilke marketingværktøjer kan hjemmesiden kobles til?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Hjemmesiden kan kobles til Meta Pixel, Klaviyo, Mailchimp, Google Analytics, Google Tag Manager og HubSpot, så du kan indsamle e-mails, spore konverteringer og optimere dine annoncer."
+              "text": "Hjemmesiden kan kobles til Meta Pixel, Klaviyo, Google Analytics, Google Tag Manager og Google Ads, så du kan indsamle e-mails, spore konverteringer og optimere dine annoncer."
             }
           },
           {
@@ -324,9 +324,10 @@
     .int-check-icon { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #1e40af, #3b82f6); color: white; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
     .int-check-title { font-family: var(--font-head); font-size: 15px; font-weight: 700; margin-bottom: 3px; }
     .int-check-text { font-size: 14px; color: var(--muted); line-height: 1.6; font-weight: 400; }
-    .int-tool-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; padding-bottom: 24px; }
+    .int-tool-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; padding-bottom: 24px; max-width: 460px; margin-left: auto; }
     .int-tool-card { background: white; border-radius: 20px; padding: 20px 14px; text-align: center; font-size: 12px; font-weight: 700; box-shadow: 0 20px 50px -20px rgba(30,64,175,0.15); display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    .int-tool-card:nth-child(3n+2) { transform: translateY(24px); }
+    .int-tool-card { padding-top: 28px; padding-bottom: 28px; }
+    .int-tool-card:nth-child(even) { transform: translateY(24px); }
     .int-tool-letter { width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #1e40af, #3b82f6); color: white; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
     .int-marquee-wrap { overflow: hidden; margin-top: 72px; }
     .int-marquee { display: flex; gap: 48px; white-space: nowrap; animation: marquee 28s linear infinite; width: max-content; }
@@ -446,9 +447,9 @@
 
       /* INTEGRATIONS */
       .int-grid { grid-template-columns: 1fr !important; gap: 48px !important; }
-      .int-tool-card:nth-child(3n+2) { transform: none; }
+      .int-tool-card:nth-child(even) { transform: none; }
       .int-marquee-wrap { margin-top: 48px; }
-      .int-tool-grid { grid-template-columns: repeat(3,1fr); gap: 10px; }
+      .int-tool-grid { gap: 12px; margin: 0 auto; padding-bottom: 0; }
 
     }
 
@@ -697,7 +698,7 @@
           <div class="int-check-icon">✓</div>
           <div>
             <div class="int-check-title">Email markedsføring</div>
-            <p class="int-check-text">Indsaml e-mails og automatisér flows med Klaviyo, Mailchimp m.fl.</p>
+            <p class="int-check-text">Indsaml e-mails og automatisér flows med Klaviyo.</p>
           </div>
         </div>
         <div class="int-check-item">
@@ -710,8 +711,8 @@
         <div class="int-check-item">
           <div class="int-check-icon">✓</div>
           <div>
-            <div class="int-check-title">Og meget mere</div>
-            <p class="int-check-text">Google Analytics, Tag Manager, HubSpot – det din virksomhed har brug for.</p>
+            <div class="int-check-title">Google</div>
+            <p class="int-check-text">Google Analytics, Tag Manager og Google Ads – mål og optimér det, der virker.</p>
           </div>
         </div>
       </div>
@@ -720,16 +721,14 @@
       <div class="int-tool-grid">
         <div class="int-tool-card"><div class="int-tool-letter">K</div>Klaviyo</div>
         <div class="int-tool-card"><div class="int-tool-letter">M</div>Meta Pixel</div>
-        <div class="int-tool-card"><div class="int-tool-letter">M</div>Mailchimp</div>
         <div class="int-tool-card"><div class="int-tool-letter">G</div>Google Analytics</div>
-        <div class="int-tool-card"><div class="int-tool-letter">T</div>Tag Manager</div>
-        <div class="int-tool-card"><div class="int-tool-letter">H</div>HubSpot</div>
+        <div class="int-tool-card"><div class="int-tool-letter">G</div>Google Ads</div>
       </div>
     </div>
   </div>
   <div class="int-marquee-wrap" aria-hidden="true">
     <div class="int-marquee">
-      <span>Klaviyo ✦</span><span>Meta Pixel ✦</span><span>Mailchimp ✦</span><span>Google Analytics ✦</span><span>Tag Manager ✦</span><span>HubSpot ✦</span><span>Shopify ✦</span><span>Google Ads ✦</span><span>Klaviyo ✦</span><span>Meta Pixel ✦</span><span>Mailchimp ✦</span><span>Google Analytics ✦</span><span>Tag Manager ✦</span><span>HubSpot ✦</span><span>Shopify ✦</span><span>Google Ads ✦</span>
+      <span>Klaviyo ✦</span><span>Meta Pixel ✦</span><span>Google Analytics ✦</span><span>Tag Manager ✦</span><span>Google Ads ✦</span><span>Klaviyo ✦</span><span>Meta Pixel ✦</span><span>Google Analytics ✦</span><span>Tag Manager ✦</span><span>Google Ads ✦</span>
     </div>
   </div>
 </section>
@@ -897,7 +896,7 @@
       </details>
       <details class="qa-item" name="faq">
         <summary><h3>Hvilke marketingværktøjer kan hjemmesiden kobles til?</h3><span class="qa-icon" aria-hidden="true"></span></summary>
-        <div class="qa-answer"><p>Hjemmesiden kan kobles til Meta Pixel, Klaviyo, Mailchimp, Google Analytics, Google Tag Manager og HubSpot, så du kan indsamle e-mails, spore konverteringer og optimere dine annoncer.</p></div>
+        <div class="qa-answer"><p>Hjemmesiden kan kobles til Meta Pixel, Klaviyo, Google Analytics, Google Tag Manager og Google Ads, så du kan indsamle e-mails, spore konverteringer og optimere dine annoncer.</p></div>
       </details>
       <details class="qa-item" name="faq">
         <summary><h3>Hvad sker der, når de 30 dages support udløber?</h3><span class="qa-icon" aria-hidden="true"></span></summary>
