@@ -113,7 +113,7 @@ footer .logo { color: var(--text); }
 /* ===== FÆLLES KOMPONENTER (bruges af alle sider) ===== */
 .wrap { max-width: 1200px; margin: 0 auto; }
 .s-title { font-family: var(--font-head); font-size: clamp(30px,3.6vw,48px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 20px; }
-.page-section { padding: 100px 56px; }
+.page-section { padding: 64px 56px; }
 
 /* Underside-hero */
 .page-hero { padding: 150px 56px 72px; }
@@ -123,7 +123,7 @@ footer .logo { color: var(--text); }
 
 
 /* FAQ */
-.faq-section { padding: 100px 56px; }
+.faq-section { padding: 64px 56px; }
 .faq-wrap { max-width: 820px; margin: 0 auto; }
 .qa-list { display: flex; flex-direction: column; gap: 12px; }
 .qa-item { background: var(--bg); border: 1px solid var(--border); border-radius: 18px; transition: border-color 0.2s, box-shadow 0.2s, background 0.2s; }
@@ -141,7 +141,7 @@ footer .logo { color: var(--text); }
 .qa-answer a { color: var(--accent2); font-weight: 600; }
 
 /* CTA */
-.cta { padding: 110px 56px; border-top: 1px solid var(--border); }
+.cta { padding: 64px 56px; border-top: 1px solid var(--border); }
 .cta-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 72px; align-items: center; }
 .cta-title { font-family: var(--font-head); font-size: clamp(34px,4.4vw,60px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 16px; }
 .cta-sub { font-size: 18px; color: var(--muted); line-height: 1.6; margin-bottom: 36px; }
@@ -155,13 +155,13 @@ footer .logo { color: var(--text); }
 .cta-row:hover .cta-arrow, .cta-row:focus-visible .cta-arrow { transform: translateX(6px); }
 
 @media (max-width: 900px) {
-  .page-section { padding: 72px 20px; }
+  .page-section { padding: 44px 20px; }
   .page-hero { padding: 118px 20px 56px; }
-  .faq-section { padding: 72px 20px; }
+  .faq-section { padding: 44px 20px; }
   .qa-item summary { padding: 18px 18px; }
   .qa-item summary h3 { font-size: 15.5px; }
   .qa-answer { padding: 0 18px 20px; }
-  .cta { padding: 72px 20px; }
+  .cta { padding: 44px 20px; }
   .cta-grid { grid-template-columns: 1fr; gap: 40px; }
   .cta-side { border-left: none; border-top: 1px solid var(--border); padding: 28px 0 0; }
   .cta-main .btn-primary { display: block; text-align: center; }

@@ -308,7 +308,7 @@
   <!-- End Meta Pixel -->
   <style>
     /* HERO */
-    .hero { min-height: 88vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 80px; padding: 120px 56px 80px; max-width: 100%; position: relative; }
+    .hero { min-height: 88vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 80px; padding: 120px 56px 40px; max-width: 100%; position: relative; }
     .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 55% 65% at 78% 38%, rgba(37,99,235,0.07) 0%, transparent 68%); pointer-events: none; z-index: 0; }
     .hero-content { display: flex; flex-direction: column; align-items: flex-start; position: relative; z-index: 1; }
     .hero-title { font-family: var(--font-head); font-size: clamp(40px,5.4vw,76px); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 24px; animation: fadeUp 0.9s ease 0.1s both; }
@@ -353,7 +353,7 @@
     .int-marquee-wrap:hover .int-marquee { animation-play-state: paused; }
     @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-    section { padding: 120px 56px; }
+    section { padding: 64px 56px; }
     .s-sub { max-width: 560px; }
 
     /* SERVICES */
@@ -361,6 +361,7 @@
     .split-intro { position: sticky; top: 120px; }
     .rows { list-style: none; border-top: 1px solid var(--border); }
     .row { padding: 40px 0; border-bottom: 1px solid var(--border); }
+    .row:last-child { border-bottom: none; }
     .svc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
     .svc-name { font-family: var(--font-head); font-size: clamp(32px,3.6vw,50px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
     .svc-name span { font-weight: 400; color: var(--muted); }
@@ -423,7 +424,7 @@
       section, footer { width: 100%; overflow-x: hidden; }
 
       /* HERO */
-      .hero { grid-template-columns: 1fr; gap: 32px; padding: 110px 20px 60px; }
+      .hero { grid-template-columns: 1fr; gap: 32px; padding: 110px 20px 32px; }
       .hero-title { font-size: clamp(40px, 11vw, 68px); }
       .hero-sub { font-size: 16px; }
       .hero-actions { flex-direction: column; align-items: stretch; gap: 12px; }
@@ -431,7 +432,7 @@
       .btn-primary, .btn-secondary { text-align: center; padding: 16px 20px; }
 
       /* SECTIONS */
-      section { padding: 72px 20px; }
+      section { padding: 44px 20px; }
 
 
       /* AUDIENCE */
@@ -461,11 +462,8 @@
 
     /* ===== GEO-sektioner, layout og finpudsning ===== */
     .wrap { max-width: 1200px; margin: 0 auto; }
-    #integrations { padding: 100px 56px; }
-    #portfolio, #inkluderet { padding: 100px 56px; }
 
     /* Om Nexter + faktaboks */
-    .about { padding: 100px 56px; }
     .about-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 72px; align-items: center; }
     .about-lead { font-size: clamp(18px,1.7vw,21px); line-height: 1.65; color: var(--text); margin: 4px 0 18px; font-weight: 400; }
     .about-lead strong { font-weight: 700; }
@@ -511,7 +509,6 @@
       .split { grid-template-columns: 1fr; gap: 32px; }
       .split-intro { position: static; }
       .row { padding: 28px 0; }
-      #integrations, #portfolio, #inkluderet, .about { padding: 72px 20px; }
       .about-grid { grid-template-columns: 1fr; gap: 40px; }
       .facts-card { padding: 24px 22px; border-radius: 22px; }
       .fact { grid-template-columns: 96px 1fr; gap: 12px; }
