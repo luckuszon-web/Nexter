@@ -1,0 +1,13 @@
+{#- Formspree via AJAX. Viser tak-besked på siden uden at sende kunden væk. -#}
+<form class="form" action="{{ site.formEndpoint }}" method="POST" data-ajax>
+  <div class="row2">
+    <label>Navn<input name="navn" autocomplete="name" required></label>
+    <label>Telefon<input name="telefon" type="tel" autocomplete="tel"></label>
+  </div>
+  <label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+  <label>Besked<textarea name="besked" rows="5" required></textarea></label>
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+  <button class="btn btn-primary" type="submit">Send besked</button>
+  <p class="form-status" role="status" aria-live="polite"></p>
+  <p class="small muted">Vi bruger kun dine oplysninger til at svare dig. Se <a href="/privatlivspolitik/">privatlivspolitikken</a>.</p>
+</form>

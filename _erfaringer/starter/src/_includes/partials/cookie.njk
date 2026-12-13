@@ -1,0 +1,10 @@
+{#- Cookiebanner med ægte samtykke. Sporing indlæses først, når der er sagt ja (se main.js). -#}
+{%- if site.tracking.gtm or site.tracking.metaPixel %}
+<div class="cookie" id="cookie" hidden role="dialog" aria-label="Cookies" data-gtm="{{ site.tracking.gtm }}" data-pixel="{{ site.tracking.metaPixel }}">
+  <p>Vi bruger cookies til statistik og markedsføring, hvis du siger ja. <a href="/privatlivspolitik/">Læs mere</a>.</p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn-ghost" data-cookie="no">Kun nødvendige</button>
+    <button type="button" class="btn btn-primary" data-cookie="yes">Accepter</button>
+  </div>
+</div>
+{%- endif %}

@@ -1,5 +1,8 @@
 # Nexter: erfaringer på tværs af projekter
 
+**Ny firmahjemmeside? Start med `_erfaringer/starter/` (se dens README).** Den har det hele fra afsnit 2 til 7
+bygget ind og et tjek, der fanger de klassiske fejl, før siden udgives.
+
 Fælles viden fra Nexters hjemmesider og værktøjer. Læs dette, før et nyt projekt starter, og kopier
 afsnittet "Til projektets CLAUDE.md" nederst ind i det nye repo fra dag ét.
 
@@ -57,6 +60,28 @@ Disse er rettet bagefter i mange projekter. Gør dem rigtigt første gang:
 - **Betaling:** Stripe Payment Links. Test i testtilstand, og skift til live-link før salg.
 - **Delte elementer:** menu og footer ét sted (fx `site.js`), så de ikke skal rettes på hver side.
 - **Test:** en Playwright-røgtest, der åbner alle sider og fejler ved konsolfejl, og som kører i GitHub Actions.
+
+## 4b. Kodestruktur: vælg den rigtige fra start
+Projekterne er bygget på fire forskellige måder. Det koster tid at gentage opbygningen og at rette det samme
+på mange sider. Brug denne beslutning:
+
+| Type | Brug | Eksempel |
+|---|---|---|
+| Firmahjemmeside, 1 til 50 sider | **Nexter-starter** (`_erfaringer/starter`, Eleventy) | NadjaKuszon |
+| Én side uden undersider | Nexter-starter alligevel, så footer, SEO og jura følger med | NikolajHoyer |
+| Værktøj eller app uden login (fx en generator) | Vanilla ES-moduler, `config.js` som eneste rettested, ingen build | gaveskabelon, BrewGo |
+| App med login, data og mange skærme | React og TypeScript med Supabase | BudgetBunkeren |
+
+Undgå:
+- **Håndskrevne HTML-sider med kopieret header og footer.** Akupunktoeren har 24 af dem, og hver
+  footerændring skulle laves 24 gange ("Update footer contact line sitewide").
+- **Next.js til en ren præsentationsside** (JesperHusen). Det kræver server eller eksport og er tungere at
+  vedligeholde end Eleventy uden at give kunden mere.
+- **Alt i én index.html med base64-billeder** (NikolajHoyer, før oprydningen).
+
+Princippet: alle fakta ét sted. Firmaoplysninger, menu, priser, FAQ og ydelser ligger som data
+(`src/_data/*.json`). Header, footer, privatlivspolitik, JSON-LD, sitemap og llms.txt genereres fra dem.
+Så kan et tal som "40 års erfaring" aldrig stå forskelligt to steder.
 
 ## 5. Jura (hver side, fra start)
 - Cookie- og privatlivspolitik, linket fra footeren på alle sider.

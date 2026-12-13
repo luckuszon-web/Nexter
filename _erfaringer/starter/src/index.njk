@@ -1,0 +1,46 @@
+---
+layout: layouts/base.njk
+description: "Skriv 140 til 155 tegn: hvad firmaet tilbyder, til hvem og hvor. Nævn byen for lokal SEO."
+showFaq: true
+---
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>Overskrift, der siger, hvad kunden får</h1>
+      <p class="lead">Én eller to sætninger om, hvem det er til, og hvorfor det er det rigtige valg. Nævn området, fx {{ site.area }}.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="/kontakt/">Kontakt os</a>
+        <a class="btn btn-ghost" href="#ydelser">Se ydelser</a>
+      </div>
+    </div>
+    <img class="hero-img" src="/assets/img/hero.svg" alt="Beskriv billedet på dansk" width="640" height="480">
+  </div>
+</section>
+
+<section class="section alt" id="ydelser">
+  <div class="container">
+    <h2>Ydelser</h2>
+    <div class="cards">
+      <article class="card"><h3>Ydelse 1</h3><p>Kort og konkret. Hvad får kunden ud af det?</p></article>
+      <article class="card"><h3>Ydelse 2</h3><p>Kort og konkret. Hvad får kunden ud af det?</p></article>
+      <article class="card"><h3>Ydelse 3</h3><p>Kort og konkret. Hvad får kunden ud af det?</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="om">
+  <div class="container narrow">
+    <h2>Om {{ site.name }}</h2>
+    <p>Skriv i første person ental (jeg, mig, min), hvis kunden arbejder alene.</p>
+  </div>
+</section>
+
+{% include "partials/faq.njk" %}
+
+<section class="section cta-band">
+  <div class="container narrow center">
+    <h2>Klar til at komme i gang?</h2>
+    <p>Skriv eller ring, så vender vi tilbage inden for en hverdag.</p>
+    <a class="btn btn-primary" href="/kontakt/">Kontakt os</a>
+  </div>
+</section>

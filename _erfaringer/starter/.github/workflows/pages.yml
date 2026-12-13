@@ -1,0 +1,32 @@
+# Bygger, tjekker og udgiver siden på GitHub Pages ved hvert push til main.
+# I repoets Settings > Pages: vælg "Source: GitHub Actions".
+# Uden src/CNAME: preview på github.io/RepoNavn/ med noindex. Med src/CNAME: live på domænet.
+name: Udgiv
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }   # fuld historik giver rigtige lastmod-datoer i sitemap.xml
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Byg
+        run: |
+          if [ -f src/CNAME ]; then npx eleventy; else PREVIEW=1 npx eleventy --pathprefix="/${GITHUB_REPOSITORY#*/}/"; fi
+      - name: Tjek
+        run: node scripts/check.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

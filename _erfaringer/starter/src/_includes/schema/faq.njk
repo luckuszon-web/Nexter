@@ -1,0 +1,3 @@
+{%- set items = [] %}
+{%- for f in faq %}{% set items = (items.push({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }), items) %}{% endfor %}
+<script type="application/ld+json">{{ { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": items } | json | safe }}</script>
