@@ -1,0 +1,14 @@
+---
+layout: layouts/base.njk
+title: Kontakt
+eleventyComputed:
+  description: "Kontakt {{ site.name }}. Skriv, ring eller send en besked via formularen, så svarer vi inden for en hverdag."
+permalink: /kontakt/
+---
+<section class="section">
+  <div class="container narrow">
+    <h1>Kontakt</h1>
+    <p class="lead">Ring på <a href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a>, skriv til <a href="mailto:{{ site.email }}">{{ site.email }}</a> eller brug formularen.</p>
+    {% include "partials/contact-form.njk" %}
+  </div>
+</section>

@@ -1,0 +1,28 @@
+{
+  "name": "Firmanavn",
+  "tagline": "Kort beskrivelse af, hvad firmaet gør",
+  "url": "https://www.example.dk",
+  "lang": "da",
+  "locale": "da_DK",
+  "legalName": "Firmanavn ApS",
+  "cvr": "12345678",
+  "address": { "street": "Eksempelvej 1", "zip": "1234", "city": "By" },
+  "area": "By og omegn",
+  "email": "kontakt@example.dk",
+  "phone": "+4512345678",
+  "phoneDisplay": "12 34 56 78",
+  "formEndpoint": "https://formspree.io/f/XXXXXXXX",
+  "ogImage": "/assets/img/og.jpg",
+  "schemaType": "LocalBusiness",
+  "firstPerson": false,
+  "nav": [
+    { "label": "Forside", "url": "/" },
+    { "label": "Ydelser", "url": "/#ydelser" },
+    { "label": "Om", "url": "/#om" },
+    { "label": "Kontakt", "url": "/kontakt/", "button": true }
+  ],
+  "tracking": {
+    "gtm": "",
+    "metaPixel": ""
+  }
+}
