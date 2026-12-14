@@ -6,6 +6,7 @@ De globale regler ligger i `~/.claude/CLAUDE.md` (kilde: `_erfaringer/CLAUDE-glo
 - Statisk site på GitHub Pages med domænet nexter.dk (`CNAME`). Ingen build.
 - Sider: `index.html`, `beregn-pris.html` og `privatlivspolitik.html`. Fælles styling i `style.css`.
 - Menu, mobilmenu og footer ligger kun i `site.js`. Ret dem dér, aldrig i de enkelte sider.
+- `geo-audit.html` er det gratis GEO-tjek. Det kræver en Cloudflare Worker (kode og udrulning i `_geo-audit/`) og er skjult i menu og footer, til `GEO_API` er sat i `site.js`.
 - Billeder ligger i `img/`. Skærmbilleder til tjek gemmes i `screenshots/`.
 - `llms.txt`, `robots.txt` og `sitemap.xml` skal opdateres, når en side tilføjes eller omdøbes.
 
