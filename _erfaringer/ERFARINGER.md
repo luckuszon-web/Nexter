@@ -3,8 +3,8 @@
 **Ny firmahjemmeside? Start med `_erfaringer/starter/` (se dens README).** Den har det hele fra afsnit 2 til 7
 bygget ind og et tjek, der fanger de klassiske fejl, før siden udgives.
 
-Fælles viden fra Nexters hjemmesider og værktøjer. Læs dette, før et nyt projekt starter, og kopier
-afsnittet "Til projektets CLAUDE.md" nederst ind i det nye repo fra dag ét.
+Fælles viden fra Nexters hjemmesider og værktøjer. Læs dette, før et nyt projekt starter. Opsætningen af CLAUDE.md står i
+afsnittet "CLAUDE.md-opsætning" nederst.
 
 Bygget på historikken i: Akupunktoeren, NadjaKuszon, Boisen-erhverv, NikolajHoyer, JesperHusen,
 BlackbirdCoffeeHub (Kaffeakademiet), BudgetBunkeren, BrewGo, Nexter, Gave og gaveskabelon.
@@ -113,19 +113,10 @@ Så kan et tal som "40 års erfaring" aldrig stå forskelligt to steder.
 - [ ] CNAME og DNS er sat, og HTTPS er slået til i GitHub Pages.
 - [ ] Footer-credit: "Made by Nexter.dk".
 
-## Til projektets CLAUDE.md
-Kopier dette ind i et nyt repo, og tilføj projektets egne regler under det:
-
-```markdown
-# <Projektnavn>
-Følg Nexters fælles erfaringer: luckuszon-web/nexter, filen _erfaringer/ERFARINGER.md.
-Hovedpunkter: dansk uden tankestreger, lyst og kompakt design uden skabelonpræg eller tom social proof,
-mobiltest ved 390 px, selvhostede skrifttyper, versionsnumre på CSS og JS, Formspree til formularer,
-privatlivspolitik og cookiesamtykke fra start, SEO-pakke med llms.txt.
-
-## Projektets egne regler
-- ...
-```
+## CLAUDE.md-opsætning
+- **Globale regler:** `_erfaringer/CLAUDE-global.md` kopieres til `~/.claude/CLAUDE.md` på computeren. De gælder i alle projekter.
+- **Projektets regler:** hvert repo har en kort `CLAUDE.md` med kun det, der gælder dér (opbygning, filer der ikke må røres, målgruppe). Se Nexters egen `CLAUDE.md` som eksempel.
+- Hold begge filer korte. De indlæses i hver session, så hver linje koster forbrug.
 
 ## Vedligehold
 Når en fejl eller en præference rettes i et projekt, og den kan gå igen, så skriv den ind her.
