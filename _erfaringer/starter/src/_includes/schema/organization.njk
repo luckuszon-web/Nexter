@@ -1,0 +1,13 @@
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": site.schemaType,
+  "name": site.name,
+  "legalName": site.legalName,
+  "url": site.url,
+  "email": site.email,
+  "telephone": site.phone,
+  "vatID": "DK" + site.cvr,
+  "image": site.ogImage | absoluteUrl(site.url),
+  "areaServed": site.area,
+  "address": { "@type": "PostalAddress", "streetAddress": site.address.street, "postalCode": site.address.zip, "addressLocality": site.address.city, "addressCountry": "DK" }
+} | json | safe }}</script>

@@ -1,0 +1,22 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.name }}
+
+> {{ site.tagline }}. {{ site.area }}.
+
+## Kontakt
+- Telefon: {{ site.phoneDisplay }}
+- E-mail: {{ site.email }}
+- Adresse: {{ site.address.street }}, {{ site.address.zip }} {{ site.address.city }}
+- CVR: {{ site.cvr }}
+
+## Ofte stillede spørgsmål
+{% for f in faq %}
+### {{ f.q }}
+{{ f.a }}
+{% endfor %}
+## Sider
+{% for p in collections.all %}{% if not p.data.noindex %}- [{{ p.data.title or "Forside" }}]({{ p.url | absoluteUrl(site.url) }})
+{% endif %}{% endfor %}
