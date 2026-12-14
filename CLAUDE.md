@@ -1,0 +1,15 @@
+# Nexter (nexter.dk)
+
+De globale regler ligger i `~/.claude/CLAUDE.md` (kilde: `_erfaringer/CLAUDE-global.md`). Her står kun det, der gælder for dette repo.
+
+## Opbygning
+- Statisk site på GitHub Pages med domænet nexter.dk (`CNAME`). Ingen build.
+- Sider: `index.html`, `beregn-pris.html` og `privatlivspolitik.html`. Fælles styling i `style.css`.
+- Menu, mobilmenu og footer ligger kun i `site.js`. Ret dem dér, aldrig i de enkelte sider.
+- Billeder ligger i `img/`. Skærmbilleder til tjek gemmes i `screenshots/`.
+- `llms.txt`, `robots.txt` og `sitemap.xml` skal opdateres, når en side tilføjes eller omdøbes.
+
+## Regler for dette repo
+- `CNAME` må ikke ændres eller slettes.
+- Mapper, der starter med `_`, udgives ikke. Brug dem til interne noter og skabeloner.
+- Målgruppen er lokale danske virksomheder (håndværkere, restauranter, caféer og butikker). Fakta som leveringstid og support står i `llms.txt` og skal være ens på hele sitet.

@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+title: Privatlivs- og cookiepolitik
+eleventyComputed:
+  description: "Sådan behandler {{ site.legalName }} dine personoplysninger, og sådan bruger vi cookies."
+permalink: /privatlivspolitik/
+---
+<section class="section">
+  <div class="container narrow prose">
+    <h1>Privatlivs- og cookiepolitik</h1>
+    <p class="muted">Opdateret {{ page.date | isoDate }}</p>
+
+    <h2>Dataansvarlig</h2>
+    <p>{{ site.legalName }}, CVR {{ site.cvr }}<br>{{ site.address.street }}, {{ site.address.zip }} {{ site.address.city }}<br><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+
+    <h2>Når du kontakter os</h2>
+    <p>Skriver du via formularen eller på e-mail, behandler vi dit navn, dine kontaktoplysninger og din besked for at kunne svare dig (GDPR art. 6, stk. 1, litra b og f). Formularen sendes via Formspree, som er databehandler for os. Vi sletter henvendelsen, når sagen er afsluttet, dog senest efter 2 år, medmindre bogføringsloven kræver længere opbevaring.</p>
+
+    <h2>Cookies</h2>
+    {%- if site.tracking.gtm or site.tracking.metaPixel %}
+    <p>Vi bruger kun cookies til statistik og markedsføring, hvis du har sagt ja i cookiebanneret. Du kan altid ændre dit valg under "Cookieindstillinger" nederst på siden.</p>
+    <ul>
+      {%- if site.tracking.gtm %}<li><b>Google Tag Manager og Google Analytics/Ads:</b> statistik og måling af annoncer. Overførsel til USA sker under EU-US Data Privacy Framework.</li>{% endif %}
+      {%- if site.tracking.metaPixel %}<li><b>Meta Pixel:</b> måling og målretning af annoncer på Facebook og Instagram. Overførsel til USA sker under EU-US Data Privacy Framework.</li>{% endif %}
+    </ul>
+    {%- else %}
+    <p>Vi bruger ingen cookies. Siden gemmer kun dit cookievalg lokalt i din browser.</p>
+    {%- endif %}
+
+    <h2>Hosting</h2>
+    <p>Siden hostes på GitHub Pages, som teknisk registrerer IP-adresser ved besøg. Skrifttyper hentes fra vores egen server, ikke fra Google.</p>
+
+    <h2>Dine rettigheder</h2>
+    <p>Du har ret til indsigt, berigtigelse, sletning, begrænsning, dataportabilitet og til at gøre indsigelse. Skriv til os på e-mailen ovenfor. Du kan klage til Datatilsynet, <a href="https://www.datatilsynet.dk" rel="noopener">datatilsynet.dk</a>.</p>
+  </div>
+</section>

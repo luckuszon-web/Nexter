@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set fullTitle = metaTitle or (title + " | " + site.name if title else site.name + " | " + site.tagline) %}
+  {%- set canonical = page.url | absoluteUrl(site.url) %}
+  <title>{{ fullTitle }}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta name="robots" content="{{ 'noindex, nofollow' if env.preview or noindex else 'index, follow, max-image-preview:large' }}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="{{ site.locale }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ fullTitle }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ site.ogImage | absoluteUrl(site.url) }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#f6f1e8">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css?v={{ build }}">
+  <link rel="stylesheet" href="/assets/css/style.css?v={{ build }}">
+  {% include "schema/organization.njk" %}
+  {%- if page.url != "/" %}{% include "schema/breadcrumbs.njk" %}{% endif %}
+  {%- if faq and showFaq %}{% include "schema/faq.njk" %}{% endif %}
+</head>
+<body>
+  <a class="skip-link" href="#indhold">Spring til indhold</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="40" height="40"><span>{{ site.name }}</span></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hovedmenu" aria-label="Åbn menu">
+        <span class="bars" aria-hidden="true"></span>
+      </button>
+      <nav class="nav" id="hovedmenu" aria-label="Hovedmenu">
+        <ul>
+          {%- for item in site.nav %}
+          <li><a href="{{ item.url }}"{% if item.button %} class="btn btn-primary"{% endif %}{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="indhold">
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-name">{{ site.name }}</p>
+        <p>{{ site.address.street }}<br>{{ site.address.zip }} {{ site.address.city }}</p>
+      </div>
+      <div>
+        <p class="footer-heading">Kontakt</p>
+        <p><a href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a><br><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      </div>
+      <div>
+        <p class="footer-heading">Genveje</p>
+        <p>{% for item in site.nav %}<a href="{{ item.url }}">{{ item.label }}</a><br>{% endfor %}</p>
+      </div>
+    </div>
+    <div class="container footer-legal">
+      <p>{{ site.legalName }} · CVR {{ site.cvr }} · <a href="/privatlivspolitik/">Privatlivs- og cookiepolitik</a> · <button type="button" class="linklike" data-cookie-open>Cookieindstillinger</button></p>
+      <p>Made by <a href="https://nexter.dk" rel="noopener">Nexter.dk</a></p>
+    </div>
+  </footer>
+
+  {% include "partials/cookie.njk" %}
+  <script src="/assets/js/main.js?v={{ build }}" defer></script>
+</body>
+</html>
