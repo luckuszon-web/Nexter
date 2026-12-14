@@ -2,7 +2,7 @@
 (function () {
   // GEO-tjekket slås til ved at indsætte adressen på Cloudflare Workeren her (se _geo-audit/README.md).
   // Så længe feltet er tomt, er værktøjet skjult i menu og footer.
-  var GEO_API = '';
+  var GEO_API = 'https://nexter-geo-audit.nexter.workers.dev';
   window.NEXTER_GEO_API = GEO_API;
 
   var onHome = /(^\/$|\/index\.html$)/.test(location.pathname);

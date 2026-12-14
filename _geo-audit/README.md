@@ -10,6 +10,9 @@ GitHub Pages kan ikke hente andre sites (CORS) eller køre servercode, derfor Wo
 - `worker.js`   Workerens indgang: CORS (kun nexter.dk), rate limit pr. IP, fejlbeskeder.
 - `wrangler.toml`  Worker-konfiguration.
 
+## Status
+Udrullet som `nexter-geo-audit` på `https://nexter-geo-audit.nexter.workers.dev` (adressen er sat som `GEO_API` i `site.js`).
+
 ## Udrulning (én gang, gratis plan rækker)
 1. Opret en gratis konto på cloudflare.com.
 2. `cd _geo-audit && npx wrangler login && npx wrangler deploy`
