@@ -33,8 +33,8 @@
     .geo-host { font-size: 15px; color: var(--muted); margin-bottom: 10px; }
     .geo-verdict { font-family: var(--font-head); font-size: clamp(22px,2.4vw,30px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; max-width: 520px; }
     .geo-pillars { list-style: none; display: grid; grid-template-columns: repeat(4,1fr); gap: 36px; padding: 44px 0; border-bottom: 1px solid var(--border); }
-    .geo-pillar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .geo-pillar h3 { font-family: var(--font-head); font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+    .geo-pillar-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .geo-pillar h3 { font-family: var(--font-head); font-size: 17px; line-height: 1.3; font-weight: 800; letter-spacing: -0.01em; }
     .geo-pillar-num { font-size: 14px; font-weight: 700; color: var(--accent2); }
     .geo-bar { height: 4px; border-radius: 2px; background: var(--border); margin: 14px 0; overflow: hidden; }
     .geo-bar i { display: block; height: 100%; width: 0; background: var(--accent2); border-radius: 2px; transition: width 0.9s cubic-bezier(0.16,1,0.3,1); }
@@ -46,7 +46,7 @@
     .geo-prio.p1 { color: #b42318; } .geo-prio.p2 { color: #b54708; } .geo-prio.p3 { color: var(--muted); }
     .geo-finding h3 { font-family: var(--font-head); font-size: 20px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; margin-bottom: 8px; }
     .geo-finding p { font-size: 15px; line-height: 1.7; color: var(--muted); max-width: 640px; }
-    .geo-finding p.fix { margin-top: 8px; color: var(--text); }
+    .geo-finding .geo-more > p { color: var(--text); }
     .geo-ok { margin-top: 36px; }
     .geo-ok summary { cursor: pointer; font-weight: 700; font-size: 16px; }
     .geo-ok ul { list-style: none; margin-top: 16px; }
@@ -62,6 +62,14 @@
     .geo-how h3 { font-family: var(--font-head); font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
     .geo-how p { color: var(--muted); font-size: 15px; line-height: 1.7; max-width: 640px; }
 
+    .geo-more { margin-top: 10px; }
+    .geo-more summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--accent2); }
+    .geo-more summary::-webkit-details-marker { display: none; }
+    .geo-more summary::after { content: ''; width: 6px; height: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform 0.2s; }
+    .geo-more[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+    .geo-more summary:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; border-radius: 4px; }
+    .geo-more > p { margin-top: 10px; }
+    .geo-pillar .geo-lead { color: var(--text); }
     @media (max-width: 900px) {
       .geo-form { flex-direction: column; }
       .geo-form button { padding: 16px 20px; }
@@ -100,16 +108,16 @@
   <section class="page-section" aria-labelledby="how-title" style="padding-top:8px;">
     <div class="wrap">
       <h2 class="s-title" id="how-title">Sådan tjekker vi</h2>
-      <p class="s-sub">Scoren er på 100 point, fordelt på fire områder, som tilsammen afgør, om AI kan finde, forstå og citere din virksomhed.</p>
+      <p class="s-sub">Du får en score fra 0 til 100. Den viser, hvor nemt det er for AI at finde, forstå og anbefale din virksomhed. Hvert af de fire spørgsmål herunder giver op til 25 point.</p>
       <ul class="geo-how">
-        <li class="reveal"><h3>Adgang</h3><p>Kan Google og AI-crawlere som GPTBot, ClaudeBot og PerplexityBot overhovedet komme ind? Vi tjekker HTTPS, robots.txt, sitemap og llms.txt.</p></li>
-        <li class="reveal"><h3>Forståelse</h3><p>Kan AI forstå, hvem du er? Vi ser på titel, beskrivelse, struktureret data (schema.org), din virksomhed som entitet og sameAs-links til profiler som LinkedIn og Google Business.</p></li>
-        <li class="reveal"><h3>Citerbarhed</h3><p>Er indholdet bygget, så det kan citeres direkte? Vi tjekker overskrifter, FAQ, lister, indledende svar, kontaktoplysninger og opdateringsdato.</p></li>
-        <li class="reveal"><h3>Dybde</h3><p>Er der substans nok, og er siden teknisk solid? Vi ser på tekstmængde, om indholdet kræver JavaScript, alt-tekster, interne links og mobiltilpasning.</p></li>
+        <li class="reveal"><h3>Kan AI finde dig?</h3><div><p>Vi tjekker, om Google, ChatGPT og andre AI-tjenester overhovedet må og kan læse din hjemmeside.</p><details class="geo-more"><summary>Læs mere</summary><p>Det kigger vi på: Sikker forbindelse (HTTPS), at forsiden svarer uden fejl, at robots.txt ikke blokerer AI-crawlere som GPTBot, ClaudeBot og PerplexityBot, at der er en sitemap, og at der er en llms.txt, som giver AI et kort overblik over din virksomhed.</p></details></div></li>
+        <li class="reveal"><h3>Kan AI forstå, hvem du er?</h3><div><p>Vi tjekker, om din hjemmeside tydeligt fortæller, hvad virksomheden hedder, hvad I laver, og hvor I holder til.</p><details class="geo-more"><summary>Læs mere</summary><p>Det kigger vi på: Sidetitel og beskrivelse til søgeresultater, sprogangivelse, canonical-link, struktureret data (schema.org) med din virksomhed som entitet, sameAs-links til fx CVR, LinkedIn og Google Business samt Open Graph til deling.</p></details></div></li>
+        <li class="reveal"><h3>Kan AI citere dig?</h3><div><p>Vi tjekker, om teksten er skrevet, så AI kan tage et svar direkte fra den og henvise til dig.</p><details class="geo-more"><summary>Læs mere</summary><p>Det kigger vi på: Én klar H1-overskrift, underoverskrifter, FAQ med FAQPage-schema, lister eller en faktaboks, et indledende afsnit der svarer direkte, synlige kontaktoplysninger og en opdateringsdato.</p></details></div></li>
+        <li class="reveal"><h3>Er der nok at komme efter?</h3><div><p>Vi tjekker, om der er tekst nok til, at AI kan forklare, hvad du laver, og om siden fungerer teknisk, også på mobil.</p><details class="geo-more"><summary>Læs mere</summary><p>Det kigger vi på: Antal ord på forsiden, om teksten kan læses uden JavaScript, alt-tekster på billeder, interne og eksterne links, semantisk struktur (main, nav og footer) og viewport-tag til mobil.</p></details></div></li>
       </ul>
     </div>
   </section>
 </main>
-<script src="geo-audit.js?v=20261217"></script>
+<script src="geo-audit.js?v=20261218"></script>
 </body>
 </html>

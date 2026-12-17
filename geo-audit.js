@@ -18,6 +18,37 @@
     statusEl.className = isError ? 'error' : '';
   }
 
+  /* Letforståelige tekster til de fire områder. Samme ordlyd som "Sådan tjekker vi" i geo-audit.html. */
+  var PILLARS = {
+    "access": {
+      "q": "Kan AI finde dig?",
+      "lead": "Vi tjekker, om Google, ChatGPT og andre AI-tjenester overhovedet må og kan læse din hjemmeside.",
+      "more": "Sikker forbindelse (HTTPS), at forsiden svarer uden fejl, at robots.txt ikke blokerer AI-crawlere som GPTBot, ClaudeBot og PerplexityBot, at der er en sitemap, og at der er en llms.txt, som giver AI et kort overblik over din virksomhed."
+    },
+    "understanding": {
+      "q": "Kan AI forstå, hvem du er?",
+      "lead": "Vi tjekker, om din hjemmeside tydeligt fortæller, hvad virksomheden hedder, hvad I laver, og hvor I holder til.",
+      "more": "Sidetitel og beskrivelse til søgeresultater, sprogangivelse, canonical-link, struktureret data (schema.org) med din virksomhed som entitet, sameAs-links til fx CVR, LinkedIn og Google Business samt Open Graph til deling."
+    },
+    "citability": {
+      "q": "Kan AI citere dig?",
+      "lead": "Vi tjekker, om teksten er skrevet, så AI kan tage et svar direkte fra den og henvise til dig.",
+      "more": "Én klar H1-overskrift, underoverskrifter, FAQ med FAQPage-schema, lister eller en faktaboks, et indledende afsnit der svarer direkte, synlige kontaktoplysninger og en opdateringsdato."
+    },
+    "depth": {
+      "q": "Er der nok at komme efter?",
+      "lead": "Vi tjekker, om der er tekst nok til, at AI kan forklare, hvad du laver, og om siden fungerer teknisk, også på mobil.",
+      "more": "Antal ord på forsiden, om teksten kan læses uden JavaScript, alt-tekster på billeder, interne og eksterne links, semantisk struktur (main, nav og footer) og viewport-tag til mobil."
+    }
+  };
+
+  function more(label, text) {
+    var d = el('details', 'geo-more');
+    d.appendChild(el('summary', null, label));
+    d.appendChild(el('p', null, text));
+    return d;
+  }
+
   if (!API) {
     btn.disabled = true;
     setStatus('GEO-tjekket er ikke aktiveret endnu.', true);
@@ -39,10 +70,12 @@
     r.pillars.forEach(function (p) {
       var li = el('li', 'geo-pillar');
       var head = el('div', 'geo-pillar-head');
-      head.appendChild(el('h3', null, p.name));
+      var t = PILLARS[p.key] || { q: p.name, lead: p.text };
+      head.appendChild(el('h3', null, t.q));
       head.appendChild(el('span', 'geo-pillar-num', p.score + '/' + p.max));
       var bar = el('div', 'geo-bar'); var fill = el('i'); bar.appendChild(fill);
-      li.appendChild(head); li.appendChild(bar); li.appendChild(el('p', null, p.text));
+      li.appendChild(head); li.appendChild(bar); li.appendChild(el('p', 'geo-lead', t.lead));
+      if (t.more) li.appendChild(more('Læs mere', 'Det kigger vi på: ' + t.more));
       pl.appendChild(li);
       requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = Math.round(p.score / p.max * 100) + '%'; }); });
     });
@@ -58,8 +91,7 @@
       var body = el('div');
       body.appendChild(el('h3', null, f.title));
       body.appendChild(el('p', null, f.why));
-      var fix = el('p', 'fix'); fix.appendChild(el('strong', null, 'Sådan retter du det: ')); fix.appendChild(document.createTextNode(f.fix));
-      body.appendChild(fix);
+      body.appendChild(more('Sådan retter du det', f.fix));
       row.appendChild(body); out.appendChild(row);
     });
 
