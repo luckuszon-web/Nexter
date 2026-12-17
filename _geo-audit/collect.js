@@ -38,10 +38,12 @@ async function readLimited(res, max) {
 }
 
 async function get(url, max, timeout = 8000) {
+  const t0 = Date.now();
   const res = await fetch(url, { headers: { 'user-agent': UA, accept: 'text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.5' }, redirect: 'follow', signal: AbortSignal.timeout(timeout) });
+  const ttfb = Date.now() - t0;
   const text = await readLimited(res, max);
   const headers = {}; res.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; });
-  return { status: res.status, url: res.url || url, headers, text };
+  return { status: res.status, url: res.url || url, headers, text, ttfb };
 }
 
 export async function audit(input, { fetchImpl } = {}) {
@@ -72,6 +74,6 @@ export async function audit(input, { fetchImpl } = {}) {
     for (const sm of [...robotsSitemaps.slice(0, 2), origin + '/sitemap.xml']) {
       try { const r = await get(sm, MAX_FILE, 6000); if (r.status === 200 && /<urlset|<sitemapindex/i.test(r.text)) { sitemapOk = true; break; } } catch { /* prøv næste */ }
     }
-    return analyze({ url: finalUrl.toString(), status: page.status, html: page.text, headers: page.headers, robotsTxt, llmsTxt, sitemapOk });
+    return analyze({ url: finalUrl.toString(), status: page.status, html: page.text, headers: page.headers, ttfb: page.ttfb, robotsTxt, llmsTxt, sitemapOk });
   } finally { if (fetchImpl) globalThis.fetch = orig; }
 }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="fbbb5562-d440-4ce2-afde-880e0015dd25" data-blockingmode="auto" type="text/javascript"></script>
   <title>Gratis GEO-tjek af din hjemmeside | Nexter</title>
-  <meta name="description" content="Tjek gratis, hvor klar din hjemmeside er til Google og AI-svar fra ChatGPT, Gemini og Perplexity. Få en score og konkrete forbedringspunkter." />
+  <meta name="description" content="Tjek gratis, hvor klar din hjemmeside er til Google og AI-svar fra ChatGPT, Gemini og Perplexity, og hvor hurtig den er. Få en score og forbedringspunkter." />
   <link rel="canonical" href="https://nexter.dk/geo-audit.html" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nexter.dk/geo-audit.html" />
@@ -32,7 +32,7 @@
     .geo-big small { font-size: 0.26em; font-weight: 500; color: var(--muted); letter-spacing: -0.02em; margin-left: 6px; }
     .geo-host { font-size: 15px; color: var(--muted); margin-bottom: 10px; }
     .geo-verdict { font-family: var(--font-head); font-size: clamp(22px,2.4vw,30px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; max-width: 520px; }
-    .geo-pillars { list-style: none; display: grid; grid-template-columns: repeat(4,1fr); gap: 36px; padding: 44px 0; border-bottom: 1px solid var(--border); }
+    .geo-pillars { list-style: none; display: grid; grid-template-columns: repeat(3,1fr); gap: 40px 48px; padding: 44px 0; border-bottom: 1px solid var(--border); }
     .geo-pillar-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .geo-pillar h3 { font-family: var(--font-head); font-size: 17px; line-height: 1.3; font-weight: 800; letter-spacing: -0.01em; }
     .geo-pillar-num { font-size: 14px; font-weight: 700; color: var(--accent2); }
@@ -88,7 +88,7 @@
   <section class="page-hero" aria-labelledby="page-title" style="padding-bottom:24px;">
     <div class="wrap">
       <h1 class="page-title" id="page-title">Gratis GEO-tjek af din hjemmeside</h1>
-      <p class="page-lead">Se hvor klar din hjemmeside er til Google og til AI-svar fra ChatGPT, Gemini og Perplexity. Skriv din adresse, og få en score og konkrete forbedringspunkter på få sekunder.</p>
+      <p class="page-lead">Se hvor klar din hjemmeside er til Google og til AI-svar fra ChatGPT, Gemini og Perplexity, og hvor hurtig den er. Skriv din adresse, og få en score og konkrete forbedringspunkter på få sekunder.</p>
       <form class="geo-form" id="geo-form" novalidate>
         <label for="geo-url" class="visually-hidden">Adresse på din hjemmeside</label>
         <input id="geo-url" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="dinvirksomhed.dk" required />
@@ -108,16 +108,18 @@
   <section class="page-section" aria-labelledby="how-title" style="padding-top:8px;">
     <div class="wrap">
       <h2 class="s-title" id="how-title">Sådan tjekker vi</h2>
-      <p class="s-sub">Du får en score fra 0 til 100. Den viser, hvor nemt det er for AI at finde, forstå og anbefale din virksomhed. Hvert af de fire spørgsmål herunder giver op til 25 point.</p>
+      <p class="s-sub">Du får en score fra 0 til 100. Den viser, hvor nemt det er for Google og AI at finde, forstå og anbefale din virksomhed, og om siden er hurtig. Scoren er fordelt på seks spørgsmål.</p>
       <ul class="geo-how">
-        <li class="reveal"><h3>Kan AI finde dig?</h3><div><p>Vi tjekker, om Google, ChatGPT og andre AI-tjenester overhovedet må og kan læse din hjemmeside.</p><details class="geo-more"><summary>Læs mere</summary><p>Det kigger vi på: Sikker forbindelse (HTTPS), at forsiden svarer uden fejl, at robots.txt ikke blokerer AI-crawlere som GPTBot, ClaudeBot og PerplexityBot, at der er en sitemap, og at der er en llms.txt, som giver AI et kort overblik over din virksomhed.</p></details></div></li>
-        <li class="reveal"><h3>Kan AI forstå, hvem du er?</h3><div><p>Vi tjekker, om din hjemmeside tydeligt fortæller, hvad virksomheden hedder, hvad I laver, og hvor I holder til.</p><details class="geo-more"><summary>Læs mere</summary><p>Det kigger vi på: Sidetitel og beskrivelse til søgeresultater, sprogangivelse, canonical-link, struktureret data (schema.org) med din virksomhed som entitet, sameAs-links til fx CVR, LinkedIn og Google Business samt Open Graph til deling.</p></details></div></li>
-        <li class="reveal"><h3>Kan AI citere dig?</h3><div><p>Vi tjekker, om teksten er skrevet, så AI kan tage et svar direkte fra den og henvise til dig.</p><details class="geo-more"><summary>Læs mere</summary><p>Det kigger vi på: Én klar H1-overskrift, underoverskrifter, FAQ med FAQPage-schema, lister eller en faktaboks, et indledende afsnit der svarer direkte, synlige kontaktoplysninger og en opdateringsdato.</p></details></div></li>
-        <li class="reveal"><h3>Er der nok at komme efter?</h3><div><p>Vi tjekker, om der er tekst nok til, at AI kan forklare, hvad du laver, og om siden fungerer teknisk, også på mobil.</p><details class="geo-more"><summary>Læs mere</summary><p>Det kigger vi på: Antal ord på forsiden, om teksten kan læses uden JavaScript, alt-tekster på billeder, interne og eksterne links, semantisk struktur (main, nav og footer) og viewport-tag til mobil.</p></details></div></li>
+        <li class="reveal"><h3>Kan AI finde dig?</h3><div><p>Vi tjekker, om Google, ChatGPT og andre AI-tjenester overhovedet må og kan læse din hjemmeside.</p><details class="geo-more"><summary>Læs mere</summary><p>Det kigger vi på: Sikker forbindelse (HTTPS), at forsiden svarer uden fejl, at robots.txt ikke blokerer AI-crawlere som GPTBot, ClaudeBot og PerplexityBot, og at der er en llms.txt, som giver AI et kort overblik over din virksomhed.</p></details></div></li>
+        <li class="reveal"><h3>Kan AI forstå, hvem du er?</h3><div><p>Vi tjekker, om din hjemmeside tydeligt fortæller, hvad virksomheden hedder, hvad I laver, og hvor I holder til.</p><details class="geo-more"><summary>Læs mere</summary><p>Det kigger vi på: Sprogangivelse, struktureret data (schema.org) med din virksomhed som entitet, sameAs-links til fx CVR, LinkedIn og Google Business samt Open Graph til deling.</p></details></div></li>
+        <li class="reveal"><h3>Kan AI citere dig?</h3><div><p>Vi tjekker, om teksten er skrevet, så AI kan tage et svar direkte fra den og henvise til dig.</p><details class="geo-more"><summary>Læs mere</summary><p>Det kigger vi på: FAQ med FAQPage-schema, lister eller en faktaboks, et indledende afsnit der svarer direkte, synlige kontaktoplysninger og en opdateringsdato.</p></details></div></li>
+        <li class="reveal"><h3>Er der nok at komme efter?</h3><div><p>Vi tjekker, om der er tekst nok til, at AI kan forklare, hvad du laver.</p><details class="geo-more"><summary>Læs mere</summary><p>Det kigger vi på: Antal ord på forsiden, om teksten kan læses uden JavaScript, links til eksterne profiler og kilder samt semantisk struktur (main, nav og footer).</p></details></div></li>
+        <li class="reveal"><h3>Er siden klar til Google?</h3><div><p>Vi tjekker det grundlæggende, som afgør, hvordan Google viser din side i søgeresultaterne.</p><details class="geo-more"><summary>Læs mere</summary><p>Det kigger vi på: At siden må vises i Google (ingen noindex), sidetitel og beskrivelse af passende længde, én H1 og flere underoverskrifter, canonical-link, sitemap, alt-tekster på billeder og interne links.</p></details></div></li>
+        <li class="reveal"><h3>Er siden hurtig?</h3><div><p>Vi tjekker, om siden svarer hurtigt og er let at hente, også på mobil.</p><details class="geo-more"><summary>Læs mere</summary><p>Det kigger vi på: Hvor hurtigt serveren svarer, hvor stor forsidens HTML er, om scripts blokerer visningen, antal stylesheets, om billeder længere nede indlæses først ved behov, billedformater (fx WebP), faste billedmål og mobiltilpasning. Det er et estimat ud fra forsidens kode, ikke en fuld hastighedsmåling.</p></details></div></li>
       </ul>
     </div>
   </section>
 </main>
-<script src="geo-audit.js?v=20261218"></script>
+<script src="geo-audit.js?v=20261219"></script>
 </body>
 </html>

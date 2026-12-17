@@ -18,27 +18,37 @@
     statusEl.className = isError ? 'error' : '';
   }
 
-  /* Letforståelige tekster til de fire områder. Samme ordlyd som "Sådan tjekker vi" i geo-audit.html. */
+  /* Letforståelige tekster til de seks områder. Samme ordlyd som "Sådan tjekker vi" i geo-audit.html. */
   var PILLARS = {
     "access": {
       "q": "Kan AI finde dig?",
       "lead": "Vi tjekker, om Google, ChatGPT og andre AI-tjenester overhovedet må og kan læse din hjemmeside.",
-      "more": "Sikker forbindelse (HTTPS), at forsiden svarer uden fejl, at robots.txt ikke blokerer AI-crawlere som GPTBot, ClaudeBot og PerplexityBot, at der er en sitemap, og at der er en llms.txt, som giver AI et kort overblik over din virksomhed."
+      "more": "Sikker forbindelse (HTTPS), at forsiden svarer uden fejl, at robots.txt ikke blokerer AI-crawlere som GPTBot, ClaudeBot og PerplexityBot, og at der er en llms.txt, som giver AI et kort overblik over din virksomhed."
     },
     "understanding": {
       "q": "Kan AI forstå, hvem du er?",
       "lead": "Vi tjekker, om din hjemmeside tydeligt fortæller, hvad virksomheden hedder, hvad I laver, og hvor I holder til.",
-      "more": "Sidetitel og beskrivelse til søgeresultater, sprogangivelse, canonical-link, struktureret data (schema.org) med din virksomhed som entitet, sameAs-links til fx CVR, LinkedIn og Google Business samt Open Graph til deling."
+      "more": "Sprogangivelse, struktureret data (schema.org) med din virksomhed som entitet, sameAs-links til fx CVR, LinkedIn og Google Business samt Open Graph til deling."
     },
     "citability": {
       "q": "Kan AI citere dig?",
       "lead": "Vi tjekker, om teksten er skrevet, så AI kan tage et svar direkte fra den og henvise til dig.",
-      "more": "Én klar H1-overskrift, underoverskrifter, FAQ med FAQPage-schema, lister eller en faktaboks, et indledende afsnit der svarer direkte, synlige kontaktoplysninger og en opdateringsdato."
+      "more": "FAQ med FAQPage-schema, lister eller en faktaboks, et indledende afsnit der svarer direkte, synlige kontaktoplysninger og en opdateringsdato."
     },
     "depth": {
       "q": "Er der nok at komme efter?",
-      "lead": "Vi tjekker, om der er tekst nok til, at AI kan forklare, hvad du laver, og om siden fungerer teknisk, også på mobil.",
-      "more": "Antal ord på forsiden, om teksten kan læses uden JavaScript, alt-tekster på billeder, interne og eksterne links, semantisk struktur (main, nav og footer) og viewport-tag til mobil."
+      "lead": "Vi tjekker, om der er tekst nok til, at AI kan forklare, hvad du laver.",
+      "more": "Antal ord på forsiden, om teksten kan læses uden JavaScript, links til eksterne profiler og kilder samt semantisk struktur (main, nav og footer)."
+    },
+    "seo": {
+      "q": "Er siden klar til Google?",
+      "lead": "Vi tjekker det grundlæggende, som afgør, hvordan Google viser din side i søgeresultaterne.",
+      "more": "At siden må vises i Google (ingen noindex), sidetitel og beskrivelse af passende længde, én H1 og flere underoverskrifter, canonical-link, sitemap, alt-tekster på billeder og interne links."
+    },
+    "speed": {
+      "q": "Er siden hurtig?",
+      "lead": "Vi tjekker, om siden svarer hurtigt og er let at hente, også på mobil.",
+      "more": "Hvor hurtigt serveren svarer, hvor stor forsidens HTML er, om scripts blokerer visningen, antal stylesheets, om billeder længere nede indlæses først ved behov, billedformater (fx WebP), faste billedmål og mobiltilpasning. Det er et estimat ud fra forsidens kode, ikke en fuld hastighedsmåling."
     }
   };
 

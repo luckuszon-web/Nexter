@@ -26,4 +26,4 @@ Lokal test af analysen: `node -e "import('./collect.js').then(m=>m.audit('dinvir
 (Node 22+).
 
 ## Justér scoren
-Alle point og tekster står i `analyze.js` (søjlerne Adgang, Forståelse, Citerbarhed, Dybde à 25 point).
+Alle point og tekster står i `analyze.js` (seks områder: fire om AI, ét om Google-SEO og ét om hastighed, i alt 100 point). De letforståelige tekster til hvert område står i `geo-audit.js` og `geo-audit.html`.
