@@ -60,7 +60,7 @@
       '</div>' +
       '<div class="footer-bottom">' +
         '<span>© ' + new Date().getFullYear() + ' Nexter. Alle rettigheder forbeholdes.</span>' +
-        '<span class="footer-legal"><a href="privatlivspolitik.html">Privatlivspolitik · Cookies</a><a href="llms.txt">llms.txt</a></span>' +
+        '<span class="footer-legal"><a href="privatlivspolitik.html">Privatlivspolitik</a><a href="#" id="cookie-settings">Cookie-indstillinger</a><a href="llms.txt">llms.txt</a></span>' +
       '</div>' +
     '</footer>';
 
@@ -69,6 +69,12 @@
 
   function init() {
     document.body.insertAdjacentHTML('beforeend', footerHTML);
+
+    var cs = document.getElementById('cookie-settings');
+    if (cs) cs.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (window.Cookiebot && typeof window.Cookiebot.renew === 'function') window.Cookiebot.renew();
+    });
 
     var nav = document.getElementById('nav');
     var burger = document.getElementById('hamburger');
