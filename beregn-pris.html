@@ -82,12 +82,12 @@
   </style>
 </head>
 <body>
-<script src="site.js?v=20261224"></script>
+<script src="site.js?v=20261225"></script>
 <script type="module">
   // Kommer man fra Playground (?demo=maler), vises og sendes den valgte effekt med.
   const slug = new URLSearchParams(location.search).get('demo');
   if (slug) {
-    import('./demos/demos.js?v=20261224').then(({ DEMOS }) => {
+    import('./demos/demos.js?v=20261225').then(({ DEMOS }) => {
       const d = DEMOS.find((x) => x.slug === slug);
       if (!d) return;
       window.NEXTER_DEMO = d.name + ': ' + d.effect;

@@ -50,7 +50,7 @@ Elementet skal have en højde og `position: relative`. Fonten arves fra `--font-
 | `colors.ink` | `#4a2a10` | Tekstfarve (lægges som "brændt" i årerne) |
 | `colors.shaving` | `#e2b67c` | Høvlspåner |
 
-Fart: scroll-styringen står i `readScroll()`. Den starter, når ca. 40 % af scenen er synlig, og er færdig, når scenen står under menuen. Animation ved "Høvl det hele": `2300` ms.
+Fart: scroll-styringen står i `readScroll()`. Den starter, hvor scenen står, når siden åbner, og er færdig, når hele scenen er synlig (senest ved menuen). Animation ved "Høvl det hele": `2300` ms.
 
 ### Maler (`maler.js`)
 | Parameter | Standard | Betydning |

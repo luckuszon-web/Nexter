@@ -66,10 +66,14 @@ export default function mount(root, { config = {}, setControls = () => {} } = {}
 
   function measure() { W = el.clientWidth; H = el.clientHeight; narrow = W < 720; el.classList.toggle('narrow', narrow); textH = fl.offsetHeight; }
   function readScroll() {
-    // 0 når ca. 40 % af scenen er kommet ind fra bunden, 1 når scenen står helt fremme under menuen
+    // 0 hvor scenen står, når siden åbner (eller når den kommer ind fra bunden),
+    // 1 når hele scenen er synlig (senest når den når menuen). Så ses det hele uden at scrolle forbi.
     const r = el.getBoundingClientRect(); const vh = window.innerHeight;
-    const nav = 80, start = Math.max(vh * 0.6, nav + 120);
-    scrollP = Math.max(0, Math.min(1, (start - r.top) / (start - nav)));
+    const docTop = r.top + window.scrollY;
+    const nav = 80;
+    const start = Math.max(vh * 0.6, Math.min(docTop, vh - 120));
+    const end = Math.min(start - 150, Math.max(nav, vh - r.height));
+    scrollP = Math.max(0, Math.min(1, (start - r.top) / (start - end)));
     if (scrollP < base) base = scrollP;
   }
   const target = () => Math.min(1, Math.max((scrollP - base) / (1 - base || 1), autoP, manual));
