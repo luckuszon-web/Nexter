@@ -287,7 +287,7 @@
   <noscript><style>.reveal,.reveal-left,.reveal-right{opacity:1!important;transform:none!important}</style></noscript>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=20261218" />
+  <link rel="stylesheet" href="style.css?v=20261219" />
   <!-- Meta Pixel: starter først, når besøgende har givet samtykke til marketing (Cookiebot) -->
   <script type="text/plain" data-cookieconsent="marketing">
     !function(f,b,e,v,n,t,s)
@@ -324,6 +324,14 @@
 
 
     /* HVORFOR NEXTER */
+    .why-geo { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--border); max-width: 460px; }
+    .why-geo-title { font-family: var(--font-head); font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+    .why-geo-text { margin-top: 6px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+    .why-geo-row { display: flex; gap: 8px; margin-top: 16px; }
+    .why-geo-row input { flex: 1; min-width: 0; padding: 14px 20px; border: 1px solid var(--border); border-radius: 100px; font: inherit; font-size: 16px; background: #fff; color: var(--text); }
+    .why-geo-row input:focus { outline: none; border-color: var(--accent2); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+    .why-geo-row button { cursor: pointer; border: none; font: inherit; font-weight: 600; font-size: 14px; white-space: nowrap; }
+    @media (max-width: 420px) { .why-geo-row { flex-direction: column; } .why-geo-row button { padding: 14px 20px; } }
     .why-title { font-family: var(--font-head); font-size: clamp(22px,2.2vw,28px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 14px; }
     .why-them, .why-us { font-size: 16px; line-height: 1.7; max-width: 580px; }
     .why-them { color: var(--muted); }
@@ -646,34 +654,43 @@
     <div class="split-intro reveal-left">
       <h2 class="s-title" id="why-title">Et moderne alternativ til det traditionelle webbureau</h2>
       <p class="s-sub">Mange webbureauer bygger stadig på tunge systemer og gamle skabeloner, og sender en fast regning hvert år. Vi gør det anderledes.</p>
+      <form class="why-geo" action="geo-audit.html" method="get">
+        <h3 class="why-geo-title">Hvor klar er din hjemmeside?</h3>
+        <p class="why-geo-text">Tjek gratis, hvordan din hjemmeside klarer sig hos Google og i AI-svar. Du får en score og konkrete forbedringspunkter.</p>
+        <label for="why-geo-url" class="visually-hidden">Adresse på din hjemmeside</label>
+        <div class="why-geo-row">
+          <input id="why-geo-url" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="dinvirksomhed.dk" required />
+          <button type="submit" class="btn-primary">Tjek min side</button>
+        </div>
+      </form>
     </div>
     <ul class="rows">
-      <li class="svc-item reveal delay-1">
+      <li class="row reveal delay-1">
         <h3 class="why-title">Bygget fra bunden, ikke på en skabelon</h3>
         <p class="why-them"><b>Mange bureauer</b> genbruger en skabelon eller et tungt system med plugins, der skal opdateres og kan blive en sikkerhedsrisiko.</p>
         <p class="why-us"><b>Nexter</b> bygger din hjemmeside skræddersyet i ren, hurtig kode, så den både loader hurtigt og er nem at holde i gang.</p>
       </li>
-      <li class="svc-item reveal delay-2">
+      <li class="row reveal delay-2">
         <h3 class="why-title">Klar til både Google og AI-svar</h3>
         <p class="why-them"><b>Mange bureauer</b> stopper ved klassisk SEO, hvis de overhovedet tænker på søgning.</p>
         <p class="why-us"><b>Nexter</b> bygger til Google (SEO) og til AI-svar fra ChatGPT, Gemini og Perplexity (GEO), fordi det er dér, flere og flere starter deres søgning.</p>
       </li>
-      <li class="svc-item reveal delay-3">
+      <li class="row reveal delay-3">
         <h3 class="why-title">llms.txt og struktureret data</h3>
         <p class="why-them"><b>Mange hjemmesider</b> er skrevet til mennesker alene, så AI må gætte, hvad virksomheden laver.</p>
         <p class="why-us"><b>Nexter</b> tilføjer en llms.txt, en lille tekstfil der giver AI et kort, ærligt overblik over, hvem du er, hvad du tilbyder og hvilke sider der er vigtigst, samt struktureret data (schema.org) og tydelige svar, som AI kan citere korrekt.</p>
       </li>
-      <li class="svc-item reveal delay-4">
+      <li class="row reveal delay-4">
         <h3 class="why-title">Ingen fast, dyr regning hvert år</h3>
         <p class="why-them"><b>Mange bureauer</b> tager et fast og dyrt beløb hvert år for drift og vedligehold, uanset om der er sket noget på hjemmesiden.</p>
         <p class="why-us"><b>Nexter</b> tager ikke et fast beløb hvert år, hvis der ikke er ændringer på hjemmesiden. Du betaler for arbejde, ikke for en aftale.</p>
       </li>
-      <li class="svc-item reveal delay-4">
+      <li class="row reveal delay-4">
         <h3 class="why-title">Du ejer det hele</h3>
         <p class="why-them"><b>Nogle bureauer</b> låser hjemmesiden til deres eget system, så den er svær at flytte.</p>
         <p class="why-us"><b>Nexter</b> lader dig eje 100% af kode og design, når hjemmesiden er leveret og betalt.</p>
       </li>
-      <li class="svc-item reveal delay-4">
+      <li class="row reveal delay-4">
         <h3 class="why-title">Leveret på dage</h3>
         <p class="why-them"><b>Lange projektforløb</b> med mange møder er ikke ualmindeligt.</p>
         <p class="why-us"><b>Nexter</b> leverer på gennemsnitligt 5 dage, fordi vi arbejder direkte og uden unødige led.</p>

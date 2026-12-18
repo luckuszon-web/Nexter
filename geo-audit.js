@@ -127,8 +127,7 @@
     out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
+  function run() {
     if (!API) return;
     var v = input.value.trim();
     if (!v) { setStatus('Skriv adressen på din hjemmeside, fx dinvirksomhed.dk.', true); input.focus(); return; }
@@ -144,5 +143,14 @@
       })
       .catch(function () { setStatus('Vi kunne ikke få forbindelse til tjekket. Prøv igen om et øjeblik.', true); })
       .then(function () { btn.disabled = false; btn.textContent = 'Tjek min hjemmeside'; });
-  });
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+
+  /* Kommer man fra forsiden med ?url=, udfyldes feltet, og tjekket starter med det samme. */
+  var preset = new URLSearchParams(location.search).get('url');
+  if (preset) {
+    input.value = preset.slice(0, 300);
+    if (history.replaceState) history.replaceState(null, '', location.pathname);
+    run();
+  }
 })();

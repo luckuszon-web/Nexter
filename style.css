@@ -179,3 +179,5 @@ footer .logo { color: var(--text); }
   .s-title { font-size: clamp(26px, 7.4vw, 32px); }
   .cta-title { font-size: clamp(26px, 7.6vw, 34px); }
 }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
