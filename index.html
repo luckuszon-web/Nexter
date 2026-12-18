@@ -358,6 +358,22 @@
     .rows { list-style: none; border-top: 1px solid var(--border); }
     .row { padding: 40px 0; border-bottom: 1px solid var(--border); }
     .row:last-child { border-bottom: none; }
+    .svc-intro { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 40px; margin-bottom: 36px; }
+    .svc-intro .s-sub { margin: 0; max-width: 440px; }
+    .svc-grid { list-style: none; display: grid; grid-template-columns: repeat(4,1fr); gap: 0 40px; }
+    .svc-item { padding-top: 24px; border-top: 1px solid var(--border); }
+    .svc-item .svc-name { font-size: clamp(26px,2.3vw,34px); }
+    .svc-item:hover .svc-name b { color: var(--accent2); }
+    .svc-item .svc-kind { margin-top: 12px; font-size: 15px; }
+    .svc-item .svc-text { font-size: 15px; line-height: 1.65; }
+    @media (max-width: 1100px) { .svc-grid { grid-template-columns: 1fr 1fr; gap: 36px 40px; } }
+    @media (max-width: 640px) {
+      .svc-intro { margin-bottom: 20px; }
+      .svc-grid { grid-template-columns: 1fr; gap: 0; }
+      .svc-item { padding: 20px 0; }
+      .svc-item:last-child { padding-bottom: 0; }
+      .svc-item .svc-kind { margin-top: 8px; }
+    }
     .svc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
     .svc-name { font-family: var(--font-head); font-size: clamp(32px,3.6vw,50px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
     .svc-name span { font-weight: 400; color: var(--muted); }
@@ -587,34 +603,34 @@
 </section>
 
 <section id="services" aria-labelledby="svc-title">
-  <div class="wrap split">
-    <div class="split-intro reveal-left">
+  <div class="wrap">
+    <div class="svc-intro reveal">
       <h2 class="s-title" id="svc-title">Hvad vi tilbyder</h2>
       <p class="s-sub">Fra første søgning til tilbagevendende kunde. Ét team, ét ansvar.</p>
     </div>
-    <ul class="rows">
-      <li class="row reveal delay-1">
+    <ul class="svc-grid">
+      <li class="svc-item reveal delay-1">
         <div class="svc-head">
           <h3 class="svc-name"><span>Bliv</span> <b>fundet</b></h3>
         </div>
         <p class="svc-kind">SEO, SEM &amp; GEO</p>
-        <p class="svc-text">Vis dig på Google og i AI-svar fra ChatGPT, Gemini og Perplexity – med SEO, søgeannoncer og GEO.</p>
+        <p class="svc-text">Vis dig på Google og i AI-svar fra ChatGPT, Gemini og Perplexity med SEO, søgeannoncer og GEO.</p>
       </li>
-      <li class="row reveal delay-2">
+      <li class="svc-item reveal delay-2">
         <div class="svc-head">
           <h3 class="svc-name"><span>Bliv</span> <b>valgt</b></h3>
         </div>
         <p class="svc-kind">Webdesign &amp; udvikling</p>
         <p class="svc-text">Skræddersyet design, der afspejler din identitet og omdanner besøgende til betalende kunder.</p>
       </li>
-      <li class="row reveal delay-3">
+      <li class="svc-item reveal delay-3">
         <div class="svc-head">
           <h3 class="svc-name"><span>Bliv</span> <b>husket</b></h3>
         </div>
         <p class="svc-kind">Meta og email marketing</p>
         <p class="svc-text">Meta Pixel og Klaviyo følger op på dem, der har kigget forbi, så du kan målrette de rigtige kunder og øge salget.</p>
       </li>
-      <li class="row reveal delay-4">
+      <li class="svc-item reveal delay-4">
         <div class="svc-head">
           <h3 class="svc-name"><span>Bliv</span> <b>passet på</b></h3>
         </div>
@@ -632,32 +648,32 @@
       <p class="s-sub">Mange webbureauer bygger stadig på tunge systemer og gamle skabeloner, og sender en fast regning hvert år. Vi gør det anderledes.</p>
     </div>
     <ul class="rows">
-      <li class="row reveal delay-1">
+      <li class="svc-item reveal delay-1">
         <h3 class="why-title">Bygget fra bunden, ikke på en skabelon</h3>
         <p class="why-them"><b>Mange bureauer</b> genbruger en skabelon eller et tungt system med plugins, der skal opdateres og kan blive en sikkerhedsrisiko.</p>
         <p class="why-us"><b>Nexter</b> bygger din hjemmeside skræddersyet i ren, hurtig kode, så den både loader hurtigt og er nem at holde i gang.</p>
       </li>
-      <li class="row reveal delay-2">
+      <li class="svc-item reveal delay-2">
         <h3 class="why-title">Klar til både Google og AI-svar</h3>
         <p class="why-them"><b>Mange bureauer</b> stopper ved klassisk SEO, hvis de overhovedet tænker på søgning.</p>
         <p class="why-us"><b>Nexter</b> bygger til Google (SEO) og til AI-svar fra ChatGPT, Gemini og Perplexity (GEO), fordi det er dér, flere og flere starter deres søgning.</p>
       </li>
-      <li class="row reveal delay-3">
+      <li class="svc-item reveal delay-3">
         <h3 class="why-title">llms.txt og struktureret data</h3>
         <p class="why-them"><b>Mange hjemmesider</b> er skrevet til mennesker alene, så AI må gætte, hvad virksomheden laver.</p>
         <p class="why-us"><b>Nexter</b> tilføjer en llms.txt, en lille tekstfil der giver AI et kort, ærligt overblik over, hvem du er, hvad du tilbyder og hvilke sider der er vigtigst, samt struktureret data (schema.org) og tydelige svar, som AI kan citere korrekt.</p>
       </li>
-      <li class="row reveal delay-4">
+      <li class="svc-item reveal delay-4">
         <h3 class="why-title">Ingen fast, dyr regning hvert år</h3>
         <p class="why-them"><b>Mange bureauer</b> tager et fast og dyrt beløb hvert år for drift og vedligehold, uanset om der er sket noget på hjemmesiden.</p>
         <p class="why-us"><b>Nexter</b> tager ikke et fast beløb hvert år, hvis der ikke er ændringer på hjemmesiden. Du betaler for arbejde, ikke for en aftale.</p>
       </li>
-      <li class="row reveal delay-4">
+      <li class="svc-item reveal delay-4">
         <h3 class="why-title">Du ejer det hele</h3>
         <p class="why-them"><b>Nogle bureauer</b> låser hjemmesiden til deres eget system, så den er svær at flytte.</p>
         <p class="why-us"><b>Nexter</b> lader dig eje 100% af kode og design, når hjemmesiden er leveret og betalt.</p>
       </li>
-      <li class="row reveal delay-4">
+      <li class="svc-item reveal delay-4">
         <h3 class="why-title">Leveret på dage</h3>
         <p class="why-them"><b>Lange projektforløb</b> med mange møder er ikke ualmindeligt.</p>
         <p class="why-us"><b>Nexter</b> leverer på gennemsnitligt 5 dage, fordi vi arbejder direkte og uden unødige led.</p>
