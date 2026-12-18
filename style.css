@@ -23,7 +23,10 @@
 }
 
 html { scroll-behavior: smooth; overflow-x: hidden; max-width: 100%; }
+
 body { background: var(--bg); color: var(--text); font-family: var(--font-body); overflow-x: hidden; max-width: 100%; }
+/* clip i stedet for hidden, så position: sticky virker (hidden gør html/body til scroll-container). */
+@supports (overflow-x: clip) { html, body { overflow-x: clip; } }
 
 /* ACCESSIBILITY */
 .skip-link { position: absolute; left: 16px; top: -64px; z-index: 300; background: var(--accent); color: white; padding: 12px 20px; border-radius: 12px; font-size: 14px; font-weight: 600; text-decoration: none; transition: top 0.2s; }
