@@ -66,8 +66,10 @@ export default function mount(root, { config = {}, setControls = () => {} } = {}
 
   function measure() { W = el.clientWidth; H = el.clientHeight; narrow = W < 720; el.classList.toggle('narrow', narrow); textH = fl.offsetHeight; }
   function readScroll() {
+    // 0 når ca. 40 % af scenen er kommet ind fra bunden, 1 når scenen står helt fremme under menuen
     const r = el.getBoundingClientRect(); const vh = window.innerHeight;
-    scrollP = Math.max(0, Math.min(1, (vh * 0.05 - r.top) / (r.height * 0.55)));
+    const nav = 80, start = Math.max(vh * 0.6, nav + 120);
+    scrollP = Math.max(0, Math.min(1, (start - r.top) / (start - nav)));
     if (scrollP < base) base = scrollP;
   }
   const target = () => Math.min(1, Math.max((scrollP - base) / (1 - base || 1), autoP, manual));
