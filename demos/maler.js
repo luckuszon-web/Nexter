@@ -149,6 +149,14 @@ export default function mount(root, { config = {}, setControls = () => {} } = {}
     } else drawScene(cctx, W, H, c, col);
   }
   function renderGray() {
+    // Hurtig vej: lad grafikkortet lave gråtonerne (Chrome, Firefox, Safari 18+)
+    if ('filter' in gctx && typeof gctx.filter === 'string') {
+      gctx.setTransform(1, 0, 0, 1, 0, 0);
+      gctx.filter = 'grayscale(1) contrast(0.78) brightness(1.12)';
+      gctx.drawImage(color, 0, 0);
+      gctx.filter = 'none';
+      if (gctx.filter === 'none') return;
+    }
     const d = cctx.getImageData(0, 0, color.width, color.height);
     const p = d.data;
     for (let i = 0; i < p.length; i += 4) {
