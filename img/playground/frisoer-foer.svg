@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <!-- Pladsholder: udskift med et rigtigt "før"-foto (samme filnavn eller ny sti i demos/demos.js) -->
+  <rect width="1600" height="1000" fill="#c9ccd1"/>
+  <circle cx="800" cy="420" r="420" fill="#d6d8dc"/>
+  <path d="M520 1000 C540 820 650 760 800 760 C950 760 1060 820 1080 1000 Z" fill="#7d8590"/>
+  <rect x="752" y="640" width="96" height="140" rx="40" fill="#b9a493"/>
+  <ellipse cx="800" cy="480" rx="150" ry="185" fill="#c7b2a1"/>
+  <path d="M600 520 C560 330 640 230 760 220 C900 200 1010 280 1010 420 C1030 520 1080 640 1040 760 C1010 690 990 620 960 560 C980 470 950 380 900 350 C840 400 740 410 680 380 C650 440 660 520 650 600 C620 640 600 700 580 760 C560 680 590 600 600 520 Z" fill="#6f6a66"/>
+  <path d="M640 300 C600 250 560 260 540 230 M930 270 C980 220 1020 240 1050 210 M700 240 C690 190 650 170 640 140 M880 230 C900 180 940 170 950 140 M1000 380 C1060 380 1080 340 1110 330 M610 420 C550 420 530 380 500 370" stroke="#6f6a66" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <text x="40" y="970" font-family="sans-serif" font-size="22" fill="#8a8f96">Pladsholderbillede: før</text>
+</svg>

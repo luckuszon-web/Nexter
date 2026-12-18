@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <!-- Pladsholder: udskift med et rigtigt "efter"-foto (samme filnavn eller ny sti i demos/demos.js) -->
+  <defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b2416"/><stop offset=".55" stop-color="#6b3c22"/><stop offset="1" stop-color="#a8683c"/></linearGradient></defs>
+  <rect width="1600" height="1000" fill="#f3d9c8"/>
+  <circle cx="800" cy="420" r="420" fill="#f8e6da"/>
+  <path d="M520 1000 C540 820 650 760 800 760 C950 760 1060 820 1080 1000 Z" fill="#1f3b4d"/>
+  <rect x="752" y="640" width="96" height="140" rx="40" fill="#e0b394"/>
+  <ellipse cx="800" cy="480" rx="150" ry="185" fill="#eec3a5"/>
+  <path d="M628 560 C590 360 660 250 800 245 C950 240 1018 350 980 560 C1000 610 1010 650 990 690 C960 650 950 600 948 540 C950 430 900 370 860 350 C820 400 740 420 690 410 C660 470 655 540 660 600 C650 650 630 690 612 700 C600 660 610 610 628 560 Z" fill="url(#h)"/>
+  <path d="M700 300 C760 270 860 270 920 320" stroke="#c98b58" stroke-width="10" stroke-linecap="round" fill="none" opacity=".7"/>
+  <text x="40" y="970" font-family="sans-serif" font-size="22" fill="#b08a76">Pladsholderbillede: efter</text>
+</svg>

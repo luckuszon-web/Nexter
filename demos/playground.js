@@ -3,7 +3,8 @@
   pause når demoen ikke ses, og reduceret bevægelse.
 
   En demo-fil eksporterer:  export default function mount(el, ctx) { ... return api }
-    ctx  = { config, reducedMotion, setControls(list) }
+    ctx  = { config, reducedMotion, setControls(list), overlay }
+    overlay = et lag over scenen, som IKKE er skjult for skærmlæsere (til fx et tastaturstyret håndtag).
     api  = { play(), pause(), resume(), showFinal(), destroy() }   (alle valgfri)
   setControls([{ label, onClick }]) viser rigtige knapper over scenen (tilgængelige).
 */
@@ -15,6 +16,7 @@ const $ = (id) => document.getElementById(id);
 const tabsEl = $('pg-tabs');
 const frame = $('pg-frame');
 const controlsEl = $('pg-controls');
+const overlayEl = $('pg-overlay');
 const stage = $('pg-panel');
 const effectEl = $('pg-effect');
 const descEl = $('pg-desc');
@@ -105,6 +107,7 @@ async function select(slug, push) {
   const old = current;
   current = null;
   setControls([]);
+  overlayEl.textContent = '';
   if (old) {
     old.api.pause && old.api.pause();
     old.el.classList.remove('is-in');
@@ -135,6 +138,7 @@ async function select(slug, push) {
   const api = mod.default(el, {
     config: d.config,
     reducedMotion: reduced,
+    overlay: overlayEl,
     setControls: (list) => { if (current && current.el === el) setControls(list); else el._pending = list; },
   }) || {};
   current = { slug: d.slug, api, el };
