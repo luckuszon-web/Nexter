@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="fbbb5562-d440-4ce2-afde-880e0015dd25" data-blockingmode="auto" type="text/javascript"></script>
+  <title>Playground: se hvad din hjemmeside kunne gøre | Nexter</title>
+  <meta name="description" content="Prøv interaktive effekter til hjemmesider for håndværkere, caféer, frisører og butikker. Vælg din branche, og se hvad din hjemmeside kunne gøre." />
+  <link rel="canonical" href="https://nexter.dk/playground" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nexter.dk/playground" />
+  <meta property="og:title" content="Playground: se hvad din hjemmeside kunne gøre | Nexter" />
+  <meta property="og:description" content="Interaktive effekter til hjemmesider for lokale virksomheder. Vælg din branche og prøv selv." />
+  <meta property="og:locale" content="da_DK" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=20261220" />
+  <link rel="stylesheet" href="demos/playground.css?v=20261221" />
+  <link rel="modulepreload" href="demos/playground.js?v=20261221" />
+</head>
+<body>
+<script src="site.js?v=20261221"></script>
+
+<main id="main" class="pg">
+  <section class="pg-hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <h1 class="page-title" id="page-title">Se hvad din hjemmeside kunne gøre</h1>
+      <p class="page-lead">Vælg en branche og prøv selv. Hver effekt kan bygges ind i din hjemmeside, med dine farver, tekster og billeder.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="pg-tabs" id="pg-tabs" role="tablist" aria-label="Vælg branche"></div>
+  </div>
+
+  <section class="pg-stage" id="pg-panel" role="tabpanel" aria-labelledby="pg-effect">
+    <div class="pg-frame" id="pg-frame" aria-hidden="true"></div>
+    <div class="pg-controls" id="pg-controls"></div>
+    <noscript><p class="pg-noscript">Demoerne kræver JavaScript.</p></noscript>
+  </section>
+
+  <section class="pg-info" aria-live="polite">
+    <div class="wrap pg-info-inner">
+      <div>
+        <h2 class="pg-effect" id="pg-effect">&nbsp;</h2>
+        <p class="pg-desc" id="pg-desc">&nbsp;</p>
+      </div>
+      <div class="pg-buy">
+        <p class="pg-price" id="pg-price" hidden></p>
+        <a class="btn-primary" id="pg-cta" href="beregn-pris.html">Vil du have den her? Beregn pris</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pg-reviews" aria-labelledby="pg-reviews-title">
+    <div class="wrap pg-reviews-head">
+      <h2 class="pg-reviews-title" id="pg-reviews-title">Anmeldelser, der tæller</h2>
+      <p class="pg-reviews-sub">Kan bygges ind under alle effekter. Eksempel med fiktive anmeldelser.</p>
+    </div>
+    <div id="pg-reviews" aria-hidden="true"></div>
+  </section>
+</main>
+
+<script type="module" src="demos/playground.js?v=20261221"></script>
+</body>
+</html>

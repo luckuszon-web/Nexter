@@ -55,6 +55,7 @@ Se alle svar på forsiden: https://nexter.dk/#faq
 
 - [Forside](https://nexter.dk/): Overblik, fakta, eksempler og FAQ.
 - [Gratis GEO-tjek](https://nexter.dk/geo-audit.html): Gratis værktøj, hvor man indtaster adressen på sin hjemmeside og får en score (0-100) for, hvor klar den er til Google og AI-svar, og hvor hurtig den er, samt konkrete forbedringspunkter.
+- [Playground](https://nexter.dk/playground): Interaktive eksempler på effekter, Nexter kan bygge ind i hjemmesider for fx elektrikere og malere. Vælg branche og prøv selv.
 - [Beregn din pris](https://nexter.dk/beregn-pris.html): Interaktiv beregner baseret på 5 korte spørgsmål.
 - [Privatlivspolitik](https://nexter.dk/privatlivspolitik.html)
 

@@ -26,6 +26,8 @@
   <link rel="stylesheet" href="style.css?v=20261220" />
   <style>
     .calc-wrap { max-width:720px; }
+    .demo-pick { margin-top:20px; font-size:16px; }
+    .demo-pick a { color:var(--accent2); }
     .progress-wrap { margin-bottom:48px; }
     .progress-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
     .progress-label { font-size:13px; color:var(--muted); font-weight:500; }
@@ -80,13 +82,29 @@
   </style>
 </head>
 <body>
-<script src="site.js?v=20261217"></script>
+<script src="site.js?v=20261221"></script>
+<script type="module">
+  // Kommer man fra Playground (?demo=maler), vises og sendes den valgte effekt med.
+  const slug = new URLSearchParams(location.search).get('demo');
+  if (slug) {
+    import('./demos/demos.js?v=20261221').then(({ DEMOS }) => {
+      const d = DEMOS.find((x) => x.slug === slug);
+      if (!d) return;
+      window.NEXTER_DEMO = d.name + ': ' + d.effect;
+      const el = document.getElementById('demoPick');
+      el.textContent = 'Du er interesseret i: ' + d.name + '-effekten (' + d.effect.toLowerCase() + '). ';
+      const a = document.createElement('a'); a.href = 'playground?demo=' + encodeURIComponent(d.slug); a.textContent = 'Se den igen';
+      el.appendChild(a); el.hidden = false;
+    });
+  }
+</script>
 
 <main id="main">
 <section class="page-hero" aria-labelledby="page-title" style="padding-bottom:40px;">
   <div class="wrap">
     <h1 class="page-title" id="page-title">Beregn min pris</h1>
     <p class="page-lead" style="margin-bottom:0;">Besvar 5 korte spørgsmål og få et prisestimat på din skræddersyede hjemmeside – gratis og uforpligtende.</p>
+    <p class="demo-pick" id="demoPick" hidden></p>
   </div>
 </section>
 <section class="page-section" style="padding-top:0;padding-bottom:100px;">
@@ -276,6 +294,7 @@
     data.append('navn', name);
     data.append('telefon', phone);
     data.append('email', email || '—');
+    if (window.NEXTER_DEMO) data.append('tilkøb fra Playground', window.NEXTER_DEMO);
     data.append('prisestimat', `${low.toLocaleString('da-DK')}–${high.toLocaleString('da-DK')} kr.`);
     steps.forEach((s, i) => {
       if (answers[i] !== undefined) {

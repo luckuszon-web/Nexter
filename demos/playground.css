@@ -1,0 +1,91 @@
+/* Playground. Rammen bruger style.css; her står kun det, der er særligt for siden. */
+
+.pg .wrap { padding-left: 56px; padding-right: 56px; box-sizing: content-box; }
+.pg-hero { padding: 140px 0 20px; }
+.pg-hero .page-lead { margin-bottom: 0; }
+
+/* ----- Branchevælger ----- */
+.pg-tabs {
+  display: flex; gap: 8px; height: 64px; align-items: center;
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  margin: 12px -56px 16px; padding: 0 56px; scroll-padding: 0 56px;
+}
+.pg-tabs::-webkit-scrollbar { display: none; }
+.pg-tab {
+  flex: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 600;
+  color: var(--text); background: #fff; border: 1px solid var(--border);
+  padding: 12px 22px; border-radius: 100px; min-height: 46px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.pg-tab:hover { border-color: rgba(15,23,42,0.25); transform: translateY(-1px); }
+.pg-tab[aria-selected="true"] { background: var(--text); color: #fff; border-color: var(--text); }
+.pg-tab:focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; }
+
+/* ----- Scenen (fast højde = intet layout-skift) ----- */
+.pg-stage { position: relative; height: 88vh; height: 88svh; min-height: 520px; max-height: 900px; background: #e9e2d6; overflow: hidden; contain: strict; }
+.pg-frame { position: absolute; inset: 0; }
+.pg-demo { position: absolute; inset: 0; opacity: 0; transform: scale(1.02); transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+.pg-demo.is-in { opacity: 1; transform: none; }
+.pg-demo.is-out { opacity: 0; transform: scale(0.97); transition-duration: 0.28s; }
+.pg-loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 14px; opacity: 0; transition: opacity 0.3s 0.25s; }
+.pg-loading.show { opacity: 1; }
+
+.pg-controls { position: absolute; left: 0; right: 0; bottom: 20px; display: flex; justify-content: center; gap: 10px; pointer-events: none; z-index: 5; }
+.pg-controls button {
+  pointer-events: auto; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600;
+  padding: 13px 24px; border-radius: 100px; border: 1px solid rgba(255,255,255,0.4);
+  background: rgba(15,23,42,0.78); color: #fff; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  min-height: 46px; transition: transform 0.2s, background 0.2s;
+}
+.pg-controls button:hover { transform: translateY(-1px); background: rgba(15,23,42,0.9); }
+.pg-controls button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.pg-noscript { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+
+/* ----- Tekst, pris og CTA ----- */
+.pg-info { padding: 36px 0 20px; }
+.pg-info-inner { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: end; min-height: 120px; }
+.pg-effect { font-family: var(--font-head); font-size: clamp(26px,3vw,38px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.pg-desc { margin-top: 10px; font-size: 17px; line-height: 1.65; color: var(--muted); max-width: 620px; }
+.pg-buy { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.pg-price { font-size: 17px; font-weight: 700; }
+
+/* ----- Anmeldelser ----- */
+.pg-reviews { padding: 44px 0 72px; }
+.pg-reviews-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; margin-bottom: 24px; }
+.pg-reviews-title { font-family: var(--font-head); font-size: clamp(22px,2.4vw,30px); font-weight: 800; letter-spacing: -0.02em; }
+.pg-reviews-sub { font-size: 14px; color: var(--muted); }
+#pg-reviews { min-height: 280px; }
+.rv-score { display: flex; align-items: baseline; gap: 12px; padding: 0 max(56px, calc((100% - 1200px) / 2)); margin-bottom: 20px; font-family: var(--font-head); }
+.rv-num { font-size: clamp(48px,6vw,72px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; min-width: 2.2ch; }
+.rv-star { font-size: clamp(32px,4vw,48px); color: #f5a524; line-height: 1; }
+.rv-count { font-size: 16px; font-weight: 600; color: var(--muted); font-family: var(--font-body); }
+.rv-track { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.rv-row { display: flex; gap: 16px; width: max-content; animation: rv-scroll var(--rv-dur, 50s) linear infinite; }
+.rv-row.paused { animation-play-state: paused; }
+.rv-card { width: 300px; flex: none; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; }
+.rv-card b { display: block; font-size: 14px; margin-top: 10px; }
+.rv-card p { font-size: 15px; line-height: 1.55; }
+.rv-card .rv-stars { color: #f5a524; letter-spacing: 2px; font-size: 14px; margin-bottom: 8px; }
+@keyframes rv-scroll { to { transform: translateX(-50%); } }
+
+@media (max-width: 900px) {
+  .pg .wrap { padding-left: 20px; padding-right: 20px; }
+  .rv-score { padding: 0 20px; }
+}
+@media (max-width: 760px) {
+  .pg-hero { padding: 104px 0 8px; }
+  .pg-tabs { margin: 8px -20px 12px; padding: 0 20px; height: 60px; }
+  .pg-stage { height: 76vh; height: 76svh; min-height: 480px; }
+  .pg-info { padding: 24px 0 12px; }
+  .pg-info-inner { grid-template-columns: 1fr; min-height: 200px; }
+  .pg-buy { align-items: stretch; }
+  .pg-buy .btn-primary { text-align: center; }
+  .pg-desc { font-size: 16px; }
+  .rv-card { width: 260px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-demo, .pg-demo.is-out { transition: opacity 0.2s; transform: none; }
+  .rv-row { animation: none; }
+  .rv-track { overflow-x: auto; }
+}

@@ -50,6 +50,7 @@
           '<a href="' + home + '#hvorfor-nexter">Hvorfor Nexter</a>' +
           '<a href="' + home + '#portfolio">Vores arbejde</a>' +
           '<a href="' + home + '#faq">Ofte stillede spørgsmål</a>' +
+          '<a href="playground">Playground</a>' +
         '</div>' +
         '<div class="footer-col"><h5>Kontakt</h5>' +
           '<a href="mailto:Kontakt@nexter.dk">Kontakt@nexter.dk</a>' +
