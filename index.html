@@ -507,6 +507,21 @@
     .work-frame { border-radius: 24px; overflow: hidden; border: 1px solid var(--border); background: #fff; box-shadow: 0 20px 50px -20px rgba(30,64,175,0.14); transition: transform 0.3s, box-shadow 0.3s; }
     .work-link:hover .work-frame, .work-link:focus-visible .work-frame { transform: translateY(-6px); box-shadow: 0 28px 60px -20px rgba(30,64,175,0.28); }
     .work-shot { aspect-ratio: 5/3; overflow: hidden; }
+    /* Effekter, Nexter selv bruger (samme idé som i Playground, men stille) */
+    .fx .work-frame { position: relative; transform: perspective(1100px) translate3d(var(--tx,0px), var(--ty,0px), 0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); }
+    .fx .work-link:hover .work-frame { transform: perspective(1100px) translate3d(var(--tx,0px), calc(var(--ty,0px) - 6px), 0) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); }
+    .fx .work-link.tilting .work-frame { transition: transform 0.12s linear, box-shadow 0.3s; }
+    .fx .work-frame::after { content: ''; position: absolute; left: -50%; top: -50%; width: 200%; height: 200%; background: radial-gradient(circle at center, rgba(255,255,255,0.35), rgba(255,255,255,0) 38%); transform: translate3d(var(--gx,0%), var(--gy,0%), 0); opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+    .fx .work-link.tilting .work-frame::after { opacity: 1; }
+    .fx .aud-photo-card img { filter: grayscale(1) contrast(0.92); }
+    .fx .aud-photo-card::before { content: ''; position: absolute; inset: 0; z-index: 1; background: var(--img) center / cover no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path 1.8s cubic-bezier(0.65,0,0.25,1), transform 0.7s ease; }
+    .fx .aud-photo-card.painted::before { clip-path: inset(0 0 0 0); }
+    .fx .aud-photo-card:hover::before { transform: scale(1.05); }
+    .fx .aud-photo-card .aud-photo-overlay, .fx .aud-photo-card .aud-photo-text { z-index: 2; }
+    @media (min-width: 901px) {
+      .fx .aud-photo-card:nth-child(2)::before { transition-delay: 0.25s, 0s; }
+      .fx .aud-photo-card:nth-child(3)::before { transition-delay: 0.5s, 0s; }
+    }
     .work-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform 0.7s ease; }
     .work-link:hover .work-shot img { transform: scale(1.04); }
     .work-meta { margin-top: 20px; }
@@ -846,7 +861,7 @@
   <div class="reveal"><h2 class="s-title" id="aud-title">Bygget til lokale</h2>
     <p class="s-sub" style="max-width:640px;">Nexter bygger hjemmesider til lokale virksomheder i Danmark – især håndværkere, restauranter og caféer, butikker og selvstændige.</p></div>
   <div class="aud-photo-grid">
-    <div class="aud-photo-card reveal delay-1">
+    <div style="--img:url('img/craftsman.jpg')" class="aud-photo-card reveal delay-1">
       <img src="img/craftsman.jpg" alt="Håndværkere" loading="lazy" decoding="async" width="1280" height="853">
       <div class="aud-photo-overlay"></div>
       <div class="aud-photo-text">
@@ -854,7 +869,7 @@
         <p>Tømrere, VVS'ere, malere og elektrikere der vil have flere leads.</p>
       </div>
     </div>
-    <div class="aud-photo-card reveal delay-2">
+    <div style="--img:url('img/cafe.jpg')" class="aud-photo-card reveal delay-2">
       <img src="img/cafe.jpg" alt="Restauranter og caféer" loading="lazy" decoding="async" width="613" height="920">
       <div class="aud-photo-overlay"></div>
       <div class="aud-photo-text">
@@ -862,7 +877,7 @@
         <p>Menu, booking og en stemningsfuld præsentation der giver lyst til besøg.</p>
       </div>
     </div>
-    <div class="aud-photo-card reveal delay-3">
+    <div style="--img:url('img/shop.jpg')" class="aud-photo-card reveal delay-3">
       <img src="img/shop.jpg" alt="Butikker og selvstændige" loading="lazy" decoding="async" width="1280" height="853">
       <div class="aud-photo-overlay"></div>
       <div class="aud-photo-text">
@@ -979,6 +994,43 @@
   </div>
 </div>
 <script>
+  /* Små effekter på Nexters egen side: kort der vipper efter musen, og billeder der males i farve.
+     Kun med JavaScript, og ikke ved reduceret bevægelse. */
+  (function () {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('fx');
+
+    // "Vores arbejde": vip og træk let mod musen (kun mus/trackpad)
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      document.querySelectorAll('.work-link').forEach(function (link) {
+        var frame = link.querySelector('.work-frame'), raf = 0, ev = null;
+        function apply() {
+          raf = 0;
+          var r = frame.getBoundingClientRect();
+          var nx = (ev.clientX - r.left) / r.width - 0.5, ny = (ev.clientY - r.top) / r.height - 0.5;
+          frame.style.setProperty('--ry', (nx * 7).toFixed(2) + 'deg');
+          frame.style.setProperty('--rx', (-ny * 7).toFixed(2) + 'deg');
+          frame.style.setProperty('--tx', (nx * 8).toFixed(1) + 'px');
+          frame.style.setProperty('--ty', (ny * 8).toFixed(1) + 'px');
+          frame.style.setProperty('--gx', (nx * 50).toFixed(1) + '%');
+          frame.style.setProperty('--gy', (ny * 50).toFixed(1) + '%');
+        }
+        link.addEventListener('pointermove', function (e) { ev = e; link.classList.add('tilting'); if (!raf) raf = requestAnimationFrame(apply); });
+        link.addEventListener('pointerleave', function () {
+          link.classList.remove('tilting');
+          ['--rx', '--ry', '--tx', '--ty'].forEach(function (k) { frame.style.removeProperty(k); });
+        });
+      });
+    }
+
+    // "Bygget til lokale": billederne males fra gråtoner til farve, når de kommer i syne
+    var cards = document.querySelectorAll('.aud-photo-card');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('painted'); io.unobserve(en.target); } });
+    }, { threshold: 0.45 });
+    cards.forEach(function (c) { io.observe(c); });
+  })();
+
   function submitLead() {
     const name = document.getElementById('leadName').value.trim();
     const phone = document.getElementById('leadPhone').value.trim();
