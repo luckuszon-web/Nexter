@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lav din gave · Hemmelig Afgang</title>
+<meta name="theme-color" content="#1e2a44">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts/base.css">
+<link rel="stylesheet" href="assets/style.css?v=fd83fae7">
+<link rel="stylesheet" href="assets/print.css?v=fd83fae7">
+</head>
+<body class="lav">
+<nav class="nav"><div class="wrap nav-wide">
+  <a href="./" class="logo"><span class="logo-mark">✈</span>Hemmelig Afgang</a>
+  <span class="mono muted" style="font-size:.85rem" id="price"></span>
+</div></nav>
+<div class="builder">
+  <div class="wizard">
+    <div class="notice warn" id="cancelNote" hidden>Betalingen blev annulleret. Dine oplysninger er gemt, så du kan prøve igen.</div>
+    <div class="step-label" id="stepLabel"></div>
+    <div class="progress" id="progress"></div>
+    <div class="panel" id="panel"></div>
+  </div>
+  <aside class="pv" id="pv" aria-label="Forhåndsvisning og design">
+    <div class="pv-head">
+      <div class="pv-tabs" role="tablist" id="pvTabs"></div>
+      <button type="button" class="pv-icon" id="pvZoom" title="Forstør" aria-label="Forstør forhåndsvisningen">⤢</button>
+      <button type="button" class="pv-custom" id="pvCustom">Tilpas</button>
+      <button type="button" class="pv-icon pv-close" id="pvClose" aria-label="Luk">✕</button>
+    </div>
+    <div class="pv-sub" id="pvSub" hidden></div>
+    <div class="pv-stage" id="pvStage" role="button" tabindex="0"></div>
+    <p class="pv-note" id="pvNote"></p>
+    <div class="pv-editor" id="pvEditor"></div>
+  </aside>
+</div>
+<div class="pv-light" id="pvLight" hidden>
+  <div class="pv-lb-bar">
+    <div class="pv-tabs" id="pvLbTabs"></div>
+    <div class="pv-sub" id="pvLbSub"></div>
+    <button type="button" class="pv-icon" id="pvLbClose" aria-label="Luk forstørret visning">✕</button>
+  </div>
+  <div class="pv-lb-body" id="pvLbBody"></div>
+</div>
+<!-- version:start (tools/version.py) -->
+<script type="importmap">
+{
+ "imports": {
+  "./assets/checkin.js": "./assets/checkin.js?v=fd83fae7",
+  "./assets/config.js": "./assets/config.js?v=fd83fae7",
+  "./assets/core.js": "./assets/core.js?v=fd83fae7",
+  "./assets/demo.js": "./assets/demo.js?v=fd83fae7",
+  "./assets/examples.js": "./assets/examples.js?v=fd83fae7",
+  "./assets/gave.js": "./assets/gave.js?v=fd83fae7",
+  "./assets/home.js": "./assets/home.js?v=fd83fae7",
+  "./assets/lav.js": "./assets/lav.js?v=fd83fae7",
+  "./assets/legal.js": "./assets/legal.js?v=fd83fae7",
+  "./assets/motifs.js": "./assets/motifs.js?v=fd83fae7",
+  "./assets/sheets.js": "./assets/sheets.js?v=fd83fae7",
+  "./assets/themes.js": "./assets/themes.js?v=fd83fae7"
+ }
+}
+</script>
+<!-- version:end -->
+<script src="assets/qrcode.js?v=fd83fae7"></script>
+<script type="module" src="assets/lav.js?v=fd83fae7"></script>
+</body>
+</html>

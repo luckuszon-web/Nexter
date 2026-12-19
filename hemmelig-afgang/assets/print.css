@@ -1,0 +1,127 @@
+:root { --t-main: #1e2a44; --t-accent: #b5482a; --t-cover: #5b1f2b; --t-gold: #e9b44c; --t-foil: #d6b25e; --t-display: "DM Serif Display", Georgia, serif; --t-serif: "Cormorant Garamond", Georgia, serif; }
+@page { size: A4 landscape; margin: 0; }
+.print-root { background: #d9d4ca; padding: 24px 0 60px; }
+.print-bar { max-width: 1123px; margin: 0 auto 18px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: .9rem; color: #3b4357; flex-wrap: wrap; padding: 0 12px; }
+/* Hvert ark tegnes i fast størrelse (A4 liggende, 1123 × 794 px) og skaleres som et billede efter
+   containerens bredde (gave.js). Så skalerer tekst og felter altid med, også på mobil. */
+.sheet { width: 1123px; height: 794px; background: #fff; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; -webkit-print-color-adjust: exact; print-color-adjust: exact; -webkit-text-size-adjust: none; text-size-adjust: none; }
+.sheet.single { display: flex; align-items: center; justify-content: center; }
+.sheet-fig { max-width: 1123px; margin: 0 auto 28px; padding: 0 12px; }
+.sheet-label, .sheet-note { font: 600 .78rem var(--sans, Inter, sans-serif); letter-spacing: .06em; color: #5d6678; margin: 0 0 8px; }
+.sheet-note { margin: 8px 0 0; font-weight: 500; letter-spacing: 0; }
+.sheet-box { position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.18); background: #fff; }
+.sheet-box .sheet { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+@media print {
+  .print-root { background: none; padding: 0; }
+  .print-bar, .no-print, .sheet-label, .sheet-note { display: none !important; }
+  .wizard { display: none; }
+  .sheet-fig { margin: 0; padding: 0; max-width: none; }
+  .sheet-box { box-shadow: none; overflow: visible; height: auto !important; }
+  .sheet-box .sheet { position: relative; transform: none !important; width: 297mm; height: 210mm; page-break-after: always; break-after: page; }
+  body { background: #fff; }
+}
+
+/* Ægte størrelser: passet er tegnet som A5-sider (148,5 × 210 mm) og skaleres ned til pasformat
+   (88 × 125 mm, ID-3). Billetten skaleres til boardingkortformat (ca. 197 × 78 mm). Begge centreres,
+   så for- og bagside rammer hinanden ved dobbeltsidet print, uanset hvordan printeren vender arket.
+   Passet har 3 mm farve ud over skærelinjen, så en lille forskydning ved print ikke giver hvide kanter. */
+.spread { --k: .59259; --bl: 3mm; position: relative; flex: none; width: calc(297mm * var(--k) + 2 * var(--bl)); height: calc(210mm * var(--k) + 2 * var(--bl)); background: var(--t-cover); }
+.spread-inner { background: #fbf7ef; }
+.spread-in { position: absolute; left: var(--bl); top: var(--bl); width: 297mm; height: 210mm; display: grid; grid-template-columns: 1fr 1fr; transform: scale(var(--k)); transform-origin: 0 0; }
+.crop { position: absolute; display: block; background: #555; }
+.c-tl, .c-tr, .c-bl, .c-br { width: 7mm; height: .25mm; }
+.c-tl::after, .c-tr::after, .c-bl::after, .c-br::after { content: ""; position: absolute; width: .25mm; height: 7mm; background: #555; }
+.c-tl { left: -8mm; top: var(--bl); } .c-tl::after { left: calc(8mm + var(--bl)); top: calc(-8mm - var(--bl)); }
+.c-tr { right: -8mm; top: var(--bl); } .c-tr::after { right: calc(8mm + var(--bl)); top: calc(-8mm - var(--bl)); }
+.c-bl { left: -8mm; bottom: var(--bl); } .c-bl::after { left: calc(8mm + var(--bl)); bottom: calc(-8mm - var(--bl)); }
+.c-br { right: -8mm; bottom: var(--bl); } .c-br::after { right: calc(8mm + var(--bl)); bottom: calc(-8mm - var(--bl)); }
+.f-t, .f-b { left: 50%; width: .25mm; height: 5mm; margin-left: -.125mm; }
+.f-t { top: -6mm; } .f-b { bottom: -6mm; }
+.ticket-fit { --k: .75; flex: none; width: calc(262mm * var(--k)); height: calc(104mm * var(--k)); }
+.ticket-fit .bpp { transform: scale(var(--k)); transform-origin: 0 0; }
+/* Ved print bruges zoom i stedet for transform: Chrome deler ellers de uskalerede, absolut placerede
+   felter (MRZ, segl) ud over siden. */
+@media print {
+  .spread-in { transform: none; zoom: var(--k); left: calc(var(--bl) / var(--k)); top: calc(var(--bl) / var(--k)); }
+  .ticket-fit .bpp { transform: none; zoom: var(--k); }
+}
+
+/* Pas: fælles */
+.pp { position: relative; width: 148.5mm; height: 210mm; font-family: var(--t-serif); }
+.pp-cover { background: var(--t-cover); color: var(--t-foil); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  background-image: radial-gradient(rgba(255,255,255,.035) 1px, transparent 1.2px), radial-gradient(rgba(0,0,0,.08) 1px, transparent 1.2px);
+  background-size: 3px 3px, 5px 5px; }
+.pp-cover .frame { position: absolute; inset: 9mm; border: 1.2mm double var(--t-foil); border-radius: 3mm; }
+.pp-cover .frame2 { position: absolute; inset: 13mm; border: 1px dotted rgba(214,178,94,.7); border-radius: 2mm; }
+.pp-cover .corner { position: absolute; width: 9mm; height: 9mm; border: 1px solid var(--t-foil); }
+.pp-cover .c1 { top: 15mm; left: 15mm; border-right: 0; border-bottom: 0; }
+.pp-cover .c2 { top: 15mm; right: 15mm; border-left: 0; border-bottom: 0; }
+.pp-cover .c3 { bottom: 15mm; left: 15mm; border-right: 0; border-top: 0; }
+.pp-cover .c4 { bottom: 15mm; right: 15mm; border-left: 0; border-top: 0; }
+.pp-cover .airline { font-size: 15pt; letter-spacing: .35em; text-transform: uppercase; font-weight: 600; margin-bottom: 14mm; }
+.pp-cover .title { font-size: 34pt; letter-spacing: .5em; font-weight: 700; margin: 10mm 0 2mm 0.5em; }
+.pp-cover .sub { font-size: 11pt; letter-spacing: .45em; }
+.pp-cover .name { margin-top: 16mm; font-size: 16pt; letter-spacing: .25em; text-transform: uppercase; font-weight: 600; }
+.pp-cover .back-text { max-width: 95mm; font-size: 11.5pt; line-height: 1.5; font-style: italic; }
+.pp-cover .back-small { position: absolute; bottom: 22mm; left: 18mm; right: 18mm; text-align: center; font: 8pt "Space Mono", monospace; letter-spacing: .12em; white-space: normal; overflow-wrap: anywhere; }
+
+/* Inderside */
+.pp-inner { background: #fbf7ef; color: #3a2a2e; overflow: hidden; }
+.pp-inner .guilloche { position: absolute; inset: 0; opacity: .5; }
+.pp-inner .content { position: relative; padding: 16mm 13mm 36mm; height: 100%; display: flex; flex-direction: column; }
+.pp-inner .content.stamp-page { padding-bottom: 12mm; }
+.pp-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #c9a96a; padding-bottom: 3mm; margin-bottom: 7mm; }
+.pp-head b { font-size: 14pt; letter-spacing: .25em; color: var(--t-cover); }
+.pp-head span { font: 8.5pt "Space Mono", monospace; letter-spacing: .12em; color: #7a6a5a; }
+.person { display: grid; grid-template-columns: 48mm 1fr; gap: 8mm; margin-top: 4mm; }
+.person .photo { width: 48mm; height: 62mm; background: #e9e1d2; border: 1px solid #c9a96a; overflow: hidden; }
+.person .photo .photo-img { width: 100%; height: 100%; background-size: cover; background-position: center; }
+.pf { margin-bottom: 5mm; }
+.pf label { display: block; font: 8.5pt "Space Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: #8a7a68; }
+.pf b { font: 600 14pt var(--t-serif); color: var(--t-main); letter-spacing: .04em; }
+.pf b.mono { font: 700 11.5pt "Space Mono", monospace; }
+.ghost { position: absolute; left: 22mm; bottom: 42mm; width: 26mm; height: 33mm; opacity: .16; overflow: hidden; border-radius: 50% / 45%; }
+.ghost .photo-img { width: 100%; height: 100%; background-size: cover; background-position: center; filter: grayscale(1); }
+.seal { position: absolute; right: 16mm; bottom: 42mm; width: 20mm; height: 20mm; border-radius: 50%; border: 1px solid #c9a96a; display: grid; place-items: center; color: #b08d45; font-size: 14pt; background: radial-gradient(circle, rgba(214,178,94,.25), transparent 70%); }
+.signature { margin-top: auto; margin-left: 40mm; font-style: italic; font-size: 20pt; color: var(--t-main); border-bottom: 1px solid #c9a96a; width: 62mm; padding-bottom: 1mm; }
+.signature-label { margin-left: 40mm; margin-top: 1.5mm; font: 8pt "Space Mono", monospace; letter-spacing: .14em; color: #8a92a3; text-transform: uppercase; }
+.mrz { position: absolute; left: 0; right: 0; bottom: 10mm; background: #fff; padding: 3mm 9mm; font: 700 9.4pt "Space Mono", monospace; letter-spacing: .14em; color: var(--t-main); white-space: pre; line-height: 1.5; overflow: hidden; }
+
+.stamps { position: relative; flex: 1; }
+.stamp { position: absolute; width: 50mm; height: 50mm; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border: 1.2mm solid currentColor; outline: 1px solid currentColor; outline-offset: -3.2mm; font-family: "Space Mono", monospace; opacity: .85; }
+.stamp.rect { border-radius: 4mm; width: 56mm; height: 40mm; }
+.stamp .num { font: 700 24pt var(--t-serif); line-height: 1; }
+.stamp .sym { font-size: 16pt; line-height: 1.2; }
+.stamp .t { font-size: 6.5pt; letter-spacing: .22em; }
+.stamp .d { font-size: 7.5pt; font-weight: 700; letter-spacing: .1em; }
+
+/* Boardingpas */
+.bpp { width: 262mm; height: 104mm; display: grid; grid-template-columns: 1fr 82mm; border: 1px dashed #9aa3b5; border-radius: 4mm; overflow: hidden; font-family: Inter, sans-serif; color: var(--t-main); position: relative; }
+.bpp-main { display: flex; flex-direction: column; }
+.bpp-head { background: var(--t-main); color: #fff; padding: 4mm 7mm; display: flex; justify-content: space-between; align-items: center; }
+.bpp-head .a { font: 18pt var(--t-display); }
+.bpp-head .t { font: 700 8pt "Space Mono", monospace; letter-spacing: .25em; color: var(--t-gold); }
+.bpp-route { display: flex; align-items: center; padding: 5mm 7mm 2mm; gap: 6mm; }
+.bpp-code { font: 700 32pt "Space Mono", monospace; line-height: 1; }
+.bpp-code.q { color: var(--t-accent); }
+.bpp-city { font-size: 8.5pt; color: #5d6678; }
+.bpp-line { flex: 1; position: relative; text-align: center; color: var(--t-gold); font-size: 16pt; }
+.bpp-line::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1.2px dashed #c8cdd8; }
+.bpp-line span { position: relative; background: #fff; padding: 0 3mm; }
+.bpp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm 5mm; padding: 2mm 7mm 4mm; }
+.bpp-grid label, .bpp-stub label { display: block; font: 6.5pt "Space Mono", monospace; letter-spacing: .15em; color: #5d6678; text-transform: uppercase; }
+.bpp-grid b, .bpp-stub b { font: 700 11pt "Space Mono", monospace; }
+.bpp-foot { margin-top: auto; background: #f2eee7; padding: 2.5mm 7mm; font: 7pt "Space Mono", monospace; letter-spacing: .12em; color: #5d6678; display: flex; justify-content: space-between; }
+.bpp-stub { border-left: 1.5px dashed #9aa3b5; background: #fbf7ef; padding: 4mm 6mm; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; }
+.bpp-stub .qr { width: 62mm; height: 62mm; background: #fff; padding: 3mm; }
+.bpp-stub .qr svg { width: 100%; height: 100%; display: block; }
+.bpp-code.txt { font: 700 17pt "Space Mono", monospace; max-width: 70mm; line-height: 1.15; padding-top: 3mm; }
+
+.print-root.capturing .sheet-box { height: auto !important; overflow: visible; }
+.print-root.capturing .sheet-box .sheet { position: relative; transform: none !important; }
+.bpp-note { font-family: var(--t-display); font-weight: 400; font-size: 10pt; letter-spacing: 0; text-transform: none; color: var(--t-main); }
+.stamp .sym .motif { width: 10mm; height: 10mm; display: block; margin: 0.6mm auto; }
+.stamp.photo { width: 46mm; height: 46mm; border-radius: 50%; opacity: 1; padding: 0; }
+.stamp.photo img { position: absolute; inset: 2.4mm; width: calc(100% - 4.8mm); height: calc(100% - 4.8mm); border-radius: 50%; object-fit: cover; filter: saturate(.85) contrast(1.05); }
+.stamp.photo .pnum { position: absolute; left: 50%; bottom: -3mm; transform: translateX(-50%); background: currentColor; border-radius: 3mm; padding: .6mm 3mm; font: 700 11pt var(--t-serif); line-height: 1.1; }
+.stamp.photo .pnum span { color: #fff; }

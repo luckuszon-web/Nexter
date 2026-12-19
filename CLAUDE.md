@@ -10,6 +10,9 @@ De globale regler ligger i `~/.claude/CLAUDE.md` (kilde: `_erfaringer/CLAUDE-glo
 - Cookiebot (samtykke) står som første script i `<head>` på alle sider. Marketing- og statistikscripts skal have `type="text/plain" data-cookieconsent="marketing"` (eller `statistics`), så de først starter efter samtykke. Tilføj aldrig tredjepartsscripts uden det.
 - Skrifttypen (Plus Jakarta Sans) er selvhostet i `fonts/` og defineret i `style.css`. Brug aldrig Google Fonts.
 - `playground.html` (adresse `/playground`) viser interaktive branchedemoer. Al data (navne, tekster, priser) står i `demos/demos.js`; hver demo er én fil i `demos/` med `mount(el, { config })`. Versionsnummeret står kun på `demos/playground.js` i `playground.html` og arves af de andre moduler.
+- `hemmelig-afgang/` (adresse `/hemmelig-afgang/`) er gaveproduktet Hemmelig Afgang. Mappen er en kopi fra repoet
+  luckuszon-web/gaveskabelon (`tools/til-nexter.sh`). Ret aldrig filerne her: ret i gaveskabelon og kopiér igen.
+  Siden har sit eget design og bruger ingen cookies, derfor ingen Cookiebot og ingen `site.js`.
 - Billeder ligger i `img/`. Skærmbilleder til tjek gemmes i `screenshots/`.
 - `llms.txt`, `robots.txt` og `sitemap.xml` skal opdateres, når en side tilføjes eller omdøbes.
 

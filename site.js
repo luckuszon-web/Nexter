@@ -51,6 +51,7 @@
           '<a href="' + home + '#portfolio">Vores arbejde</a>' +
           '<a href="' + home + '#faq">Ofte stillede spørgsmål</a>' +
           '<a href="playground">Playground</a>' +
+          '<a href="hemmelig-afgang/">Hemmelig Afgang</a>' +
         '</div>' +
         '<div class="footer-col"><h5>Kontakt</h5>' +
           '<a href="mailto:Kontakt@nexter.dk">Kontakt@nexter.dk</a>' +
