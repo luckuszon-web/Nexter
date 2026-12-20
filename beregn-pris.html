@@ -23,66 +23,108 @@
   <meta name="twitter:image" content="https://nexter.dk/screenshots/nikolaj-hoyer.jpg" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=20261220" />
+  <link rel="stylesheet" href="style.css?v=20261226" />
   <style>
-    .calc-wrap { max-width:720px; }
-    .demo-pick { margin-top:20px; font-size:16px; }
-    .demo-pick a { color:var(--accent2); }
-    .progress-wrap { margin-bottom:48px; }
-    .progress-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
-    .progress-label { font-size:13px; color:var(--muted); font-weight:500; }
-    .progress-step { font-size:13px; color:var(--accent2); font-weight:600; }
-    .progress-bar { height:4px; background:rgba(0,0,0,0.05); border-radius:2px; overflow:hidden; }
-    .progress-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:2px; transition:width .5s cubic-bezier(0.16,1,0.3,1); }
-    .step-card { background:var(--surface); border:1px solid var(--border); border-radius:24px; padding:48px; animation:fadeUp .5s cubic-bezier(0.16,1,0.3,1) both; }
-    .step-question { font-family:var(--font-head); font-size:clamp(22px,3vw,32px); font-weight:800; letter-spacing:-0.02em; line-height:1.2; margin-bottom:8px; }
-    .step-hint { font-size:14px; color:var(--muted); margin-bottom:32px; font-weight:300; }
-    .options { display:flex; flex-direction:column; gap:12px; }
-    .opt-btn { width:100%; background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:14px; padding:20px 24px; color:var(--text); font-family:var(--font-body); font-size:15px; font-weight:500; text-align:left; cursor:pointer; display:flex; align-items:center; gap:16px; transition:background .2s,border-color .2s,transform .2s; }
-    .opt-btn:hover { background:rgba(59,130,246,0.08); border-color:rgba(59,130,246,0.3); transform:translateX(4px); }
-    .opt-btn.selected { background:rgba(59,130,246,0.12); border-color:var(--accent); }
-    .opt-icon { width:44px; height:44px; border-radius:10px; background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.2); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; transition:background .2s; }
-    .opt-btn.selected .opt-icon { background:rgba(59,130,246,0.25); border-color:var(--accent); }
-    .opt-text { flex:1; }
-    .opt-title { font-size:15px; font-weight:600; margin-bottom:2px; }
-    .opt-sub { font-size:12px; color:var(--muted); font-weight:300; }
-    .opt-check { width:22px; height:22px; border-radius:50%; border:2px solid var(--border); display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:background .2s,border-color .2s; }
-    .opt-btn.selected .opt-check { background:var(--accent); border-color:var(--accent); }
-    .opt-check svg { opacity:0; transition:opacity .2s; }
-    .opt-btn.selected .opt-check svg { opacity:1; }
-    .step-nav { display:flex; justify-content:space-between; align-items:center; margin-top:28px; }
-    .btn-back { background:none; border:1px solid var(--border); color:var(--muted); padding:13px 24px; border-radius:100px; font-size:14px; font-weight:500; cursor:pointer; transition:border-color .2s,color .2s; font-family:var(--font-body); }
-    .btn-back:hover { border-color:rgba(0,0,0,0.12); color:var(--text); }
-    .btn-next { background:var(--accent); color:white; padding:14px 32px; border-radius:100px; font-size:14px; font-weight:600; cursor:pointer; border:none; transition:transform .2s,box-shadow .2s,background .2s; font-family:var(--font-body); box-shadow:0 4px 20px rgba(59,130,246,0.3); }
-    .btn-next:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(59,130,246,0.5); background:var(--accent2); }
-    .btn-next:disabled { opacity:0.4; cursor:not-allowed; transform:none; box-shadow:none; }
-    .lead-form { display:flex; flex-direction:column; gap:12px; margin-bottom:8px; }
-    .lead-input { width:100%; background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:16px 18px; color:var(--text); font-family:var(--font-body); font-size:15px; outline:none; transition:border-color .2s,box-shadow .2s; }
-    .lead-input:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(59,130,246,0.15); }
-    .lead-input::placeholder { color:rgba(0,0,0,0.12); }
-    .lead-disclaimer { font-size:12px; color:rgba(0,0,0,0.12); text-align:center; margin-top:4px; }
-    .result-wrap { text-align:center; }
-    .result-label { font-size:12px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:var(--accent2); margin-bottom:12px; }
-    .result-price { font-family:var(--font-head); font-size:clamp(52px,8vw,88px); font-weight:800; letter-spacing:-0.04em; line-height:1; margin-bottom:8px; }
-    .result-price .price-val { color:var(--text); }
-    .result-range { font-size:15px; color:var(--muted); margin-bottom:32px; font-weight:300; }
-    .result-items { display:flex; flex-direction:column; gap:10px; margin:28px 0; text-align:left; }
-    .result-item { display:flex; align-items:center; gap:12px; font-size:14px; color:var(--text); }
-    .result-item-check { width:24px; height:24px; border-radius:50%; background:rgba(59,130,246,0.15); border:1px solid rgba(59,130,246,0.3); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:11px; color:var(--accent2); }
-    .result-divider { height:1px; background:var(--border); margin:24px 0; }
-    .result-cta { width:100%; background:var(--accent); color:white; border:none; border-radius:14px; padding:18px; font-family:var(--font-head); font-size:16px; font-weight:700; cursor:pointer; transition:background .2s,transform .2s; box-shadow:0 4px 20px rgba(59,130,246,0.3); }
-    .result-cta:hover { background:var(--accent2); transform:translateY(-2px); }
-    .result-sub { font-size:12px; color:rgba(17,24,39,0.3); margin-top:10px; }
-    .guarantee { display:flex; justify-content:center; gap:32px; margin-top:40px; flex-wrap:wrap; }
-    .guar-item { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); }
-    .guar-dot { width:6px; height:6px; border-radius:50%; background:var(--green); }
-    @media (max-width:900px) {
-      .step-card { padding:32px 24px; }
+    /* Prisberegner: hele trinnet skal kunne ses uden at scrolle */
+    .calc { max-width: 1200px; margin: 0 auto; min-height: 100vh; min-height: 100svh; padding: 112px 56px 40px; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 72px; align-items: center; }
+    .calc-intro .page-title { font-size: clamp(36px,4vw,56px); margin-bottom: 14px; }
+    .calc-lead { font-size: 17px; line-height: 1.65; color: var(--muted); max-width: 420px; }
+    .demo-pick { margin-top: 14px; font-size: 15px; }
+    .demo-pick a { color: var(--accent2); }
+    .steps-list { list-style: none; margin-top: 36px; display: flex; flex-direction: column; gap: 4px; counter-reset: s; }
+    .steps-list li { display: flex; align-items: center; gap: 14px; padding: 9px 0; font-size: 15px; color: var(--muted); transition: color .3s; }
+    .steps-list .dot { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--border); display: grid; place-items: center; font-size: 13px; font-weight: 700; flex: none; background: #fff; transition: background .3s, border-color .3s, color .3s; }
+    .steps-list .dot svg { width: 14px; height: 14px; }
+    .steps-list li.done { color: var(--text); }
+    .steps-list li.done .dot { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .steps-list li.now { color: var(--text); font-weight: 700; }
+    .steps-list li.now .dot { border-color: var(--accent2); color: var(--accent2); box-shadow: 0 0 0 4px rgba(37,99,235,0.12); }
+    .calc-mprog { display: none; }
+
+    .step-card { background: #fff; border: 1px solid var(--border); border-radius: 28px; padding: 40px; box-shadow: 0 30px 60px -30px rgba(30,64,175,0.18); }
+    .step-in { animation: stepIn .45s cubic-bezier(0.16,1,0.3,1) both; }
+    @keyframes stepIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    .step-count { font-size: 13px; font-weight: 600; color: var(--accent2); margin-bottom: 10px; }
+    .step-question { font-family: var(--font-head); font-size: clamp(24px,2.4vw,32px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; outline: none; }
+    .step-hint { font-size: 15px; color: var(--muted); margin: 8px 0 26px; }
+    .options { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .options.two { grid-template-columns: 1fr 1fr; }
+    .opt-btn { width: 100%; background: var(--bg); border: 1.5px solid transparent; border-radius: 16px; padding: 16px 18px; color: var(--text); font-family: var(--font-body); text-align: left; cursor: pointer; display: flex; align-items: center; gap: 14px; transition: background .2s, border-color .2s, transform .2s; }
+    .options.two .opt-btn { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px; position: relative; }
+    .opt-btn:hover { border-color: rgba(37,99,235,0.35); transform: translateY(-2px); }
+    .opt-btn:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+    .opt-btn.selected { background: #fff; border-color: var(--accent2); box-shadow: 0 10px 24px -14px rgba(37,99,235,0.6); }
+    .opt-icon { width: 44px; height: 44px; border-radius: 12px; background: #fff; color: var(--accent); display: grid; place-items: center; flex: none; transition: background .2s, color .2s; }
+    .opt-icon svg { width: 22px; height: 22px; }
+    .opt-btn.selected .opt-icon { background: var(--accent); color: #fff; }
+    .opt-text { flex: 1; min-width: 0; }
+    .opt-title { font-size: 15px; font-weight: 700; }
+    .opt-sub { font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+    .opt-check { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--border); display: grid; place-items: center; flex: none; transition: background .2s, border-color .2s; }
+    .options.two .opt-check { position: absolute; top: 16px; right: 16px; }
+    .opt-btn.selected .opt-check { background: var(--accent2); border-color: var(--accent2); }
+    .opt-check svg { opacity: 0; transition: opacity .2s; }
+    .opt-btn.selected .opt-check svg { opacity: 1; }
+    .step-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; min-height: 46px; }
+    .btn-back { background: none; border: 1px solid var(--border); color: var(--muted); padding: 12px 22px; border-radius: 100px; font-size: 14px; font-weight: 500; cursor: pointer; font-family: var(--font-body); transition: border-color .2s, color .2s; }
+    .btn-back:hover { border-color: rgba(15,23,42,0.25); color: var(--text); }
+    .btn-next { background: var(--accent); color: #fff; padding: 14px 30px; border-radius: 100px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; font-family: var(--font-body); box-shadow: 0 10px 28px -10px rgba(30,64,175,0.55); transition: transform .2s, background .2s; }
+    .btn-next:hover { transform: translateY(-2px); background: var(--accent2); }
+    .lead-form { display: flex; flex-direction: column; gap: 10px; }
+    .lead-input { width: 100%; background: var(--bg); border: 1.5px solid transparent; border-radius: 14px; padding: 15px 18px; color: var(--text); font-family: var(--font-body); font-size: 16px; outline: none; transition: border-color .2s, box-shadow .2s; }
+    .lead-input:focus { border-color: var(--accent2); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); background: #fff; }
+    .lead-input.err { border-color: #d92d20; }
+    .lead-input::placeholder { color: #8a94a3; }
+    .lead-disclaimer { font-size: 13px; color: var(--muted); margin-top: 12px; }
+    .result-label { font-size: 15px; font-weight: 600; color: var(--accent2); }
+    .result-price { font-family: var(--font-head); font-size: clamp(38px,4.2vw,60px); white-space: nowrap; font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin-top: 10px; }
+    .result-range { font-size: 15px; color: var(--muted); margin-top: 8px; }
+    .result-items { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 24px 0; padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .result-items li { display: flex; align-items: center; gap: 12px; font-size: 15px; }
+    .result-items svg { width: 20px; height: 20px; color: var(--accent2); flex: none; }
+    .result-sub { font-size: 15px; font-weight: 600; }
+    .guarantee { display: flex; gap: 22px; margin-top: 14px; flex-wrap: wrap; }
+    .guar-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+    .guar-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+
+    @media (max-width: 900px) {
+      .calc { grid-template-columns: 1fr; gap: 14px; padding: 82px 16px 16px; align-items: start; align-content: start; }
+      .calc-intro .page-title { font-size: 26px; margin-bottom: 0; }
+      .calc-lead, .steps-list { display: none; }
+      .demo-pick { font-size: 13px; margin-top: 6px; }
+      .calc-mprog { display: flex; gap: 6px; margin-top: 12px; }
+      .calc-mprog i { flex: 1; height: 4px; border-radius: 2px; background: var(--border); transition: background .3s; }
+      .calc-mprog i.on { background: var(--accent2); }
+      .step-card { padding: 20px 16px; border-radius: 22px; }
+      .step-count { margin-bottom: 4px; font-size: 12px; }
+      .step-question { font-size: 21px; }
+      .step-hint { font-size: 13px; margin: 4px 0 14px; }
+      .options { gap: 8px; }
+      .options.two { grid-template-columns: 1fr; }
+      .options.two .opt-btn { flex-direction: row; align-items: center; gap: 12px; padding: 12px 14px; }
+      .options.two .opt-check { position: static; }
+      .opt-btn { padding: 12px 14px; gap: 12px; border-radius: 14px; }
+      .opt-icon { width: 38px; height: 38px; border-radius: 10px; }
+      .opt-icon svg { width: 19px; height: 19px; }
+      .opt-title { font-size: 14px; }
+      .opt-sub { font-size: 12px; }
+      .step-nav { margin-top: 14px; min-height: 42px; }
+      .result-items { margin: 16px 0; padding: 14px 0; }
+      .result-price { white-space: normal; font-size: 40px; }
     }
+    @media (max-height: 760px) and (min-width: 901px) {
+      .calc { padding-top: 100px; padding-bottom: 24px; }
+      .step-card { padding: 30px; }
+      .step-hint { margin-bottom: 18px; }
+      .options.two .opt-btn { padding: 14px; gap: 8px; }
+      .steps-list { margin-top: 24px; }
+      .steps-list li { padding: 6px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .step-in { animation: none; } }
   </style>
 </head>
 <body>
-<script src="site.js?v=20261225"></script>
+<script src="site.js?v=20261226"></script>
 <script type="module">
   // Kommer man fra Playground (?demo=maler), vises og sendes den valgte effekt med.
   const slug = new URLSearchParams(location.search).get('demo');
@@ -100,186 +142,145 @@
 </script>
 
 <main id="main">
-<section class="page-hero" aria-labelledby="page-title" style="padding-bottom:40px;">
-  <div class="wrap">
-    <h1 class="page-title" id="page-title">Beregn min pris</h1>
-    <p class="page-lead" style="margin-bottom:0;">Besvar 5 korte spørgsmål og få et prisestimat på din skræddersyede hjemmeside – gratis og uforpligtende.</p>
+<section class="calc" aria-labelledby="page-title">
+  <div class="calc-intro">
+    <h1 class="page-title" id="page-title">Beregn din pris</h1>
+    <p class="calc-lead">Svar på 5 korte spørgsmål, og få et prisestimat på din skræddersyede hjemmeside. Gratis og uforpligtende.</p>
     <p class="demo-pick" id="demoPick" hidden></p>
+    <ol class="steps-list" id="stepsList" aria-label="Trin"></ol>
+    <div class="calc-mprog" id="mProg" aria-hidden="true"></div>
   </div>
-</section>
-<section class="page-section" style="padding-top:0;padding-bottom:100px;">
-<div class="wrap">
-<div class="calc-wrap">
-  <!-- Progress -->
-  <div class="progress-wrap" id="progressWrap">
-    <div class="progress-header">
-      <span class="progress-label" id="progressLabel">Spørgsmål 1 af 5</span>
-      <span class="progress-step" id="progressPct">20%</span>
-    </div>
-    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:20%"></div></div>
-  </div>
-  <!-- Step container -->
-  <div id="stepContainer"></div>
-</div>
-</div>
+  <div id="stepContainer" aria-live="polite"></div>
 </section>
 </main>
 <script>
-  // ── CALCULATOR LOGIC ────────────────────────────────────
+  // Prisberegner. Ikoner er enkle streg-SVG'er (ingen emojis).
+  const I = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const ICON = {
+    refresh: I('<path d="M20 11a8 8 0 0 0-14.5-4.6L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.6L20 16"/><path d="M20 20v-4h-4"/>'),
+    spark: I('<path d="M12 3l1.9 5.6L19.5 10.5 13.9 12.4 12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/><path d="M19 17v4M17 19h4"/>'),
+    tool: I('<path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8-1.3-1.3"/><path d="M14.7 6.3L13 4.6a4 4 0 0 0-5.7 5.7l1.7 1.7"/><path d="M3 21l6-6"/>'),
+    cup: I('<path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/>'),
+    bag: I('<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),
+    case: I('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>'),
+    page1: I('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/>'),
+    page2: I('<path d="M9 3h7l4 4v11H9z"/><path d="M16 3v4h4"/><path d="M5 7v14h11"/>'),
+    page3: I('<path d="M11 3h6l3 3v9h-9z"/><path d="M8 6v12h9"/><path d="M5 9v12h9"/>'),
+    store: I('<path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/>'),
+    target: I('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/>'),
+    trend: I('<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'),
+    bolt: I('<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'),
+    cal: I('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
+    search: I('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'),
+    check: I('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  };
+  const CHECK = '<svg width="10" height="8" viewBox="0 0 10 8" fill="none" aria-hidden="true"><path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
   const steps = [
-    {
-      q: "Har du en eksisterende hjemmeside?",
-      hint: "Det afgør om vi skal bygge fra bunden eller modernisere.",
-      options: [
-        { icon: "🔄", title: "Ja, den skal moderniseres", sub: "Vi opgraderer din nuværende side", value: "modernisering", price: 2000 },
-        { icon: "✨", title: "Nej, jeg starter fra bunden", sub: "Vi bygger en helt ny hjemmeside", value: "fra_bunden", price: 0 }
-      ]
-    },
-    {
-      q: "Hvad er din virksomhed?",
-      hint: "Hjælper os med at skræddersy løsningen til dig.",
-      options: [
-        { icon: "🔧", title: "Håndværker", sub: "VVS, tømrer, maler, el og lignende", value: "haandvaerker", price: 0 },
-        { icon: "🍽️", title: "Restaurant & café", sub: "Spisested, takeaway, café", value: "restaurant", price: 0 },
-        { icon: "🛍️", title: "Butik & service", sub: "Fysisk forretning eller servicevirksomhed", value: "butik", price: 0 },
-        { icon: "💼", title: "Konsulent & freelance", sub: "Selvstændig eller rådgivning", value: "konsulent", price: 0 }
-      ]
-    },
-    {
-      q: "Hvor mange sider skal hjemmesiden have?",
-      hint: "Hver side er fx forside, om os, kontakt, ydelser osv.",
-      options: [
-        { icon: "📄", title: "1–3 sider", sub: "Kompakt og fokuseret", value: "1_3", price: 10000 },
-        { icon: "📋", title: "4–6 sider", sub: "Standardstørrelse for de fleste virksomheder", value: "4_6", price: 13000 },
-        { icon: "📚", title: "7+ sider", sub: "Større site med mange sektioner", value: "7_plus", price: 17000 }
-      ]
-    },
-    {
-      q: "Hvad skal hjemmesiden primært kunne?",
-      hint: "Vælg det der passer bedst til din virksomheds mål.",
-      options: [
-        { icon: "🏢", title: "Præsentere min virksomhed", sub: "Fortælle hvem I er og hvad I tilbyder", value: "praesente", price: 0 },
-        { icon: "🎯", title: "Generere leads & henvendelser", sub: "Få kunder til at kontakte jer", value: "leads", price: 1500 },
-        { icon: "🚀", title: "Begge dele", sub: "Præsentere og konvertere besøgende", value: "begge", price: 2500 }
-      ]
-    },
-    {
-      q: "Hvornår vil du gå i gang?",
-      hint: "Ingen prestige – vi tilpasser os din tidsplan.",
-      options: [
-        { icon: "⚡", title: "Hurtigst muligt", sub: "Jeg er klar til at starte nu", value: "nu", price: 0 },
-        { icon: "📅", title: "Inden for en måned", sub: "Jeg planlægger stadig", value: "maaned", price: 0 },
-        { icon: "🔍", title: "Bare undersøger mulighederne", sub: "Ikke klar til at beslutte endnu", value: "undersøger", price: 0 }
-      ]
-    }
+    { label: "Nuværende side", q: "Har du en hjemmeside i dag?", hint: "Det afgør, om vi bygger fra bunden eller moderniserer.", options: [
+      { icon: "refresh", title: "Ja, den skal moderniseres", sub: "Vi opgraderer din nuværende side", value: "modernisering", price: 2000 },
+      { icon: "spark", title: "Nej, jeg starter fra bunden", sub: "Vi bygger en helt ny hjemmeside", value: "fra_bunden", price: 0 } ] },
+    { label: "Branche", q: "Hvad laver din virksomhed?", hint: "Så kan vi skræddersy løsningen til dig.", options: [
+      { icon: "tool", title: "Håndværker", sub: "VVS, tømrer, maler, el", value: "haandvaerker", price: 0 },
+      { icon: "cup", title: "Restaurant og café", sub: "Spisested, takeaway, café", value: "restaurant", price: 0 },
+      { icon: "bag", title: "Butik og service", sub: "Forretning eller servicefag", value: "butik", price: 0 },
+      { icon: "case", title: "Konsulent og freelance", sub: "Selvstændig eller rådgivning", value: "konsulent", price: 0 } ] },
+    { label: "Størrelse", q: "Hvor mange sider skal den have?", hint: "Fx forside, om os, ydelser og kontakt.", options: [
+      { icon: "page1", title: "1-3 sider", sub: "Kompakt og fokuseret", value: "1_3", price: 10000 },
+      { icon: "page2", title: "4-6 sider", sub: "Det passer til de fleste", value: "4_6", price: 13000 },
+      { icon: "page3", title: "7 eller flere", sub: "Større site med mange sektioner", value: "7_plus", price: 17000 } ] },
+    { label: "Formål", q: "Hvad skal hjemmesiden primært kunne?", hint: "Vælg det, der passer bedst til dit mål.", options: [
+      { icon: "store", title: "Præsentere min virksomhed", sub: "Hvem I er, og hvad I tilbyder", value: "praesente", price: 0 },
+      { icon: "target", title: "Skaffe henvendelser", sub: "Få kunder til at kontakte jer", value: "leads", price: 1500 },
+      { icon: "trend", title: "Begge dele", sub: "Præsentere og skaffe kunder", value: "begge", price: 2500 } ] },
+    { label: "Tidsplan", q: "Hvornår vil du i gang?", hint: "Ingen hast. Vi tilpasser os din tidsplan.", options: [
+      { icon: "bolt", title: "Hurtigst muligt", sub: "Jeg er klar nu", value: "nu", price: 0 },
+      { icon: "cal", title: "Inden for en måned", sub: "Jeg planlægger stadig", value: "maaned", price: 0 },
+      { icon: "search", title: "Jeg undersøger bare", sub: "Ikke klar til at beslutte endnu", value: "undersøger", price: 0 } ] },
   ];
+  const TOTAL = steps.length + 1; // + dine oplysninger
   let currentStep = 0;
   let answers = {};
   let totalPrice = 0;
   function calcPrice() {
     let price = 0;
-    if (answers[2] !== undefined) price += steps[2].options[answers[2]].price;
-    if (answers[0] !== undefined) price += steps[0].options[answers[0]].price;
-    if (answers[3] !== undefined) price += steps[3].options[answers[3]].price;
+    [0, 2, 3].forEach((i) => { if (answers[i] !== undefined) price += steps[i].options[answers[i]].price; });
     return price;
   }
-  function updateProgress(step, total) {
-    const pct = Math.round(((step + 1) / total) * 100);
-    document.getElementById('progressFill').style.width = pct + '%';
-    document.getElementById('progressPct').textContent = pct + '%';
-    document.getElementById('progressLabel').textContent = `Spørgsmål ${step + 1} af ${total}`;
+  function updateProgress(step) {
+    const list = document.getElementById('stepsList');
+    const labels = steps.map((s) => s.label).concat('Dine oplysninger');
+    list.innerHTML = labels.map((l, i) => {
+      const cls = i < step ? 'done' : i === step ? 'now' : '';
+      return `<li class="${cls}"${i === step ? ' aria-current="step"' : ''}><span class="dot">${i < step ? ICON.check : i + 1}</span>${l}</li>`;
+    }).join('');
+    document.getElementById('mProg').innerHTML = labels.map((_, i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('');
   }
-  function renderStep(index) {
+  function show(html, focus) {
     const container = document.getElementById('stepContainer');
-    updateProgress(index, steps.length);
+    container.innerHTML = html;
+    if (focus) { const q = container.querySelector('.step-question'); if (q) q.focus({ preventScroll: true }); }
+  }
+  function renderStep(index, focus) {
+    updateProgress(index);
     const s = steps[index];
-    const selectedIdx = answers[index];
-    const optionsHTML = s.options.map((opt, i) => `
-      <button class="opt-btn ${selectedIdx === i ? 'selected' : ''}" onclick="selectOption(${index}, ${i})">
-        <div class="opt-icon">${opt.icon}</div>
-        <div class="opt-text">
-          <div class="opt-title">${opt.title}</div>
-          <div class="opt-sub">${opt.sub}</div>
-        </div>
-        <div class="opt-check">
-          <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
-            <path d="M1 4L3.5 6.5L9 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-      </button>
-    `).join('');
-    container.innerHTML = `
-      <div class="step-card">
-        <div class="step-question">${s.q}</div>
-        <div class="step-hint">${s.hint}</div>
-        <div class="options">${optionsHTML}</div>
-        <div class="step-nav">
-          ${index > 0 ? `<button class="btn-back" onclick="goBack()">← Tilbage</button>` : `<div></div>`}
-          <div></div>
-        </div>
-      </div>
-    `;
+    const sel = answers[index];
+    const opts = s.options.map((o, i) => `
+      <button type="button" class="opt-btn ${sel === i ? 'selected' : ''}" aria-pressed="${sel === i}" onclick="selectOption(${index}, ${i})">
+        <span class="opt-icon">${ICON[o.icon]}</span>
+        <span class="opt-text"><span class="opt-title">${o.title}</span><span class="opt-sub" style="display:block">${o.sub}</span></span>
+        <span class="opt-check">${CHECK}</span>
+      </button>`).join('');
+    show(`
+      <div class="step-card step-in">
+        <div class="step-count">Spørgsmål ${index + 1} af ${steps.length}</div>
+        <h2 class="step-question" tabindex="-1">${s.q}</h2>
+        <p class="step-hint">${s.hint}</p>
+        <div class="options ${s.options.length === 4 ? 'two' : ''}">${opts}</div>
+        <div class="step-nav">${index > 0 ? '<button type="button" class="btn-back" onclick="goBack()">Tilbage</button>' : '<span></span>'}</div>
+      </div>`, focus);
   }
   function selectOption(stepIdx, optIdx) {
     answers[stepIdx] = optIdx;
-    renderStep(stepIdx);
+    document.querySelectorAll('.opt-btn').forEach((b, i) => { b.classList.toggle('selected', i === optIdx); b.setAttribute('aria-pressed', i === optIdx); });
     setTimeout(() => {
-      if (stepIdx < steps.length - 1) {
-        currentStep++;
-        renderStep(currentStep);
-      } else {
-        renderLeadForm();
-      }
-      window.scrollTo({ top: 300, behavior: 'smooth' });
-    }, 300);
-  }
-  function goNext() {
-    if (answers[currentStep] === undefined) return;
-    if (currentStep < steps.length - 1) {
-      currentStep++;
-      renderStep(currentStep);
-      window.scrollTo({ top: 300, behavior: 'smooth' });
-    } else {
-      renderLeadForm();
-    }
+      if (stepIdx < steps.length - 1) { currentStep = stepIdx + 1; renderStep(currentStep, true); }
+      else renderLeadForm();
+    }, 260);
   }
   function goBack() {
-    if (currentStep > 0) {
-      currentStep--;
-      renderStep(currentStep);
-      window.scrollTo({ top: 300, behavior: 'smooth' });
-    }
+    if (currentStep > 0) { currentStep--; renderStep(currentStep, true); }
   }
   function renderLeadForm() {
-    const container = document.getElementById('stepContainer');
-    document.getElementById('progressFill').style.width = '100%';
-    document.getElementById('progressPct').textContent = 'Næsten der!';
-    document.getElementById('progressLabel').textContent = 'Indtast dine oplysninger';
-    container.innerHTML = `
-      <div class="step-card">
-        <div class="step-question">Næsten færdig! 🎉</div>
-        <div class="step-hint">Indtast dine oplysninger for at se dit prisestimat – vi kontakter dig aldrig uden din tilladelse.</div>
+    updateProgress(steps.length);
+    show(`
+      <div class="step-card step-in">
+        <div class="step-count">Sidste trin</div>
+        <h2 class="step-question" tabindex="-1">Hvor skal vi sende estimatet hen?</h2>
+        <p class="step-hint">Udfyld dine oplysninger, så viser vi dit prisestimat med det samme.</p>
         <div class="lead-form">
-          <input class="lead-input" id="leadName" type="text" placeholder="Dit navn" />
-          <input class="lead-input" id="leadPhone" type="tel" placeholder="Telefonnummer" />
-          <input class="lead-input" id="leadEmail" type="email" placeholder="E-mailadresse (valgfrit)" />
+          <label class="visually-hidden" for="leadName">Dit navn</label>
+          <input class="lead-input" id="leadName" type="text" autocomplete="name" placeholder="Dit navn" />
+          <label class="visually-hidden" for="leadPhone">Telefonnummer</label>
+          <input class="lead-input" id="leadPhone" type="tel" autocomplete="tel" placeholder="Telefonnummer" />
+          <label class="visually-hidden" for="leadEmail">E-mail (valgfri)</label>
+          <input class="lead-input" id="leadEmail" type="email" autocomplete="email" placeholder="E-mail (valgfri)" />
         </div>
-        <p class="lead-disclaimer">Vi deler aldrig dine oplysninger med tredjepart.</p>
+        <p class="lead-disclaimer">Vi deler aldrig dine oplysninger med andre.</p>
         <div class="step-nav">
-          <button class="btn-back" onclick="currentStep = steps.length - 1; renderStep(currentStep)">← Tilbage</button>
-          <button class="btn-next" onclick="submitAndShowResult()">Se mit prisestimat →</button>
+          <button type="button" class="btn-back" onclick="currentStep = steps.length - 1; renderStep(currentStep, true)">Tilbage</button>
+          <button type="button" class="btn-next" onclick="submitAndShowResult()">Se mit prisestimat</button>
         </div>
-      </div>
-    `;
-    window.scrollTo({ top: 300, behavior: 'smooth' });
+      </div>`, true);
   }
   function submitAndShowResult() {
     const name = document.getElementById('leadName').value.trim();
     const phone = document.getElementById('leadPhone').value.trim();
     const email = document.getElementById('leadEmail').value.trim();
     if (!name || !phone) {
-      document.getElementById('leadName').style.borderColor = !name ? 'rgba(239,68,68,0.6)' : '';
-      document.getElementById('leadPhone').style.borderColor = !phone ? 'rgba(239,68,68,0.6)' : '';
+      document.getElementById('leadName').classList.toggle('err', !name);
+      document.getElementById('leadPhone').classList.toggle('err', !phone);
+      (name ? document.getElementById('leadPhone') : document.getElementById('leadName')).focus();
       return;
     }
     totalPrice = calcPrice();
@@ -307,42 +308,25 @@
     renderResult(name, low, high, choiceSummary);
   }
   function renderResult(name, low, high, summary) {
-    const container = document.getElementById('stepContainer');
-    document.querySelector('.progress-wrap').style.display = 'none';
-    const firstName = name.split(' ')[0];
-    const summaryHTML = summary.map(s => `
-      <div class="result-item">
-        <div class="result-item-check">✓</div>
-        <span>${s}</span>
-      </div>
-    `).join('');
-    container.innerHTML = `
-      <div class="step-card">
-        <div class="result-wrap">
-          <div class="result-label">Dit prisestimat, ${firstName}</div>
-          <div class="result-price">
-            <span class="price-val">${low.toLocaleString('da-DK')}–${high.toLocaleString('da-DK')}</span>
-          </div>
-          <div class="result-range">kr. inkl. alt – ingen skjulte gebyrer</div>
-          <div class="result-divider"></div>
-          <div style="text-align:left">
-            <div style="font-size:12px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;">Baseret på dine svar</div>
-            <div class="result-items">${summaryHTML}</div>
-          </div>
-          <div class="result-divider"></div>
-          <div class="result-sub">Vi ringer dig op inden for 24 timer · Uforpligtende</div>
-        </div>
+    updateProgress(TOTAL);
+    const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const firstName = esc(name.split(' ')[0]);
+    show(`
+      <div class="step-card step-in">
+        <h2 class="result-label step-question" tabindex="-1" style="font-size:15px;letter-spacing:0">Dit prisestimat, ${firstName}</h2>
+        <div class="result-price">${low.toLocaleString('da-DK')}-${high.toLocaleString('da-DK')} kr.</div>
+        <p class="result-range">Inklusive alt. Ingen skjulte gebyrer.</p>
+        <ul class="result-items">${summary.map((s) => `<li>${ICON.check}<span>${s}</span></li>`).join('')}</ul>
+        <p class="result-sub">Vi ringer dig op inden for 24 timer. Helt uforpligtende.</p>
         <div class="guarantee">
-          <div class="guar-item"><div class="guar-dot"></div>Leveret på 5 dage</div>
-          <div class="guar-item"><div class="guar-dot"></div>100% skræddersyet</div>
-          <div class="guar-item"><div class="guar-dot"></div>30 dages support</div>
+          <span class="guar-item"><span class="guar-dot"></span>Leveret på 5 dage</span>
+          <span class="guar-item"><span class="guar-dot"></span>100 % skræddersyet</span>
+          <span class="guar-item"><span class="guar-dot"></span>30 dages support</span>
         </div>
-      </div>
-    `;
-    window.scrollTo({ top: 200, behavior: 'smooth' });
+      </div>`, true);
   }
   // Init
-  renderStep(0);
+  renderStep(0, false);
 </script>
 </body>
 </html>
