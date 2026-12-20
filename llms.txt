@@ -40,6 +40,8 @@ Hjemmesiderne kan kobles til Meta Pixel, Klaviyo, Google Analytics, Google Tag M
 - [Akupunktoeren.com](https://akupunktoeren.com/): Akupunktør i Rungsted Kyst.
 - [Boisen Erhverv](https://www.boisen-erhverv.dk/): Erhvervsejendomme i Nordsjælland.
 - [Nadja Kuszon](https://nadjakuszon.dk/): Astrolog med personlig horoskoptydning online.
+- [Markeity](https://www.markeity.com/): Bureau for e-mail og SMS til webshops.
+- [Soullix](https://soullix.dk/): Webshop for brintvandflasken HYDRIX.
 
 ## Ofte stillede spørgsmål
 
