@@ -216,9 +216,14 @@
     .calc-lines { border-top: 1px solid var(--border); padding-top: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
     .calc-lines div { display: flex; justify-content: space-between; gap: 12px; }
     .calc-lines b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .calc-cta { display: block; text-align: center; margin-top: 20px; }
+    .calc-cta[hidden] { display: none; }
+    .calc-cta.pop { animation: calcPop .5s cubic-bezier(0.16,1,0.3,1); }
+    @keyframes calcPop { 0% { opacity: 0; transform: translateY(10px) scale(.96); } 100% { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .calc-cta.pop { animation: none; } }
     .calc-out .calc-note { margin-top: 16px; font-size: 12.5px; line-height: 1.5; }
 
-    #kontakt, #pakker, #beregner { scroll-margin-top: 90px; }
+    #kontakt, #pakker, #priser, #beregner { scroll-margin-top: 90px; }
     @media (max-width: 900px) {
       .fr .wrap { padding-left: 20px; padding-right: 20px; }
       .fr section { padding: 44px 0; }
@@ -393,6 +398,7 @@
             <div><span>Om året</span><b id="o-aar">109.260 kr.</b></div>
           </div>
           <p class="calc-note">Et skøn. Regn hellere forsigtigt med 3-5 % flere bookinger. Det rigtige tal ser du i rapporten hver måned, målt mod de kunder, der ikke får beskeder.</p>
+          <a href="#priser" class="btn-primary calc-cta" id="calcCta" hidden>Se prisen for <span id="o-cta">Mellem</span></a>
         </div>
       </div>
     </div>
@@ -553,9 +559,11 @@
   (function () {
     var s = document.getElementById('kpSticky'), hero = document.querySelector('.fr-hero'), k = document.getElementById('kontakt');
     var heroUd = false, kontaktInde = false;
-    function upd() { var on = heroUd && !kontaktInde; s.classList.toggle('on', on); s.setAttribute('aria-hidden', String(!on)); s.tabIndex = on ? 0 : -1; }
+    function upd() { var on = heroUd && !kontaktInde && !calcInde; s.classList.toggle('on', on); s.setAttribute('aria-hidden', String(!on)); s.tabIndex = on ? 0 : -1; }
     new IntersectionObserver(function (e) { heroUd = !e[0].isIntersecting; upd(); }).observe(hero);
+    var calcInde = false;
     new IntersectionObserver(function (e) { kontaktInde = e[0].isIntersecting; upd(); }).observe(k);
+    new IntersectionObserver(function (e) { calcInde = e[0].isIntersecting; upd(); }).observe(document.querySelector('.calc-out'));
   })();
 
   /* Beregneren */
@@ -574,6 +582,7 @@
       $('o-ekstra').textContent = fmt(ekstra);
       $('o-oms').textContent = fmt(oms) + ' kr.';
       $('o-pakke').textContent = pk[0];
+      $('o-cta').textContent = pk[0] + ', ' + fmt(pk[1]) + ' kr./md.';
       // Marker den størrelse i priserne, der passer til slideren
       document.querySelectorAll('.plans .plan').forEach(function (card) {
         var on = card.querySelector('.plan-name').textContent === pk[0];
@@ -586,6 +595,20 @@
       $('o-aar').textContent = fmt(net * 12) + ' kr.';
     }
     ['c-book', 'c-pris', 'c-pct'].forEach(function (id) { $(id).addEventListener('input', calc); });
+    // På mobil står priserne under hinanden, så knappen scroller direkte til den markerede størrelse
+    $('calcCta').addEventListener('click', function (e) {
+      if (window.innerWidth > 900) return;
+      var card = document.querySelector('.plans .plan.pop'); if (!card) return;
+      e.preventDefault();
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    // Når slideren er flyttet første gang, popper en knap op, der fører til priserne
+    ['c-book', 'c-pris', 'c-pct'].forEach(function (id) {
+      $(id).addEventListener('input', function () {
+        var c = $('calcCta'); if (!c.hidden) return;
+        c.hidden = false; c.classList.add('pop');
+      });
+    });
     calc();
   })();
 
