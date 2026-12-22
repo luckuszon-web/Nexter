@@ -14,7 +14,7 @@
   <meta property="og:locale" content="da_DK" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preload" href="fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=20261226" />
+  <link rel="stylesheet" href="style.css?v=20261230" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -134,33 +134,8 @@
     .calc-lines b { font-variant-numeric: tabular-nums; }
     .calc-out .calc-note { margin-top: 16px; font-size: 12.5px; line-height: 1.5; }
 
-    /* Kontaktformular */
     #kontakt, #pakker, #beregner { scroll-margin-top: 90px; }
-    .fr-contact { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: start; }
-    .fr-contact-points { list-style: none; margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
-    .fr-contact-points li { position: relative; padding-left: 26px; font-size: 15px; }
-    .fr-contact-points li::before { content: ''; position: absolute; left: 2px; top: 5px; width: 12px; height: 7px; border-left: 2px solid var(--accent2); border-bottom: 2px solid var(--accent2); transform: rotate(-45deg); }
-    .fr-form, .fr-thanks { background: #fff; border: 1px solid var(--border); border-radius: 24px; padding: 32px; box-shadow: 0 30px 60px -30px rgba(30,64,175,0.18); }
-    .fr-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .fr-field { margin-bottom: 14px; }
-    .fr-field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-    .fr-field input, .fr-field select, .fr-field textarea { width: 100%; font: inherit; font-size: 16px; color: var(--text); background: var(--bg); border: 1.5px solid transparent; border-radius: 12px; padding: 13px 14px; outline: none; transition: border-color .2s, box-shadow .2s; }
-    .fr-field textarea { resize: vertical; min-height: 84px; }
-    .fr-field input:focus, .fr-field select:focus, .fr-field textarea:focus { border-color: var(--accent2); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); background: #fff; }
-    .fr-field .bad { border-color: #d92d20; }
-    .fr-form button { border: none; cursor: pointer; font: inherit; font-weight: 600; font-size: 15px; width: 100%; margin-top: 4px; }
-    .fr-form button[disabled] { opacity: .6; cursor: progress; }
-    .fr-err { color: #b42318; font-size: 14px; margin-bottom: 10px; }
-    .fr-form-note { margin-top: 12px; font-size: 13px; color: var(--muted); }
-    .fr-form-note a, .fr-thanks a { color: var(--accent2); }
-    .fr-thanks h3 { font-family: var(--font-head); font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
-    .fr-thanks p { margin-top: 8px; color: var(--muted); line-height: 1.6; }
-    .fr-pulse { animation: frPulse 1.2s ease 1; }
-    @keyframes frPulse { 0%,100% { box-shadow: 0 30px 60px -30px rgba(30,64,175,0.18); } 40% { box-shadow: 0 0 0 6px rgba(37,99,235,0.25); } }
     @media (max-width: 900px) {
-      .fr-contact, .fr-row { grid-template-columns: 1fr; gap: 0; }
-      .fr-contact { gap: 28px; }
-      .fr-form, .fr-thanks { padding: 22px 18px; }
       .fr .wrap { padding-left: 20px; padding-right: 20px; }
       .fr section { padding: 44px 0; }
       .fr-hero { padding: 108px 0 32px !important; }
@@ -345,36 +320,36 @@
   </section>
 
   <section class="cta" id="kontakt" aria-labelledby="cta-title">
-    <div class="wrap fr-contact">
+    <div class="wrap cf-wrap">
       <div>
         <h2 class="cta-title" id="cta-title">Klar til flere genbookinger?</h2>
         <p class="fr-sub">Udfyld formularen, så ringer vi dig op inden for én hverdag. Vi tager en kort snak om din salon og dit bookingsystem, og så sætter vi det op for dig.</p>
-        <ul class="fr-contact-points">
+        <ul class="cf-points">
           <li>Uforpligtende snak på 15 minutter</li>
           <li>Du beholder dit bookingsystem</li>
           <li>Kørende flows på 5 dage</li>
         </ul>
       </div>
-      <form class="fr-form" id="frForm" novalidate>
-        <div class="fr-field"><label for="f-navn">Dit navn</label><input id="f-navn" name="navn" autocomplete="name" required /></div>
-        <div class="fr-field"><label for="f-salon">Salonens navn</label><input id="f-salon" name="salon" autocomplete="organization" /></div>
-        <div class="fr-row">
-          <div class="fr-field"><label for="f-tlf">Telefon</label><input id="f-tlf" name="telefon" type="tel" autocomplete="tel" required /></div>
-          <div class="fr-field"><label for="f-mail">E-mail (valgfri)</label><input id="f-mail" name="email" type="email" autocomplete="email" /></div>
+      <form class="cf-form" id="frForm" novalidate>
+        <div class="cf-field"><label for="f-navn">Dit navn</label><input id="f-navn" name="navn" autocomplete="name" required /></div>
+        <div class="cf-field"><label for="f-salon">Salonens navn</label><input id="f-salon" name="salon" autocomplete="organization" /></div>
+        <div class="cf-row">
+          <div class="cf-field"><label for="f-tlf">Telefon</label><input id="f-tlf" name="telefon" type="tel" autocomplete="tel" required /></div>
+          <div class="cf-field"><label for="f-mail">E-mail (valgfri)</label><input id="f-mail" name="email" type="email" autocomplete="email" /></div>
         </div>
-        <div class="fr-row">
-          <div class="fr-field"><label for="f-pakke">Pakke</label>
+        <div class="cf-row">
+          <div class="cf-field"><label for="f-pakke">Pakke</label>
             <select id="f-pakke" name="pakke"><option value="Ved ikke endnu">Ved ikke endnu</option><option>Start</option><option>Vækst</option><option>Fuld</option></select></div>
-          <div class="fr-field"><label for="f-system">Bookingsystem</label>
+          <div class="cf-field"><label for="f-system">Bookingsystem</label>
             <select id="f-system" name="bookingsystem"><option value="Ved ikke">Ved ikke</option><option>Planway</option><option>Fresha</option><option>Salonized</option><option>Booksy</option><option>Phorest</option><option>Andet</option></select></div>
         </div>
-        <div class="fr-field"><label for="f-besked">Besked (valgfri)</label><textarea id="f-besked" name="besked" rows="3"></textarea></div>
+        <div class="cf-field"><label for="f-besked">Besked (valgfri)</label><textarea id="f-besked" name="besked" rows="3"></textarea></div>
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true" />
-        <p class="fr-err" id="frErr" role="alert" hidden></p>
+        <p class="cf-err" id="frErr" role="alert" hidden></p>
         <button type="submit" class="btn-primary" id="frSend">Ring mig op</button>
-        <p class="fr-form-note">Vi bruger kun dine oplysninger til at kontakte dig. Se <a href="privatlivspolitik.html">privatlivspolitikken</a>.</p>
+        <p class="cf-note">Vi bruger kun dine oplysninger til at kontakte dig. Se <a href="privatlivspolitik.html">privatlivspolitikken</a>.</p>
       </form>
-      <div class="fr-thanks" id="frThanks" hidden tabindex="-1">
+      <div class="cf-thanks" id="frThanks" hidden tabindex="-1">
         <h3>Tak, vi har modtaget din besked</h3>
         <p>Vi ringer dig op inden for én hverdag. Har du travlt, kan du også skrive til <a href="mailto:Kontakt@nexter.dk">Kontakt@nexter.dk</a>.</p>
       </div>
@@ -421,7 +396,7 @@
     document.querySelectorAll('a[data-pakke]').forEach(function (a) {
       a.addEventListener('click', function () {
         pakke.value = a.getAttribute('data-pakke');
-        form.classList.remove('fr-pulse'); void form.offsetWidth; form.classList.add('fr-pulse');
+        form.classList.remove('cf-pulse'); void form.offsetWidth; form.classList.add('cf-pulse');
         setTimeout(function () { document.getElementById('f-navn').focus({ preventScroll: true }); }, 600);
       });
     });
