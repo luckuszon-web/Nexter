@@ -203,7 +203,8 @@
     .guar p { margin-top: 12px; font-size: 16px; line-height: 1.65; color: var(--muted); max-width: 640px; }
 
     /* Beregner */
-    .calc-box { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-top: 36px; }
+    .calc-box { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .calc-box .calc-in { margin-top: 32px; }
     .calc-in label { display: block; font-size: 15px; font-weight: 600; margin-top: 22px; }
     .calc-in label:first-child { margin-top: 0; }
     .calc-row { display: flex; align-items: center; gap: 16px; margin-top: 10px; }
@@ -457,9 +458,10 @@
 
   <section id="beregner" aria-labelledby="calc-title">
     <div class="wrap">
-      <h2 class="s-title" id="calc-title">Hvad går du glip af?</h2>
-      <p class="fr-sub">Skriv dine egne tal, og se hvad nogle få ekstra besøg om måneden er værd, når prisen for Kundepleje er trukket fra.</p>
       <div class="calc-box">
+        <div>
+        <h2 class="s-title" id="calc-title">Hvad går du glip af?</h2>
+        <p class="fr-sub">Skriv dine egne tal, og se hvad nogle få ekstra besøg om måneden er værd, når prisen for Kundepleje er trukket fra.</p>
         <form class="calc-in" id="calc" onsubmit="return false">
           <label for="c-book">Bookinger om ugen <span class="calc-mo">(ca. <span id="o-book-md">435</span> om måneden)</span></label>
           <div class="calc-row"><input type="range" id="c-book" min="10" max="500" step="5" value="100" /><output for="c-book" id="o-book-in">100</output></div>
@@ -473,6 +475,7 @@
             <button type="button" role="radio" aria-checked="false" data-pct="8">Best case<small>8 %</small></button>
           </div>
         </form>
+        </div>
         <div class="calc-out" aria-live="polite">
           <p>Tilbage til dig om måneden, når Kundepleje er betalt</p>
           <div class="calc-big" id="o-kr">9.105 kr.</div>
