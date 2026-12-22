@@ -207,6 +207,7 @@
     .calc-in label:first-child { margin-top: 0; }
     .calc-row { display: flex; align-items: center; gap: 16px; margin-top: 10px; }
     .calc-row input[type=range] { flex: 1; accent-color: var(--accent2); height: 28px; }
+    .calc-mo { font-weight: 500; color: var(--muted); }
     .calc-row output { min-width: 86px; text-align: right; font-weight: 800; font-size: 17px; font-variant-numeric: tabular-nums; }
     .calc-out { background: #fff; border: 2px solid var(--accent2); border-radius: 28px; padding: 40px; box-shadow: 0 30px 60px -30px rgba(37,99,235,0.3); }
     .calc-out p { font-size: 15px; color: var(--muted); }
@@ -374,7 +375,7 @@
       <p class="fr-sub">Skriv dine egne tal, og se hvad nogle få ekstra besøg om måneden er værd, når prisen for Kundepleje er trukket fra.</p>
       <div class="calc-box">
         <form class="calc-in" id="calc" onsubmit="return false">
-          <label for="c-book">Bookinger om ugen</label>
+          <label for="c-book">Bookinger om ugen <span class="calc-mo">(ca. <span id="o-book-md">435</span> om måneden)</span></label>
           <div class="calc-row"><input type="range" id="c-book" min="10" max="500" step="5" value="100" /><output for="c-book" id="o-book-in">100</output></div>
           <label for="c-pris">Gennemsnitlig pris pr. besøg</label>
           <div class="calc-row"><input type="range" id="c-pris" min="200" max="1500" step="25" value="450" /><output for="c-pris" id="o-pris">450 kr.</output></div>
@@ -566,6 +567,7 @@
       var pk = uge < 75 ? ['Lille', 495] : uge <= 200 ? ['Mellem', 795] : ['Stor', 1195];
       var net = oms - pk[1];
       $('o-book-in').textContent = fmt(uge);
+      $('o-book-md').textContent = fmt(Math.round(b / 5) * 5);
       $('o-pris').textContent = fmt(p) + ' kr.';
       $('o-pct').textContent = Math.round(pct * 100) + ' %';
       $('o-ekstra').textContent = fmt(ekstra);
