@@ -174,6 +174,7 @@
     /* Pakker */
     .plans { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 40px; align-items: stretch; }
     .plan { background: #fff; border: 1px solid var(--border); border-radius: 24px; padding: 30px 28px; display: flex; flex-direction: column; }
+    .plan { transition: border-color .3s, box-shadow .3s; }
     .plan.pop { border: 2px solid var(--accent2); box-shadow: 0 30px 60px -30px rgba(37,99,235,0.35); }
     .plan-name { font-family: var(--font-head); font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
     .plan-pop { font-size: 13px; font-weight: 700; color: var(--accent2); margin-top: 4px; min-height: 18px; }
@@ -573,6 +574,13 @@
       $('o-ekstra').textContent = fmt(ekstra);
       $('o-oms').textContent = fmt(oms) + ' kr.';
       $('o-pakke').textContent = pk[0];
+      // Marker den størrelse i priserne, der passer til slideren
+      document.querySelectorAll('.plans .plan').forEach(function (card) {
+        var on = card.querySelector('.plan-name').textContent === pk[0];
+        card.classList.toggle('pop', on);
+        var btn = card.querySelector('a[data-bestil]');
+        btn.classList.toggle('btn-primary', on); btn.classList.toggle('btn-secondary', !on);
+      });
       $('o-pakkepris').textContent = '- ' + fmt(pk[1]) + ' kr.';
       $('o-kr').textContent = fmt(net) + ' kr.';
       $('o-aar').textContent = fmt(net * 12) + ' kr.';
