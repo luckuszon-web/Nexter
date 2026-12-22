@@ -213,7 +213,7 @@
     .calc-big { font-family: var(--font-head); font-size: clamp(44px,5vw,68px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 10px 0 18px; font-variant-numeric: tabular-nums; color: var(--accent2); }
     .calc-lines { border-top: 1px solid var(--border); padding-top: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
     .calc-lines div { display: flex; justify-content: space-between; gap: 12px; }
-    .calc-lines b { font-variant-numeric: tabular-nums; }
+    .calc-lines b { font-variant-numeric: tabular-nums; white-space: nowrap; }
     .calc-out .calc-note { margin-top: 16px; font-size: 12.5px; line-height: 1.5; }
 
     #kontakt, #pakker, #beregner { scroll-margin-top: 90px; }
@@ -371,25 +371,26 @@
   <section id="beregner" aria-labelledby="calc-title">
     <div class="wrap">
       <h2 class="s-title" id="calc-title">Hvad går du glip af?</h2>
-      <p class="fr-sub">Skriv dine egne tal, og se hvad det er værd at få bare nogle af dine kunder til at komme igen.</p>
+      <p class="fr-sub">Skriv dine egne tal, og se hvad nogle få ekstra besøg om måneden er værd, når prisen for Kundepleje er trukket fra.</p>
       <div class="calc-box">
         <form class="calc-in" id="calc" onsubmit="return false">
-          <label for="c-kunder">Kunder i dit bookingsystem</label>
-          <div class="calc-row"><input type="range" id="c-kunder" min="100" max="3000" step="50" value="800" /><output for="c-kunder" id="o-kunder">800</output></div>
+          <label for="c-book">Bookinger om måneden</label>
+          <div class="calc-row"><input type="range" id="c-book" min="50" max="2000" step="10" value="400" /><output for="c-book" id="o-book-in">400</output></div>
           <label for="c-pris">Gennemsnitlig pris pr. besøg</label>
           <div class="calc-row"><input type="range" id="c-pris" min="200" max="1500" step="25" value="450" /><output for="c-pris" id="o-pris">450 kr.</output></div>
-          <label for="c-andel">Andel, der ikke har booket i 3 måneder</label>
-          <div class="calc-row"><input type="range" id="c-andel" min="10" max="70" step="5" value="35" /><output for="c-andel" id="o-andel">35 %</output></div>
+          <label for="c-pct">Flere bookinger fra beskederne</label>
+          <div class="calc-row"><input type="range" id="c-pct" min="2" max="15" step="1" value="5" /><output for="c-pct" id="o-pct">5 %</output></div>
         </form>
         <div class="calc-out" aria-live="polite">
-          <p>Henter beskederne 10 % af dem tilbage, er det værd</p>
-          <div class="calc-big" id="o-kr">12.600 kr.</div>
+          <p>Tilbage til dig om måneden, når Kundepleje er betalt</p>
+          <div class="calc-big" id="o-kr">8.205 kr.</div>
           <div class="calc-lines">
-            <div><span>Kunder, der ikke er kommet igen</span><b id="o-tabt">280</b></div>
-            <div><span>Ekstra besøg pr. kvartal</span><b id="o-book">28</b></div>
-            <div><span>Om året</span><b id="o-aar">50.400 kr.</b></div>
+            <div><span>Ekstra bookinger om måneden</span><b id="o-ekstra">20</b></div>
+            <div><span>Ekstra omsætning om måneden</span><b id="o-oms">9.000 kr.</b></div>
+            <div><span>Din størrelse: <span id="o-pakke">Mellem</span></span><b id="o-pakkepris">- 795 kr.</b></div>
+            <div><span>Om året</span><b id="o-aar">98.460 kr.</b></div>
           </div>
-          <p class="calc-note">Et forsigtigt skøn, der kun regner med kunder, der vender tilbage. Færre udeblivelser og nye kunder fra anmeldelser kommer oveni.</p>
+          <p class="calc-note">Et skøn. Regn hellere forsigtigt med 3-5 % flere bookinger. Det rigtige tal ser du i rapporten hver måned, målt mod de kunder, der ikke får beskeder.</p>
         </div>
       </div>
     </div>
@@ -560,17 +561,21 @@
     var $ = function (id) { return document.getElementById(id); };
     var fmt = function (n) { return Math.round(n).toLocaleString('da-DK'); };
     function calc() {
-      var k = +$('c-kunder').value, p = +$('c-pris').value, a = +$('c-andel').value / 100;
-      var tabt = k * a, book = Math.round(tabt * 0.1), kr = book * p;
-      $('o-kunder').textContent = fmt(k);
+      var b = +$('c-book').value, p = +$('c-pris').value, pct = +$('c-pct').value / 100;
+      var ekstra = Math.round(b * pct), oms = ekstra * p;
+      var pk = b < 300 ? ['Lille', 495] : b <= 800 ? ['Mellem', 795] : ['Stor', 1195];
+      var net = oms - pk[1];
+      $('o-book-in').textContent = fmt(b);
       $('o-pris').textContent = fmt(p) + ' kr.';
-      $('o-andel').textContent = Math.round(a * 100) + ' %';
-      $('o-tabt').textContent = fmt(tabt);
-      $('o-book').textContent = fmt(book);
-      $('o-kr').textContent = fmt(kr) + ' kr.';
-      $('o-aar').textContent = fmt(kr * 4) + ' kr.';
+      $('o-pct').textContent = Math.round(pct * 100) + ' %';
+      $('o-ekstra').textContent = fmt(ekstra);
+      $('o-oms').textContent = fmt(oms) + ' kr.';
+      $('o-pakke').textContent = pk[0];
+      $('o-pakkepris').textContent = '- ' + fmt(pk[1]) + ' kr.';
+      $('o-kr').textContent = fmt(net) + ' kr.';
+      $('o-aar').textContent = fmt(net * 12) + ' kr.';
     }
-    ['c-kunder', 'c-pris', 'c-andel'].forEach(function (id) { $(id).addEventListener('input', calc); });
+    ['c-book', 'c-pris', 'c-pct'].forEach(function (id) { $(id).addEventListener('input', calc); });
     calc();
   })();
 
