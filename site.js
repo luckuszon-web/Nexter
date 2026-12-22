@@ -12,7 +12,7 @@
     ['Ydelser', home + '#services'],
     ['Integrationer', home + '#integrations'],
     ['Vores arbejde', home + '#portfolio'],
-    ['Kundepleje', 'frisoer']
+    ['Kundepleje', 'kundepleje']
   ];
 
   if (GEO_API) links.push(['GEO-tjek', 'geo-audit.html']);

@@ -13,7 +13,7 @@ De globale regler ligger i `~/.claude/CLAUDE.md` (kilde: `_erfaringer/CLAUDE-glo
 - `hemmelig-afgang/` (adresse `/hemmelig-afgang/`) er gaveproduktet Hemmelig Afgang. Mappen er en kopi fra repoet
   luckuszon-web/gaveskabelon (`tools/til-nexter.sh`). Ret aldrig filerne her: ret i gaveskabelon og kopiér igen.
   Siden har sit eget design og bruger ingen cookies, derfor ingen Cookiebot og ingen `site.js`.
-- `frisoer.html` (adresse `/frisoer`) sælger færdige SMS- og mailflows til frisører med pakkepriser og garanti. Priserne står også i `llms.txt` og i sidens JSON-LD og skal rettes alle tre steder. Forretningsplanen ligger som delt dokument (Claude Docs).
+- `kundepleje.html` (adresse `/kundepleje`, menupunkt "Kundepleje") sælger opsætning og drift af SMS- og mailbeskeder til virksomheder med faste kunder (frisører, barberer, negle, vipper og bryn, hudpleje, massage, personlig træning, hundefrisører, bilværksteder; klinikker kun som note). Pris efter bookinger om måneden, alle beskeder med, garanti efter tjek. Priserne står også i `llms.txt` og i sidens JSON-LD og skal rettes alle tre steder. `frisoer.html` sender kun videre hertil. Forretningsplanen ligger som delt dokument (Claude Docs).
 - Billeder ligger i `img/`. Skærmbilleder til tjek gemmes i `screenshots/`.
 - `llms.txt`, `robots.txt` og `sitemap.xml` skal opdateres, når en side tilføjes eller omdøbes.
 
