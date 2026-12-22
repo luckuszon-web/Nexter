@@ -357,7 +357,7 @@
           <div class="plan-price">495 kr.<span> / md.</span></div>
           <div class="plan-setup">Ingen opstartspris</div>
           <ul><li>Alle relevante beskeder</li><li>Opsætning og drift</li><li>Lovligt sat op</li><li>Resultat hver måned</li></ul>
-          <div class="plan-actions"><a href="#kontakt" data-pakke="Under 300" class="btn-secondary">Book en snak</a><a href="#" data-bestil="Under 300" class="plan-buy" hidden>Bestil nu</a></div>
+          <div class="plan-actions"><a href="#kontakt" data-pakke="Under 300" class="btn-secondary">Book en snak</a><a href="#" data-bestil="Under 300" class="plan-buy">Bestil nu</a></div>
         </div>
         <div class="plan pop">
           <div class="plan-name">Mellem</div>
@@ -366,7 +366,7 @@
           <div class="plan-price">795 kr.<span> / md.</span></div>
           <div class="plan-setup">Ingen opstartspris</div>
           <ul><li>Alle relevante beskeder</li><li>Opsætning og drift</li><li>Lovligt sat op</li><li>Resultat hver måned</li></ul>
-          <div class="plan-actions"><a href="#kontakt" data-pakke="300-800" class="btn-primary">Book en snak</a><a href="#" data-bestil="300-800" class="plan-buy" hidden>Bestil nu</a></div>
+          <div class="plan-actions"><a href="#kontakt" data-pakke="300-800" class="btn-primary">Book en snak</a><a href="#" data-bestil="300-800" class="plan-buy">Bestil nu</a></div>
         </div>
         <div class="plan">
           <div class="plan-name">Stor</div>
@@ -375,7 +375,7 @@
           <div class="plan-price">1.195 kr.<span> / md.</span></div>
           <div class="plan-setup">Ingen opstartspris</div>
           <ul><li>Alle relevante beskeder</li><li>Opsætning og drift</li><li>Lovligt sat op</li><li>Resultat hver måned</li></ul>
-          <div class="plan-actions"><a href="#kontakt" data-pakke="Over 800" class="btn-secondary">Book en snak</a><a href="#" data-bestil="Over 800" class="plan-buy" hidden>Bestil nu</a></div>
+          <div class="plan-actions"><a href="#kontakt" data-pakke="Over 800" class="btn-secondary">Book en snak</a><a href="#" data-bestil="Over 800" class="plan-buy">Bestil nu</a></div>
         </div>
       </div>
       <p class="plans-note">Vi tjekker antallet af bookinger i dit system ved opstarten og låser prisen i 12 måneder, så den ikke svinger. SMS og mail kører på en konto i dit navn, som du betaler direkte til udbyderen. Skal vi sætte en ny platform op, fordi dit system ikke kan det, der skal til, får du opstartsprisen at vide på forhånd.</p>
@@ -571,16 +571,32 @@
     });
   })();
 
-  /* "Bestil nu": betalingslinks fra Stripe pr. størrelse. Tomt link = knappen er skjult. */
+  /* "Bestil nu": betaling i Stripe pr. størrelse.
+     BETALING = live-links. Er de tomme, fører knappen til formularen med en bestilling udfyldt.
+     ?betaltest i adressen bruger testlinkene (sandkassen), så ejeren kan prøve et køb. */
   (function () {
     var BETALING = {
       'Under 300': '',
       '300-800': '',
       'Over 800': ''
     };
+    var TEST = {
+      'Under 300': 'https://buy.stripe.com/test_bJe6oG4TKaCa5Rf6xN7bW05',
+      '300-800': 'https://buy.stripe.com/test_14A9ASfyo4dMenLf4j7bW06',
+      'Over 800': 'https://buy.stripe.com/test_eVq5kCeuk25E4Nb3lB7bW07'
+    };
+    var links = new URLSearchParams(location.search).has('betaltest') ? TEST : BETALING;
+    var besked = document.getElementById('f-besked'), pakke = document.getElementById('f-pakke'), form = document.getElementById('frForm');
     document.querySelectorAll('a[data-bestil]').forEach(function (a) {
-      var url = BETALING[a.getAttribute('data-bestil')];
-      if (url) { a.href = url; a.hidden = false; document.getElementById('bestilNote').hidden = false; }
+      var size = a.getAttribute('data-bestil'), url = links[size];
+      if (url) { a.href = url; document.getElementById('bestilNote').hidden = false; return; }
+      a.href = '#kontakt';
+      a.addEventListener('click', function () {
+        pakke.value = size;
+        if (!/bestille/.test(besked.value)) besked.value = ('Jeg vil gerne bestille Kundepleje (' + size + ' bookinger om måneden). ' + besked.value).trim();
+        form.classList.remove('cf-pulse'); void form.offsetWidth; form.classList.add('cf-pulse');
+        setTimeout(function () { document.getElementById('f-navn').focus({ preventScroll: true }); }, 600);
+      });
     });
   })();
 </script>
