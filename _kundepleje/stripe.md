@@ -1,6 +1,6 @@
 # Kundepleje i Stripe
 
-Bygget i **Nexter sandbox** (testtilstand, `acct_1Ukna5AZL9JNwbp2`). Skal genskabes i live-kontoen med samme opsætning.
+Først bygget i **Nexter sandbox** (testtilstand, `acct_1Ukna5AZL9JNwbp2`). Skal genskabes i live-kontoen med samme opsætning.
 
 ## Opsætning
 - Momsregistrering: Danmark, standard (Stripe Tax). Verificeret: 495 kr. + 25 % = 618,75 kr. (`standard_rated`).
@@ -21,3 +21,14 @@ Bygget i **Nexter sandbox** (testtilstand, `acct_1Ukna5AZL9JNwbp2`). Skal genska
 3. Stripe Dashboard: slå "Adaptive Pricing" fra, så kunderne altid betaler i DKK.
 4. Stripe Dashboard: sæt URL til servicevilkår (nexter.dk/kundepleje-betingelser), hvis betingelserne skal accepteres med et flueben.
 5. Jurist på betingelserne, og sælger (selskab, CVR, adresse) skrevet ind.
+
+## Live (oprettet 22. december 2026)
+Konto `acct_1Um8VQAVSejpVzB5` (LEBK HOLDING ApS, samme som Hemmelig Afgang). Ikke momsregistreret, så linkene lægger ingen moms på
+(ingen automatisk moms, ingen momsregistrering i Stripe). CVR/momsnummer indsamles stadig til fakturaen.
+- Produkt: `prod_VrIf3KLaaDJoty`
+- Lille: `price_1Upa46AVSejpVzB5i7krpt87`, `plink_1Upa46AVSejpVzB5F9V4f6Y5`, https://buy.stripe.com/8x2cN42KQ2UB7ZN1uE7ok01
+- Mellem: `price_1Upa46AVSejpVzB5cNIj5wWd`, `plink_1Upa47AVSejpVzB5LTrFWetV`, https://buy.stripe.com/28E6oG1GM0MtbbZflu7ok02
+- Stor: `price_1Upa47AVSejpVzB53262lj6R`, `plink_1Upa47AVSejpVzB5jbLje7Zy`, https://buy.stripe.com/28E14metycvb2Ftehq7ok03
+
+Linkene står i `BETALING` nederst i `kundepleje.html`. Oprettet med en begrænset live-nøgle gemt som netværkshemmelighed for api.stripe.com.
+Bliver selskabet momsregistreret: opret momsregistrering for DK, og slå automatisk moms til på de tre links.
