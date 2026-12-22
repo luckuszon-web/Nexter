@@ -310,6 +310,40 @@
       .kp-sticky { display: block; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; text-align: center; opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .3s, transform .3s; }
       .kp-sticky.on { opacity: 1; transform: none; pointer-events: auto; }
     }
+    /* Kunderejsen */
+    .kj { list-style: none; display: grid; grid-template-columns: 0.8fr repeat(4, 1fr) 0.8fr; gap: 24px; margin-top: 48px; position: relative; }
+    .kj li { position: relative; padding-top: 34px; display: flex; flex-direction: column; }
+    .kj li:not(:last-child)::after { content: ''; position: absolute; top: 8px; left: 18px; right: -24px; height: 2px; background: var(--accent2); opacity: .55; }
+    .kj-sms { margin-top: auto !important; }
+    .kj-dot { position: absolute; top: 0; left: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--bg, #fbf8f2); border: 3px solid var(--accent2); }
+    .kj-start .kj-dot { background: var(--accent2); }
+    .kj-end .kj-dot { width: 34px; height: 34px; top: -8px; background: var(--accent2); border: none; color: #fff; display: grid; place-items: center; }
+    .kj-end .kj-dot svg { width: 18px; height: 18px; }
+    .kj-when { font-size: 13px; font-weight: 700; color: var(--accent2); }
+    .kj h3 { margin-top: 6px; font-family: var(--font-head); font-size: 18px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; }
+    .kj-what { margin-top: 6px; margin-bottom: 14px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+    .kj-sms { margin-top: 14px; background: #fff; border: 1px solid var(--border); border-radius: 16px 16px 16px 5px; padding: 11px 13px; font-size: 13px; line-height: 1.45; color: var(--text); box-shadow: 0 14px 30px -22px rgba(15,23,42,0.35); }
+    .kj-sms a { color: var(--accent2); font-weight: 700; text-decoration: underline; }
+    .kj-bg { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .kj-bg-title { font-size: 15px; font-weight: 700; color: var(--muted); }
+    .kj-bg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 16px; }
+    .kj-bg h3 { font-family: var(--font-head); font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+    .kj-bg p { margin-top: 6px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+    @media (max-width: 1100px) and (min-width: 901px) {
+      .kj { grid-template-columns: repeat(3, 1fr); row-gap: 40px; }
+      .kj li:nth-child(3n)::after { display: none; }
+    }
+    @media (max-width: 900px) {
+      .kj { grid-template-columns: 1fr; gap: 28px; margin-top: 32px; padding-left: 34px; }
+      .kj li { padding-top: 0; }
+      .kj li:not(:last-child)::after { left: -26px; right: auto; top: 18px; bottom: -28px; width: 2px; height: auto; }
+      .kj-sms { margin-top: 2px !important; }
+      .kj-dot { left: -34px; }
+      .kj-end .kj-dot { left: -42px; top: -6px; }
+      .kj-sms { max-width: 300px; }
+      .kj-bg { margin-top: 40px; }
+      .kj-bg-grid { grid-template-columns: 1fr; gap: 20px; }
+    }
   </style>
 </head>
 <body>
@@ -371,14 +405,46 @@
   <section aria-labelledby="does-title">
     <div class="wrap">
       <h2 class="s-title" id="does-title">Det sker af sig selv</h2>
-      <p class="fr-sub">Alle relevante beskeder er med. Du betaler ikke ekstra for flere, og vi slår kun dem til, der giver mening for din forretning.</p>
-      <div class="kp-does">
-        <div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></div><h3>Glemte kunder kommer tilbage</h3><p>Kunder, der ikke har booket i lang tid, får en personlig besked med et link til at booke igen.</p></div>
-        <div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Kunderne kommer lidt oftere</h3><p>En besked, når det er tid igen efter kundens egen rytme, så der går kortere tid mellem besøgene.</p></div>
-        <div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></svg></div><h3>Kampagner, der fylder kalenderen</h3><p>Stille uge, ny behandling eller sæson? Vi sender en kampagne til de kunder, der passer, og som har sagt ja.</p></div>
-        <div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><h3>Færre tomme tider</h3><p>En påmindelse dagen før, og bliver en tid ledig, får de rigtige kunder besked med det samme.</p></div>
-        <div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></div><h3>Flere anmeldelser</h3><p>Kunder, der har sagt ja, får et link til en anmeldelse lige efter besøget.</p></div>
-        <div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 13h5M10 17h3"/></svg></div><h3>Resultatet hver måned</h3><p>Du får én linje, fx: "Jeres beskeder skaffede 14 bookinger. Det er 12 besøg mere, end I betalte for."</p></div>
+      <p class="fr-sub">Fra kunden går ud ad døren, til kunden er tilbage hos dig. Alle relevante beskeder er med, og vi slår kun dem til, der giver mening for din forretning.</p>
+      <ol class="kj">
+        <li class="kj-start"><span class="kj-dot" aria-hidden="true"></span><p class="kj-when">Besøget</p><h3>Kunden går ud ad døren</h3><p class="kj-what">Herfra klarer beskederne resten.</p></li>
+        <li>
+          <span class="kj-dot" aria-hidden="true"></span>
+          <p class="kj-when">Dagen efter besøget</p>
+          <h3>Flere anmeldelser</h3>
+          <p class="kj-what">Glade kunder får et link, mens oplevelsen er frisk.</p>
+          <p class="kj-sms">Tak for i går, Maja. Har du 30 sekunder til en anmeldelse? <a>Skriv her</a></p>
+        </li>
+        <li>
+          <span class="kj-dot" aria-hidden="true"></span>
+          <p class="kj-when">Når det er tid igen</p>
+          <h3>Kunderne kommer lidt oftere</h3>
+          <p class="kj-what">Beskeden følger kundens egen rytme, så der går kortere tid mellem besøgene.</p>
+          <p class="kj-sms">Hej Maja, nu er det 6 uger siden sidst. Skal vi finde en tid? <a>Book her</a></p>
+        </li>
+        <li>
+          <span class="kj-dot" aria-hidden="true"></span>
+          <p class="kj-when">Ingen booking efter 3 måneder</p>
+          <h3>Glemte kunder kommer tilbage</h3>
+          <p class="kj-what">Kunder, der er gledet væk, får en personlig besked i stedet for at gå tabt.</p>
+          <p class="kj-sms">Hej Maja, det er længe siden. Vi har ledige tider i næste uge. <a>Book her</a></p>
+        </li>
+        <li>
+          <span class="kj-dot" aria-hidden="true"></span>
+          <p class="kj-when">Dagen før tiden</p>
+          <h3>Færre udeblivelser</h3>
+          <p class="kj-what">En påmindelse, så stolen ikke står tom, og afbud kommer i god tid.</p>
+          <p class="kj-sms">Vi glæder os til at se dig i morgen kl. 15.30. Skriv, hvis du bliver forhindret.</p>
+        </li>
+        <li class="kj-end"><span class="kj-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span><p class="kj-when">Tilbage hos dig</p><h3>Og så starter rejsen forfra</h3></li>
+      </ol>
+      <div class="kj-bg">
+        <p class="kj-bg-title">Og hele tiden i baggrunden</p>
+        <div class="kj-bg-grid">
+          <div><h3>Afbud bliver fyldt</h3><p>Bliver en tid ledig, får de rigtige kunder besked med det samme.</p></div>
+          <div><h3>Kampagner, der fylder kalenderen</h3><p>Stille uge eller ny behandling? Vi sender en kampagne til de kunder, der passer, og som har sagt ja.</p></div>
+          <div><h3>Resultatet hver måned</h3><p>Du får én linje, fx: "Jeres beskeder skaffede 14 bookinger. Det er 12 besøg mere, end I betalte for."</p></div>
+        </div>
       </div>
     </div>
   </section>
