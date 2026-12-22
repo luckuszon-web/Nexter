@@ -310,40 +310,51 @@
       .kp-sticky { display: block; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; text-align: center; opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .3s, transform .3s; }
       .kp-sticky.on { opacity: 1; transform: none; pointer-events: auto; }
     }
-    /* Kunderejsen */
-    .kj { list-style: none; display: grid; grid-template-columns: 0.8fr repeat(4, 1fr) 0.8fr; gap: 24px; margin-top: 48px; position: relative; }
-    .kj li { position: relative; padding-top: 34px; display: flex; flex-direction: column; }
-    .kj li:not(:last-child)::after { content: ''; position: absolute; top: 8px; left: 18px; right: -24px; height: 2px; background: var(--accent2); opacity: .55; }
-    .kj-sms { margin-top: auto !important; }
-    .kj-dot { position: absolute; top: 0; left: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--bg, #fbf8f2); border: 3px solid var(--accent2); }
-    .kj-start .kj-dot { background: var(--accent2); }
-    .kj-end .kj-dot { width: 34px; height: 34px; top: -8px; background: var(--accent2); border: none; color: #fff; display: grid; place-items: center; }
-    .kj-end .kj-dot svg { width: 18px; height: 18px; }
+    /* Kunderejsen som uendelighedssløjfe */
+    .kj8 { position: relative; aspect-ratio: 1000 / 440; margin: 64px auto 0; max-width: 1000px; }
+    .kj8 svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .kj8-band { fill: none; stroke: var(--accent2); stroke-width: 34; stroke-linejoin: round; }
+    .kj8-flow { fill: none; stroke: rgba(255,255,255,.7); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.1 18; animation: kj8flow 1.6s linear infinite; }
+    @keyframes kj8flow { to { stroke-dashoffset: -18.1; } }
+    .kj8-loop { position: absolute; transform: translate(-50%, -50%); text-align: center; font-family: var(--font-head); font-size: clamp(13px, 2vw, 24px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--text); pointer-events: none; }
+    .kj8-node { position: absolute; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--accent2); background: #fff; color: var(--accent2); font: 800 15px var(--font-head); cursor: pointer; display: grid; place-items: center; transition: transform .25s, background .25s, color .25s, box-shadow .25s; z-index: 2; }
+    .kj8-node:hover { transform: translate(-50%, -50%) scale(1.1); }
+    .kj8-node.on { background: var(--text); border-color: #fff; color: #fff; transform: translate(-50%, -50%) scale(1.18); box-shadow: 0 0 0 6px rgba(37,99,235,.2); }
+    .kj8-node:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+    .kj8-hub { width: auto; height: 34px; padding: 0 14px; border-radius: 100px; font-size: 13px; }
+    .kj8-lbl { position: absolute; width: 190px; font-family: var(--font-head); font-size: 16px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; color: var(--text); transition: opacity .25s; opacity: .55; pointer-events: none; }
+    .kj8-lbl span { display: block; font-family: var(--font-body); font-size: 12.5px; font-weight: 700; color: var(--accent2); letter-spacing: 0; margin-bottom: 2px; }
+    .kj8-lbl.on { opacity: 1; }
+    .kj8-t { transform: translate(-50%, calc(-100% - 34px)); text-align: center; }
+    .kj8-b { transform: translate(-50%, 34px); text-align: center; }
+    .kj8-r { transform: translate(40px, -50%); }
+    .kj8-l { transform: translate(calc(-100% - 40px), -50%); text-align: right; }
+    .kj8-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; max-width: 820px; margin: 72px auto 0; background: #fff; border: 1px solid var(--border); border-radius: 24px; padding: 28px 32px; min-height: 150px; }
+    .kj8-panel h3 { margin-top: 4px; font-family: var(--font-head); font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .kj8-what { margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--muted); }
     .kj-when { font-size: 13px; font-weight: 700; color: var(--accent2); }
-    .kj h3 { margin-top: 6px; font-family: var(--font-head); font-size: 18px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; }
-    .kj-what { margin-top: 6px; margin-bottom: 14px; font-size: 14px; line-height: 1.55; color: var(--muted); }
-    .kj-sms { margin-top: 14px; background: #fff; border: 1px solid var(--border); border-radius: 16px 16px 16px 5px; padding: 11px 13px; font-size: 13px; line-height: 1.45; color: var(--text); box-shadow: 0 14px 30px -22px rgba(15,23,42,0.35); }
+    .kj-sms { background: var(--bg); border: 1px solid var(--border); border-radius: 18px 18px 18px 5px; padding: 13px 15px; font-size: 14px; line-height: 1.45; color: var(--text); }
+    .kj-sms:empty { display: none; }
     .kj-sms a { color: var(--accent2); font-weight: 700; text-decoration: underline; }
+    .kj8-panel.swap > * { animation: kj8in .35s ease; }
+    @keyframes kj8in { from { opacity: 0; transform: translateY(6px); } }
     .kj-bg { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); }
     .kj-bg-title { font-size: 15px; font-weight: 700; color: var(--muted); }
-    .kj-bg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 16px; }
+    .kj-bg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; margin-top: 16px; max-width: 900px; }
     .kj-bg h3 { font-family: var(--font-head); font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
     .kj-bg p { margin-top: 6px; font-size: 15px; line-height: 1.6; color: var(--muted); }
-    @media (max-width: 1100px) and (min-width: 901px) {
-      .kj { grid-template-columns: repeat(3, 1fr); row-gap: 40px; }
-      .kj li:nth-child(3n)::after { display: none; }
-    }
+    @media (max-width: 1100px) { .kj8 { margin-left: 150px; margin-right: 150px; } .kj8-lbl { width: 150px; font-size: 14px; } }
     @media (max-width: 900px) {
-      .kj { grid-template-columns: 1fr; gap: 28px; margin-top: 32px; padding-left: 34px; }
-      .kj li { padding-top: 0; }
-      .kj li:not(:last-child)::after { left: -26px; right: auto; top: 18px; bottom: -28px; width: 2px; height: auto; }
-      .kj-sms { margin-top: 2px !important; }
-      .kj-dot { left: -34px; }
-      .kj-end .kj-dot { left: -42px; top: -6px; }
-      .kj-sms { max-width: 300px; }
+      .kj8 { margin: 40px -12% 0; }
+      .kj8-lbl { display: none; }
+      .kj8-node { width: 30px; height: 30px; font-size: 12px; border-width: 2px; }
+      .kj8-hub { width: auto; height: 24px; padding: 0 8px; font-size: 10px; border-width: 2px; }
+      .kj8-panel { grid-template-columns: 1fr; gap: 14px; margin-top: 28px; padding: 22px; min-height: 0; }
+      .kj8-panel h3 { font-size: 19px; }
       .kj-bg { margin-top: 40px; }
       .kj-bg-grid { grid-template-columns: 1fr; gap: 20px; }
     }
+    @media (prefers-reduced-motion: reduce) { .kj8-flow, .kj8-panel.swap > * { animation: none; } }
   </style>
 </head>
 <body>
@@ -405,44 +416,36 @@
   <section aria-labelledby="does-title">
     <div class="wrap">
       <h2 class="s-title" id="does-title">Det sker af sig selv</h2>
-      <p class="fr-sub">Fra kunden går ud ad døren, til kunden er tilbage hos dig. Alle relevante beskeder er med, og vi slår kun dem til, der giver mening for din forretning.</p>
-      <ol class="kj">
-        <li class="kj-start"><span class="kj-dot" aria-hidden="true"></span><p class="kj-when">Besøget</p><h3>Kunden går ud ad døren</h3><p class="kj-what">Herfra klarer beskederne resten.</p></li>
-        <li>
-          <span class="kj-dot" aria-hidden="true"></span>
-          <p class="kj-when">Dagen efter besøget</p>
-          <h3>Flere anmeldelser</h3>
-          <p class="kj-what">Glade kunder får et link, mens oplevelsen er frisk.</p>
-          <p class="kj-sms">Tak for i går, Maja. Har du 30 sekunder til en anmeldelse? <a>Skriv her</a></p>
-        </li>
-        <li>
-          <span class="kj-dot" aria-hidden="true"></span>
-          <p class="kj-when">Når det er tid igen</p>
-          <h3>Kunderne kommer lidt oftere</h3>
-          <p class="kj-what">Beskeden følger kundens egen rytme, så der går kortere tid mellem besøgene.</p>
-          <p class="kj-sms">Hej Maja, nu er det 6 uger siden sidst. Skal vi finde en tid? <a>Book her</a></p>
-        </li>
-        <li>
-          <span class="kj-dot" aria-hidden="true"></span>
-          <p class="kj-when">Ingen booking efter 3 måneder</p>
-          <h3>Glemte kunder kommer tilbage</h3>
-          <p class="kj-what">Kunder, der er gledet væk, får en personlig besked i stedet for at gå tabt.</p>
-          <p class="kj-sms">Hej Maja, det er længe siden. Vi har ledige tider i næste uge. <a>Book her</a></p>
-        </li>
-        <li>
-          <span class="kj-dot" aria-hidden="true"></span>
-          <p class="kj-when">Dagen før tiden</p>
-          <h3>Færre udeblivelser</h3>
-          <p class="kj-what">En påmindelse, så stolen ikke står tom, og afbud kommer i god tid.</p>
-          <p class="kj-sms">Vi glæder os til at se dig i morgen kl. 15.30. Skriv, hvis du bliver forhindret.</p>
-        </li>
-        <li class="kj-end"><span class="kj-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span><p class="kj-when">Tilbage hos dig</p><h3>Og så starter rejsen forfra</h3></li>
-      </ol>
+      <p class="fr-sub">Rejsen går i ring: fra en booking til besøget og videre til næste besøg. Alle relevante beskeder er med, og vi slår kun dem til, der giver mening for din forretning.</p>
+      <div class="kj8" id="kj8">
+        <svg viewBox="0 0 1000 440" aria-hidden="true" focusable="false">
+          <path class="kj8-band" d="M500,220 C540,160 600,80 700,80 A140,140 0 0 1 700,360 C600,360 540,280 500,220 C460,160 400,80 300,80 A140,140 0 0 0 300,360 C400,360 460,280 500,220 Z"/>
+          <path class="kj8-flow" d="M500,220 C540,160 600,80 700,80 A140,140 0 0 1 700,360 C600,360 540,280 500,220 C460,160 400,80 300,80 A140,140 0 0 0 300,360 C400,360 460,280 500,220 Z"/>
+        </svg>
+        <div class="kj8-loop" style="left:30%;top:50%">Mellem<br>besøgene</div>
+        <div class="kj8-loop" style="left:70%;top:50%">Efter<br>bookingen</div>
+        <div class="kj8-lbl kj8-t" style="left:70%;top:18.18%" data-i="1" aria-hidden="true"><span>Dagen før tiden</span>Færre udeblivelser</div>
+        <div class="kj8-lbl kj8-r" style="left:84%;top:50.00%" data-i="2" aria-hidden="true"><span>Besøget</span>Kunden er hos dig</div>
+        <div class="kj8-lbl kj8-b" style="left:70%;top:81.82%" data-i="3" aria-hidden="true"><span>Dagen efter besøget</span>Flere anmeldelser</div>
+        <div class="kj8-lbl kj8-t" style="left:30%;top:18.18%" data-i="4" aria-hidden="true"><span>Når det er tid igen</span>Kunderne kommer lidt oftere</div>
+        <div class="kj8-lbl kj8-l" style="left:16%;top:50.00%" data-i="5" aria-hidden="true"><span>Ingen booking efter 3 måneder</span>Glemte kunder kommer tilbage</div>
+        <div class="kj8-lbl kj8-b" style="left:30%;top:81.82%" data-i="6" aria-hidden="true"><span>I en stille uge</span>Kampagner, der fylder kalenderen</div>
+        <button type="button" class="kj8-node kj8-hub" style="left:50%;top:50.00%" data-i="0" aria-label="Kunden booker: Alt starter med en booking">Booket</button>
+        <button type="button" class="kj8-node" style="left:70%;top:18.18%" data-i="1" aria-label="Dagen før tiden: Færre udeblivelser">1</button>
+        <button type="button" class="kj8-node" style="left:84%;top:50.00%" data-i="2" aria-label="Besøget: Kunden er hos dig">2</button>
+        <button type="button" class="kj8-node" style="left:70%;top:81.82%" data-i="3" aria-label="Dagen efter besøget: Flere anmeldelser">3</button>
+        <button type="button" class="kj8-node" style="left:30%;top:18.18%" data-i="4" aria-label="Når det er tid igen: Kunderne kommer lidt oftere">4</button>
+        <button type="button" class="kj8-node" style="left:16%;top:50.00%" data-i="5" aria-label="Ingen booking efter 3 måneder: Glemte kunder kommer tilbage">5</button>
+        <button type="button" class="kj8-node" style="left:30%;top:81.82%" data-i="6" aria-label="I en stille uge: Kampagner, der fylder kalenderen">6</button>
+      </div>
+      <div class="kj8-panel" id="kj8Panel" aria-live="polite">
+        <div><p class="kj-when" id="kj8When">Dagen før tiden</p><h3 id="kj8Title">Færre udeblivelser</h3><p class="kj8-what" id="kj8What">En påmindelse, så stolen ikke står tom, og afbud kommer i god tid.</p></div>
+        <p class="kj-sms" id="kj8Sms">Vi glæder os til at se dig i morgen kl. 15.30. Skriv, hvis du bliver forhindret.</p>
+      </div>
       <div class="kj-bg">
         <p class="kj-bg-title">Og hele tiden i baggrunden</p>
         <div class="kj-bg-grid">
           <div><h3>Afbud bliver fyldt</h3><p>Bliver en tid ledig, får de rigtige kunder besked med det samme.</p></div>
-          <div><h3>Kampagner, der fylder kalenderen</h3><p>Stille uge eller ny behandling? Vi sender en kampagne til de kunder, der passer, og som har sagt ja.</p></div>
           <div><h3>Resultatet hver måned</h3><p>Du får én linje, fx: "Jeres beskeder skaffede 14 bookinger. Det er 12 besøg mere, end I betalte for."</p></div>
         </div>
       </div>
@@ -643,6 +646,33 @@
     var calcInde = false;
     new IntersectionObserver(function (e) { kontaktInde = e[0].isIntersecting; upd(); }).observe(k);
     new IntersectionObserver(function (e) { calcInde = e[0].isIntersecting; upd(); }).observe(document.querySelector('.calc-out'));
+  })();
+
+  /* Kunderejsen: trinene lyser op ét ad gangen, og man kan klikke på dem */
+  (function () {
+    var S = [["Kunden booker", "Alt starter med en booking", "Kunden booker en tid i dit system, som de plejer. Herfra kører beskederne af sig selv.", ""], ["Dagen før tiden", "Færre udeblivelser", "En påmindelse, så stolen ikke står tom, og afbud kommer i god tid.", "Vi glæder os til at se dig i morgen kl. 15.30. Skriv, hvis du bliver forhindret."], ["Besøget", "Kunden er hos dig", "Du passer kunden. Vi passer beskederne, så du ikke skal tænke på dem.", ""], ["Dagen efter besøget", "Flere anmeldelser", "Glade kunder får et link, mens oplevelsen er frisk.", "Tak for i går, Maja. Har du 30 sekunder til en anmeldelse? <a>Skriv her</a>"], ["Når det er tid igen", "Kunderne kommer lidt oftere", "Beskeden følger kundens egen rytme, så der går kortere tid mellem besøgene.", "Hej Maja, nu er det 6 uger siden sidst. Skal vi finde en tid? <a>Book her</a>"], ["Ingen booking efter 3 måneder", "Glemte kunder kommer tilbage", "Kunder, der er gledet væk, får en personlig besked i stedet for at gå tabt.", "Hej Maja, det er længe siden. Vi har ledige tider i næste uge. <a>Book her</a>"], ["I en stille uge", "Kampagner, der fylder kalenderen", "En kampagne til de kunder, der passer, og som har sagt ja.", "Vi har ledige tider tirsdag og onsdag i denne uge. Skal vi finde en til dig? <a>Book her</a>"]];
+    var root = document.getElementById('kj8'), panel = document.getElementById('kj8Panel');
+    var nodes = root.querySelectorAll('.kj8-node'), lbls = root.querySelectorAll('.kj8-lbl');
+    var cur = 1, timer = null, stopped = false;
+    function show(i) {
+      cur = i;
+      nodes.forEach(function (n) { n.classList.toggle('on', +n.dataset.i === i); n.setAttribute('aria-pressed', String(+n.dataset.i === i)); });
+      lbls.forEach(function (l) { l.classList.toggle('on', +l.dataset.i === i); });
+      document.getElementById('kj8When').textContent = S[i][0];
+      document.getElementById('kj8Title').textContent = S[i][1];
+      document.getElementById('kj8What').textContent = S[i][2];
+      document.getElementById('kj8Sms').innerHTML = S[i][3];
+      panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
+    }
+    function next() { show((cur + 1) % S.length); }
+    function stop() { stopped = true; clearInterval(timer); }
+    nodes.forEach(function (n) { n.addEventListener('click', function () { stop(); show(+n.dataset.i); }); });
+    show(1);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    new IntersectionObserver(function (e) {
+      clearInterval(timer);
+      if (e[0].isIntersecting && !stopped) timer = setInterval(next, 3800);
+    }, { threshold: 0.4 }).observe(root);
   })();
 
   /* Beregneren */
