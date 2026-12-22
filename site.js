@@ -33,33 +33,45 @@
       '<a href="beregn-pris.html" class="nav-btn">Beregn pris</a>' +
     '</div>';
 
+  // Footeren er fælles for alle sider. Ret kun her.
+  var footerCols = [
+    ['Ydelser', [
+      ['Webdesign &amp; udvikling', home + '#services'],
+      ['SEO, SEM &amp; GEO', home + '#services'],
+      ['Meta og email marketing', home + '#services'],
+      ['Kundepleje med SMS og mail', 'kundepleje'],
+      ['Vedligehold &amp; support', home + '#services']
+    ]],
+    ['Værktøjer', [
+      ['Beregn din pris', 'beregn-pris.html'],
+      GEO_API ? ['Gratis GEO-tjek', 'geo-audit.html'] : null,
+      ['Playground', 'playground']
+    ]],
+    ['Nexter', [
+      ['Om Nexter', home + '#om-nexter'],
+      ['Vores arbejde', home + '#portfolio'],
+      ['Integrationer', home + '#integrations'],
+      ['Ofte stillede spørgsmål', home + '#faq'],
+      ['Hemmelig Afgang', 'hemmelig-afgang/']
+    ]],
+    ['Kontakt', [
+      ['Kontakt@nexter.dk', 'mailto:Kontakt@nexter.dk'],
+      ['Kontakt os', home + '#kontakt']
+    ]]
+  ];
+
   var footerHTML =
     '<footer>' +
       '<div class="footer-top">' +
         '<div class="footer-brand">' +
           '<a href="./" class="logo">next<span class="logo-dot">er</span></a>' +
-          '<p class="footer-tagline">Dansk webbureau for lokale virksomheder. Skræddersyede hjemmesider, klar til Google og AI-søgning.</p>' +
+          '<p class="footer-tagline">Dansk webbureau for lokale virksomheder. Hjemmesider, der bliver fundet på Google og i AI-søgning, og kunder, der kommer igen.</p>' +
         '</div>' +
-        '<div class="footer-col"><h5>Ydelser</h5>' +
-          '<a href="' + home + '#services">Webdesign &amp; udvikling</a>' +
-          '<a href="' + home + '#services">Meta og email marketing</a>' +
-          '<a href="' + home + '#services">SEO, SEM &amp; GEO</a>' +
-          '<a href="' + home + '#services">Vedligehold &amp; support</a>' +
-        '</div>' +
-        '<div class="footer-col"><h5>Nexter</h5>' +
-          '<a href="' + home + '#om-nexter">Om Nexter</a>' +
-          '<a href="' + home + '#hvorfor-nexter">Hvorfor Nexter</a>' +
-          '<a href="' + home + '#portfolio">Vores arbejde</a>' +
-          '<a href="' + home + '#faq">Ofte stillede spørgsmål</a>' +
-          '<a href="playground">Playground</a>' +
-          '<a href="hemmelig-afgang/">Hemmelig Afgang</a>' +
-        '</div>' +
-        '<div class="footer-col"><h5>Kontakt</h5>' +
-          '<a href="mailto:Kontakt@nexter.dk">Kontakt@nexter.dk</a>' +
-          '<a href="' + home + '#kontakt">Kontakt os</a>' +
-          '<a href="beregn-pris.html">Beregn din pris</a>' +
-          (GEO_API ? '<a href="geo-audit.html">Gratis GEO-tjek</a>' : '') +
-        '</div>' +
+        footerCols.map(function (c) {
+          return '<div class="footer-col"><h5>' + c[0] + '</h5>' +
+            c[1].filter(Boolean).map(function (l) { return '<a href="' + l[1] + '">' + l[0] + '</a>'; }).join('') +
+          '</div>';
+        }).join('') +
       '</div>' +
       '<div class="footer-bottom">' +
         '<span>© ' + new Date().getFullYear() + ' Nexter. Alle rettigheder forbeholdes.</span>' +
