@@ -296,12 +296,12 @@
     .kp-direct a { color: var(--accent2); }
     .kp-sticky { display: none; }
     @media (max-width: 900px) {
-      .phone { width: 240px; height: 470px; border-radius: 40px; padding: 10px; }
+      .phone { width: 250px; height: 500px; border-radius: 40px; padding: 10px; }
+      .sms { justify-content: flex-end; }
       .phone-screen { border-radius: 31px; }
       .phone-top { padding: 22px 14px 10px; }
       .sms { padding: 12px 10px; gap: 8px; }
       .bub { font-size: 12px; padding: 8px 11px; }
-      #sms > :nth-child(5), #sms > :nth-child(6) { display: none; }
       .kp-who { grid-template-columns: 1fr 1fr; gap: 0 18px; }
       .kp-who div { flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 0; }
       .kp-who span { text-align: left; font-size: 13px; }
@@ -381,13 +381,13 @@
           <div class="phone-top"><div class="phone-ava">N</div><div class="phone-name">Studio Nord</div><div class="phone-sub">SMS</div></div>
           <div class="sms" id="sms">
             <div class="sms-time">Tirsdag 10.02</div>
-            <div class="bub in">Hej Maja, nu er det 6 uger siden dit sidste besøg. Skal vi finde en tid? <a>Book her</a></div>
-            <div class="bub out">Ja tak! Torsdag eftermiddag?</div>
+            <div class="bub in">Hej Maja, nu er det 6 uger siden sidst. Skal vi finde en tid? <a>Book her</a></div>
+            <div class="bub out">Ja tak, torsdag eftermiddag?</div>
             <div class="booked">Booket: torsdag kl. 15.30</div>
-            <div class="sms-time">Onsdag 15.30</div>
-            <div class="bub in">Vi glæder os til at se dig i morgen kl. 15.30. Skriv, hvis du bliver forhindret.</div>
-            <div class="sms-time">Fredag 09.10</div>
-            <div class="bub in">Der er blevet en tid ledig i dag kl. 13.00. Vil du have den? <a>Book her</a></div>
+            <div class="sms-time">Tirsdag 16.40</div>
+            <div class="bub in">Der er blevet en tid ledig i morgen kl. 10.00. Vil du rykke frem fra torsdag? Svar JA</div>
+            <div class="bub out">JA</div>
+            <div class="booked">Flyttet: onsdag kl. 10.00</div>
           </div>
         </div>
       </div>
