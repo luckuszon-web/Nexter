@@ -313,13 +313,14 @@
       .kp-sticky.on { opacity: 1; transform: none; pointer-events: auto; }
     }
     /* Kunderejsen som uendelighedssløjfe */
-    .kj8 { position: relative; aspect-ratio: 1000 / 440; margin: 84px auto 0; max-width: 740px; }
+    .kj8-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: center; margin-top: 24px; }
+    .kj8 { position: relative; aspect-ratio: 1000 / 440; margin: 70px 135px 70px 150px; }
     .kj8-mark { position: absolute; width: 40px; height: 40px; border-radius: 50%; background: var(--text); border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(37,99,235,.22); transform: translate(-50%, -50%); z-index: 1; pointer-events: none; }
     .kj8 svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
     .kj8-band { fill: none; stroke: var(--accent2); stroke-width: 34; stroke-linejoin: round; }
     .kj8-flow { fill: none; stroke: rgba(255,255,255,.7); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.1 18; animation: kj8flow 1.6s linear infinite; }
     @keyframes kj8flow { to { stroke-dashoffset: -18.1; } }
-    .kj8-loop { position: absolute; transform: translate(-50%, -50%); text-align: center; font-family: var(--font-head); font-size: clamp(13px, 2vw, 24px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--text); pointer-events: none; }
+    .kj8-loop { position: absolute; transform: translate(-50%, -50%); text-align: center; font-family: var(--font-head); font-size: clamp(13px, 1.35vw, 19px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--text); pointer-events: none; }
     .kj8-node { position: absolute; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--accent2); background: #fff; color: var(--accent2); font: 800 15px var(--font-head); cursor: pointer; display: grid; place-items: center; transition: transform .25s, background .25s, color .25s, box-shadow .25s; z-index: 2; }
     .kj8-node:hover { transform: translate(-50%, -50%) scale(1.1); }
     .kj8-node.on { background: var(--text); border-color: #fff; color: #fff; transform: translate(-50%, -50%) scale(1.15); }
@@ -332,7 +333,7 @@
     .kj8-b { transform: translate(-50%, 34px); text-align: center; }
     .kj8-r { transform: translate(40px, -50%); }
     .kj8-l { transform: translate(calc(-100% - 40px), -50%); text-align: right; }
-    .kj8-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; max-width: 760px; margin: 64px auto 0; background: #fff; border: 1px solid var(--border); border-radius: 24px; padding: 28px 32px; min-height: 150px; }
+    .kj8-panel { display: grid; grid-template-columns: 1fr; gap: 16px; align-content: center; margin: 0; background: #fff; border: 1px solid var(--border); border-radius: 24px; padding: 28px 32px; min-height: 150px; }
     .kj8-panel h3 { margin-top: 4px; font-family: var(--font-head); font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
     .kj8-what { margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--muted); }
     .kj-when { font-size: 13px; font-weight: 700; color: var(--accent2); }
@@ -346,7 +347,12 @@
     .kj-bg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; margin-top: 16px; max-width: 900px; }
     .kj-bg h3 { font-family: var(--font-head); font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
     .kj-bg p { margin-top: 6px; font-size: 15px; line-height: 1.6; color: var(--muted); }
-    @media (max-width: 1100px) { .kj8 { max-width: 600px; } .kj8-lbl { width: 150px; font-size: 14px; } }
+    @media (max-width: 1100px) {
+      .kj8-wrap { display: block; margin-top: 0; }
+      .kj8 { max-width: 600px; margin: 84px auto 0; }
+      .kj8-lbl { width: 150px; font-size: 14px; }
+      .kj8-panel { grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; max-width: 760px; margin: 64px auto 0; }
+    }
     @media (max-width: 900px) {
       .kj8 { margin: 40px -12% 0; }
       .kj8-lbl { display: none; }
@@ -421,6 +427,7 @@
     <div class="wrap">
       <h2 class="s-title" id="does-title">Det sker af sig selv</h2>
       <p class="fr-sub">Rejsen går i ring: fra en booking til besøget og videre til næste besøg. Alle relevante beskeder er med, og vi slår kun dem til, der giver mening for din forretning.</p>
+      <div class="kj8-wrap">
       <div class="kj8" id="kj8">
         <svg viewBox="0 0 1000 440" aria-hidden="true" focusable="false">
           <path class="kj8-band" d="M500,220 C540,160 600,80 700,80 A140,140 0 0 1 700,360 C600,360 540,280 500,220 C460,160 400,80 300,80 A140,140 0 0 0 300,360 C400,360 460,280 500,220 Z"/>
@@ -446,6 +453,7 @@
       <div class="kj8-panel" id="kj8Panel" aria-live="polite">
         <div><p class="kj-when" id="kj8When">Dagen før tiden</p><h3 id="kj8Title">Færre udeblivelser</h3><p class="kj8-what" id="kj8What">En påmindelse, så stolen ikke står tom, og afbud kommer i god tid.</p></div>
         <p class="kj-sms" id="kj8Sms">Vi glæder os til at se dig i morgen kl. 15.30. Skriv, hvis du bliver forhindret.</p>
+      </div>
       </div>
       <div class="kj-bg">
         <p class="kj-bg-title">Og hele tiden i baggrunden</p>
