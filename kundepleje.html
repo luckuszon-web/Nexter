@@ -260,6 +260,41 @@
       .kp-does { gap: 28px; }
       .kp-law { gap: 24px; }
     }
+    /* Gennemgang dec. 2026 */
+    .plans-incl { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 26px; }
+    .plans-incl li, .plans-notes li { position: relative; padding-left: 26px; font-size: 15px; line-height: 1.5; }
+    .plans-incl li::before, .plans-notes li::before { content: ''; position: absolute; left: 2px; top: 5px; width: 12px; height: 7px; border-left: 2px solid var(--accent2); border-bottom: 2px solid var(--accent2); transform: rotate(-45deg); }
+    .plans-notes { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 28px; max-width: 820px; }
+    .plans-notes li { color: var(--muted); }
+    .plans-notes li::before { border-color: var(--muted); width: 6px; height: 6px; border: none; border-radius: 50%; background: var(--muted); transform: none; top: 9px; left: 6px; }
+    .plans-notes li[hidden] { display: none; }
+    .plans-notes a { color: var(--accent2); }
+    .plan-desc { flex: 1; }
+    .plan-actions { margin-top: 26px; }
+    .plan-talk { font-size: 14px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; padding: 4px; }
+    .plan-talk:hover { color: var(--accent2); }
+    .kp-guar-sec { padding-top: 0 !important; }
+    .kp-promise { margin-top: 28px; padding: 20px 22px; background: #fff; border: 1px solid var(--border); border-radius: 18px; max-width: 420px; }
+    .kp-promise b { display: block; font-family: var(--font-head); font-size: 20px; letter-spacing: -0.01em; color: var(--accent2); }
+    .kp-promise span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.55; color: var(--muted); }
+    .kp-direct { margin-top: 18px; font-size: 15px; color: var(--muted); }
+    .kp-direct a { color: var(--accent2); }
+    .kp-sticky { display: none; }
+    @media (max-width: 900px) {
+      .phone { width: 240px; height: 470px; border-radius: 40px; padding: 10px; }
+      .phone-screen { border-radius: 31px; }
+      .phone-top { padding: 22px 14px 10px; }
+      .sms { padding: 12px 10px; gap: 8px; }
+      .bub { font-size: 12px; padding: 8px 11px; }
+      #sms > :nth-child(5), #sms > :nth-child(6) { display: none; }
+      .kp-who { grid-template-columns: 1fr 1fr; gap: 0 18px; }
+      .kp-who div { flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 0; }
+      .kp-who span { text-align: left; font-size: 13px; }
+      .kp-who b { font-size: 16px; }
+      .plans-incl { flex-direction: column; gap: 10px; }
+      .kp-sticky { display: block; position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 50; text-align: center; opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .3s, transform .3s; }
+      .kp-sticky.on { opacity: 1; transform: none; pointer-events: auto; }
+    }
   </style>
 </head>
 <body>
@@ -323,12 +358,39 @@
       <h2 class="s-title" id="does-title">Det sker af sig selv</h2>
       <p class="fr-sub">Alle relevante beskeder er med. Du betaler ikke ekstra for flere, og vi slår kun dem til, der giver mening for din forretning.</p>
       <div class="kp-does">
-        <div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><h3>Færre udeblivelser</h3><p>En påmindelse dagen før, så stolen ikke står tom.</p></div>
-        <div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></div><h3>Kunderne kommer igen</h3><p>En besked, når det er tid igen efter kundens egen rytme, og en, når de har været væk for længe.</p></div>
-        <div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg></div><h3>Afbud bliver fyldt</h3><p>Bliver en tid ledig, får de rigtige kunder besked med det samme.</p></div>
+        <div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></div><h3>Glemte kunder kommer tilbage</h3><p>Kunder, der ikke har booket i lang tid, får en personlig besked med et link til at booke igen.</p></div>
+        <div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Kunderne kommer lidt oftere</h3><p>En besked, når det er tid igen efter kundens egen rytme, så der går kortere tid mellem besøgene.</p></div>
+        <div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></svg></div><h3>Kampagner, der fylder kalenderen</h3><p>Stille uge, ny behandling eller sæson? Vi sender en kampagne til de kunder, der passer, og som har sagt ja.</p></div>
+        <div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><h3>Færre tomme tider</h3><p>En påmindelse dagen før, og bliver en tid ledig, får de rigtige kunder besked med det samme.</p></div>
         <div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></div><h3>Flere anmeldelser</h3><p>Kunder, der har sagt ja, får et link til en anmeldelse lige efter besøget.</p></div>
-        <div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><h3>Mere ud af hver time</h3><p>Fuldt booket? Så fylder vi de stille timer og skubber kunderne mod de behandlinger, du helst vil lave.</p></div>
-        <div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 13h5M10 17h3"/></svg></div><h3>Svar på ti sekunder</h3><p>Hver måned får du én linje, fx: "Jeres beskeder skaffede 14 bookinger. Det er 12 besøg mere, end I betalte for."</p></div>
+        <div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 13h5M10 17h3"/></svg></div><h3>Resultatet hver måned</h3><p>Du får én linje, fx: "Jeres beskeder skaffede 14 bookinger. Det er 12 besøg mere, end I betalte for."</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="beregner" aria-labelledby="calc-title">
+    <div class="wrap">
+      <h2 class="s-title" id="calc-title">Hvad går du glip af?</h2>
+      <p class="fr-sub">Skriv dine egne tal, og se hvad det er værd at få bare nogle af dine kunder til at komme igen.</p>
+      <div class="calc-box">
+        <form class="calc-in" id="calc" onsubmit="return false">
+          <label for="c-kunder">Kunder i dit bookingsystem</label>
+          <div class="calc-row"><input type="range" id="c-kunder" min="100" max="3000" step="50" value="800" /><output for="c-kunder" id="o-kunder">800</output></div>
+          <label for="c-pris">Gennemsnitlig pris pr. besøg</label>
+          <div class="calc-row"><input type="range" id="c-pris" min="200" max="1500" step="25" value="450" /><output for="c-pris" id="o-pris">450 kr.</output></div>
+          <label for="c-andel">Andel, der ikke har booket i 3 måneder</label>
+          <div class="calc-row"><input type="range" id="c-andel" min="10" max="70" step="5" value="35" /><output for="c-andel" id="o-andel">35 %</output></div>
+        </form>
+        <div class="calc-out" aria-live="polite">
+          <p>Henter beskederne 10 % af dem tilbage, er det værd</p>
+          <div class="calc-big" id="o-kr">12.600 kr.</div>
+          <div class="calc-lines">
+            <div><span>Kunder, der ikke er kommet igen</span><b id="o-tabt">280</b></div>
+            <div><span>Ekstra besøg pr. kvartal</span><b id="o-book">28</b></div>
+            <div><span>Om året</span><b id="o-aar">50.400 kr.</b></div>
+          </div>
+          <p class="calc-note">Et forsigtigt skøn, der kun regner med kunder, der vender tilbage. Færre udeblivelser og nye kunder fra anmeldelser kommer oveni.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -338,7 +400,7 @@
       <h2 class="s-title" id="how-title">Vi sætter det op. Du beholder dine systemer.</h2>
       <p class="fr-sub">Du køber ikke et nyt program. Du køber, at der er styr på det.</p>
       <ol class="fr-steps">
-        <li><h3>Et kort tjek</h3><p>Vi ser på dine bookinger, dit bookingsystem og om dine kunder har sagt ja til beskeder. Det afgør pris, garanti og hvilke beskeder der skal køre.</p></li>
+        <li><h3>Et kort tjek</h3><p>Vi ser på dine bookinger, dit bookingsystem og om dine kunder har sagt ja til beskeder. Det afgør prisen, og hvilke beskeder der skal køre.</p></li>
         <li><h3>Vi sætter det hele op</h3><p>Vi bygger videre i dit bookingsystem, skriver beskederne i din tone, tester dem, og du godkender.</p></li>
         <li><h3>Vi passer det bagefter</h3><p>Efter 5 dage kører det af sig selv. Vi holder øje, justerer og sender dig resultatet hver måned.</p></li>
       </ol>
@@ -348,43 +410,42 @@
   <section id="priser" aria-labelledby="plans-title">
     <div class="wrap">
       <h2 class="s-title" id="plans-title">Pris efter din størrelse</h2>
-      <p class="fr-sub">Alle beskeder er med i alle størrelser. Prisen afhænger kun af, hvor mange bookinger du har om måneden. Ingen opstartspris ved 3 måneders binding. Priserne er vejledende, og der lægges ikke moms oveni.</p>
+      <p class="fr-sub">Prisen afhænger kun af, hvor mange bookinger du har om måneden. Priserne er vejledende, og der lægges ikke moms oveni.</p>
+      <ul class="plans-incl">
+        <li>Alle relevante beskeder</li><li>Opsætning og drift</li><li>Lovligt sat op</li><li>Resultatet hver måned</li><li>Ingen opstartspris ved 3 måneders binding</li>
+      </ul>
       <div class="plans">
         <div class="plan">
           <div class="plan-name">Lille</div>
           <div class="plan-size">Under 300 bookinger om måneden</div>
           <p class="plan-desc">Typisk en mindre forretning med 1-2 behandlere.</p>
           <div class="plan-price">495 kr.<span> / md.</span></div>
-          <div class="plan-setup">Ingen opstartspris</div>
-          <ul><li>Alle relevante beskeder</li><li>Opsætning og drift</li><li>Lovligt sat op</li><li>Resultat hver måned</li></ul>
-          <div class="plan-actions"><a href="#kontakt" data-pakke="Under 300" class="btn-secondary">Book en snak</a><a href="#" data-bestil="Under 300" class="plan-buy">Bestil nu</a></div>
+          <div class="plan-actions"><a href="#" data-bestil="Under 300" class="btn-secondary">Bestil nu</a><a href="#kontakt" data-pakke="Under 300" class="plan-talk">eller book en snak først</a></div>
         </div>
         <div class="plan pop">
           <div class="plan-name">Mellem</div>
           <div class="plan-size">300-800 bookinger om måneden</div>
           <p class="plan-desc">Typisk en travl forretning med 3-5 behandlere.</p>
           <div class="plan-price">795 kr.<span> / md.</span></div>
-          <div class="plan-setup">Ingen opstartspris</div>
-          <ul><li>Alle relevante beskeder</li><li>Opsætning og drift</li><li>Lovligt sat op</li><li>Resultat hver måned</li></ul>
-          <div class="plan-actions"><a href="#kontakt" data-pakke="300-800" class="btn-primary">Book en snak</a><a href="#" data-bestil="300-800" class="plan-buy">Bestil nu</a></div>
+          <div class="plan-actions"><a href="#" data-bestil="300-800" class="btn-primary">Bestil nu</a><a href="#kontakt" data-pakke="300-800" class="plan-talk">eller book en snak først</a></div>
         </div>
         <div class="plan">
           <div class="plan-name">Stor</div>
           <div class="plan-size">Over 800 bookinger om måneden</div>
           <p class="plan-desc">Typisk en stor forretning eller flere afdelinger.</p>
           <div class="plan-price">1.195 kr.<span> / md.</span></div>
-          <div class="plan-setup">Ingen opstartspris</div>
-          <ul><li>Alle relevante beskeder</li><li>Opsætning og drift</li><li>Lovligt sat op</li><li>Resultat hver måned</li></ul>
-          <div class="plan-actions"><a href="#kontakt" data-pakke="Over 800" class="btn-secondary">Book en snak</a><a href="#" data-bestil="Over 800" class="plan-buy">Bestil nu</a></div>
+          <div class="plan-actions"><a href="#" data-bestil="Over 800" class="btn-secondary">Bestil nu</a><a href="#kontakt" data-pakke="Over 800" class="plan-talk">eller book en snak først</a></div>
         </div>
       </div>
-      <p class="plans-note">Vi tjekker antallet af bookinger i dit system ved opstarten og låser prisen i 12 måneder, så den ikke svinger. SMS og mail kører på en konto i dit navn, som du betaler direkte til udbyderen. Skal vi sætte en ny platform op, fordi dit system ikke kan det, der skal til, får du opstartsprisen at vide på forhånd.</p>
-      <p class="plans-note" id="bestilNote" hidden>Bestiller du direkte, betaler du første måned med kort, og vi tjekker størrelsen ved opstarten. Passer den ikke, flytter vi dig til den rigtige, før prisen låses. Se <a href="kundepleje-betingelser" style="color:var(--accent2)">betingelserne</a>.</p>
-      <p class="kp-addon"><b>Kampagner skrevet til dig:</b> Vil du have beskeder til jul, sommer, sæsonen eller nye produkter, skriver vi dem til din forretning hver måned. Pris efter aftale.</p>
+      <ul class="plans-notes">
+        <li>Prisen låses i 12 måneder efter et kort tjek af dine bookinger ved opstarten.</li>
+        <li>SMS og mail kører på en konto i dit navn, som du betaler direkte til udbyderen. Skal der en ny platform til, får du prisen at vide på forhånd.</li>
+        <li id="bestilNote" hidden>Bestiller du direkte, betaler du første måned med kort. Passer størrelsen ikke, flytter vi dig, før prisen låses. Se <a href="kundepleje-betingelser">betingelserne</a>.</li>
+      </ul>
     </div>
   </section>
 
-  <section aria-labelledby="guar-title">
+  <section class="kp-guar-sec" aria-labelledby="guar-title">
     <div class="wrap">
       <div class="guar">
         <div class="guar-num">90<small>dage, eller pengene tilbage</small></div>
@@ -420,33 +481,6 @@
     </div>
   </section>
 
-  <section id="beregner" aria-labelledby="calc-title">
-    <div class="wrap">
-      <h2 class="s-title" id="calc-title">Hvad går du glip af?</h2>
-      <p class="fr-sub">Skriv dine egne tal, og se hvad det er værd at få bare nogle af dine kunder til at komme igen.</p>
-      <div class="calc-box">
-        <form class="calc-in" id="calc" onsubmit="return false">
-          <label for="c-kunder">Kunder i dit bookingsystem</label>
-          <div class="calc-row"><input type="range" id="c-kunder" min="100" max="3000" step="50" value="800" /><output for="c-kunder" id="o-kunder">800</output></div>
-          <label for="c-pris">Gennemsnitlig pris pr. besøg</label>
-          <div class="calc-row"><input type="range" id="c-pris" min="200" max="1500" step="25" value="450" /><output for="c-pris" id="o-pris">450 kr.</output></div>
-          <label for="c-andel">Andel, der ikke har booket i 3 måneder</label>
-          <div class="calc-row"><input type="range" id="c-andel" min="10" max="70" step="5" value="35" /><output for="c-andel" id="o-andel">35 %</output></div>
-        </form>
-        <div class="calc-out" aria-live="polite">
-          <p>Henter beskederne 10 % af dem tilbage, er det værd</p>
-          <div class="calc-big" id="o-kr">12.600 kr.</div>
-          <div class="calc-lines">
-            <div><span>Kunder, der ikke er kommet igen</span><b id="o-tabt">280</b></div>
-            <div><span>Ekstra besøg pr. kvartal</span><b id="o-book">28</b></div>
-            <div><span>Om året</span><b id="o-aar">50.400 kr.</b></div>
-          </div>
-          <p class="calc-note">Et forsigtigt skøn, der kun regner med kunder, der vender tilbage. Færre udeblivelser og nye kunder fra anmeldelser kommer oveni.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section id="faq" aria-labelledby="faq-title">
     <div class="wrap">
       <h2 class="s-title" id="faq-title">Ofte stillede spørgsmål</h2>
@@ -472,6 +506,8 @@
           <li>Du beholder dit bookingsystem</li>
           <li>Kørende beskeder på 5 dage</li>
         </ul>
+        <div class="kp-promise"><b>No cure, no pay</b><span>Kan vi ikke vise resultater inden for 90 dage, får du pengene tilbage for de 3 måneder.</span></div>
+        <p class="kp-direct">Vil du hellere skrive? <a href="mailto:Kontakt@nexter.dk">Kontakt@nexter.dk</a></p>
       </div>
       <div>
       <form class="cf-form" id="frForm" novalidate>
@@ -506,7 +542,20 @@
     </div>
   </section>
 </main>
+<a href="#kontakt" class="btn-primary kp-sticky" id="kpSticky" aria-hidden="true" tabindex="-1">Book en uforpligtende snak</a>
 <script>
+  /* Menuknappen fører til formularen på denne side */
+  document.querySelectorAll('.nav-btn').forEach(function (a) { a.href = '#kontakt'; a.textContent = 'Book en snak'; });
+
+  /* Fast knap på mobil: vises efter toppen og skjules ved formularen */
+  (function () {
+    var s = document.getElementById('kpSticky'), hero = document.querySelector('.fr-hero'), k = document.getElementById('kontakt');
+    var heroUd = false, kontaktInde = false;
+    function upd() { var on = heroUd && !kontaktInde; s.classList.toggle('on', on); s.setAttribute('aria-hidden', String(!on)); s.tabIndex = on ? 0 : -1; }
+    new IntersectionObserver(function (e) { heroUd = !e[0].isIntersecting; upd(); }).observe(hero);
+    new IntersectionObserver(function (e) { kontaktInde = e[0].isIntersecting; upd(); }).observe(k);
+  })();
+
   /* Beregneren */
   (function () {
     var $ = function (id) { return document.getElementById(id); };
