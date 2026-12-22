@@ -57,6 +57,7 @@ Se alle svar på forsiden: https://nexter.dk/#faq
 
 - [Forside](https://nexter.dk/): Overblik, fakta, eksempler og FAQ.
 - [Gratis GEO-tjek](https://nexter.dk/geo-audit.html): Gratis værktøj, hvor man indtaster adressen på sin hjemmeside og får en score (0-100) for, hvor klar den er til Google og AI-svar, og hvor hurtig den er, samt konkrete forbedringspunkter.
+- [Flows til frisører](https://nexter.dk/frisoer): Færdige SMS- og mailflows til frisørsaloner (påmindelser, genbooking, anmeldelser). Pakker med 5, 10 eller 15 flows fra 495 kr. om måneden ekskl. moms plus 2.495 kr. i opstart, klar på 5 dage, med garanti for mindst 10 genbookinger på 90 dage ved mindst 400 kunder.
 - [Playground](https://nexter.dk/playground): Interaktive eksempler på effekter, Nexter kan bygge ind i hjemmesider for tømrere, malere, elektrikere, VVS, caféer, frisører og butikker. Vælg branche og prøv selv.
 - [Hemmelig Afgang](https://nexter.dk/hemmelig-afgang/): Nexters digitale gaveindpakning til oplevelsesgaver (149 kr.). En printbar billet og et pas med QR-kode fører til en online check-in med gåder, hvor gaven først afsløres til sidst. Skabeloner: flyrejse, oplevelse og spaophold.
 - [Beregn din pris](https://nexter.dk/beregn-pris.html): Interaktiv beregner baseret på 5 korte spørgsmål.
