@@ -11,7 +11,8 @@
   var links = [
     ['Ydelser', home + '#services'],
     ['Integrationer', home + '#integrations'],
-    ['Vores arbejde', home + '#portfolio']
+    ['Vores arbejde', home + '#portfolio'],
+    ['Frisør-flows', 'frisoer']
   ];
 
   if (GEO_API) links.push(['GEO-tjek', 'geo-audit.html']);
@@ -44,7 +45,6 @@
           '<a href="' + home + '#services">Meta og email marketing</a>' +
           '<a href="' + home + '#services">SEO, SEM &amp; GEO</a>' +
           '<a href="' + home + '#services">Vedligehold &amp; support</a>' +
-          '<a href="frisoer">Flows til frisører</a>' +
         '</div>' +
         '<div class="footer-col"><h5>Nexter</h5>' +
           '<a href="' + home + '#om-nexter">Om Nexter</a>' +
