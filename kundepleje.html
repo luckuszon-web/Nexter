@@ -39,21 +39,21 @@
       "offers": [
         {
           "@type": "Offer",
-          "name": "Lille (under 300 bookinger om måneden)",
+          "name": "Lille (under 75 bookinger om ugen)",
           "price": "495",
           "priceCurrency": "DKK",
           "description": "Vejledende pris pr. måned. Der lægges ikke moms oveni. Ingen opstartspris ved 3 måneders binding."
         },
         {
           "@type": "Offer",
-          "name": "Mellem (300-800 bookinger om måneden)",
+          "name": "Mellem (75-200 bookinger om ugen)",
           "price": "795",
           "priceCurrency": "DKK",
           "description": "Vejledende pris pr. måned. Der lægges ikke moms oveni. Ingen opstartspris ved 3 måneders binding."
         },
         {
           "@type": "Offer",
-          "name": "Stor (over 800 bookinger om måneden)",
+          "name": "Stor (over 200 bookinger om ugen)",
           "price": "1195",
           "priceCurrency": "DKK",
           "description": "Vejledende pris pr. måned. Der lægges ikke moms oveni. Ingen opstartspris ved 3 måneders binding."
@@ -93,7 +93,7 @@
           "name": "Hvad koster det?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Prisen afhænger af, hvor mange bookinger du har om måneden: ca. 495 kr. under 300 bookinger, 795 kr. ved 300-800 og 1.195 kr. over 800. Der lægges ikke moms oveni. Alle beskeder er med. Den endelige pris får du efter et kort tjek."
+            "text": "Prisen afhænger af, hvor mange bookinger du har om ugen: ca. 495 kr. under 75 bookinger, 795 kr. ved 75-200 og 1.195 kr. over 200. Der lægges ikke moms oveni. Alle beskeder er med. Den endelige pris får du efter et kort tjek."
           }
         },
         {
@@ -374,8 +374,8 @@
       <p class="fr-sub">Skriv dine egne tal, og se hvad nogle få ekstra besøg om måneden er værd, når prisen for Kundepleje er trukket fra.</p>
       <div class="calc-box">
         <form class="calc-in" id="calc" onsubmit="return false">
-          <label for="c-book">Bookinger om måneden</label>
-          <div class="calc-row"><input type="range" id="c-book" min="50" max="2000" step="10" value="400" /><output for="c-book" id="o-book-in">400</output></div>
+          <label for="c-book">Bookinger om ugen</label>
+          <div class="calc-row"><input type="range" id="c-book" min="10" max="500" step="5" value="100" /><output for="c-book" id="o-book-in">100</output></div>
           <label for="c-pris">Gennemsnitlig pris pr. besøg</label>
           <div class="calc-row"><input type="range" id="c-pris" min="200" max="1500" step="25" value="450" /><output for="c-pris" id="o-pris">450 kr.</output></div>
           <label for="c-pct">Flere bookinger fra beskederne</label>
@@ -383,12 +383,12 @@
         </form>
         <div class="calc-out" aria-live="polite">
           <p>Tilbage til dig om måneden, når Kundepleje er betalt</p>
-          <div class="calc-big" id="o-kr">8.205 kr.</div>
+          <div class="calc-big" id="o-kr">9.105 kr.</div>
           <div class="calc-lines">
-            <div><span>Ekstra bookinger om måneden</span><b id="o-ekstra">20</b></div>
-            <div><span>Ekstra omsætning om måneden</span><b id="o-oms">9.000 kr.</b></div>
+            <div><span>Ekstra bookinger om måneden</span><b id="o-ekstra">22</b></div>
+            <div><span>Ekstra omsætning om måneden</span><b id="o-oms">9.900 kr.</b></div>
             <div><span>Din størrelse: <span id="o-pakke">Mellem</span></span><b id="o-pakkepris">- 795 kr.</b></div>
-            <div><span>Om året</span><b id="o-aar">98.460 kr.</b></div>
+            <div><span>Om året</span><b id="o-aar">109.260 kr.</b></div>
           </div>
           <p class="calc-note">Et skøn. Regn hellere forsigtigt med 3-5 % flere bookinger. Det rigtige tal ser du i rapporten hver måned, målt mod de kunder, der ikke får beskeder.</p>
         </div>
@@ -411,31 +411,31 @@
   <section id="priser" aria-labelledby="plans-title">
     <div class="wrap">
       <h2 class="s-title" id="plans-title">Pris efter din størrelse</h2>
-      <p class="fr-sub">Prisen afhænger kun af, hvor mange bookinger du har om måneden. Priserne er vejledende, og der lægges ikke moms oveni.</p>
+      <p class="fr-sub">Prisen afhænger kun af, hvor mange bookinger du har om ugen. Vi regner ud fra et gennemsnit, så en travl uge ikke tæller. Priserne er vejledende, og der lægges ikke moms oveni.</p>
       <ul class="plans-incl">
         <li>Alle relevante beskeder</li><li>Opsætning og drift</li><li>Lovligt sat op</li><li>Resultatet hver måned</li><li>Ingen opstartspris ved 3 måneders binding</li>
       </ul>
       <div class="plans">
         <div class="plan">
           <div class="plan-name">Lille</div>
-          <div class="plan-size">Under 300 bookinger om måneden</div>
+          <div class="plan-size">Under 75 bookinger om ugen</div>
           <p class="plan-desc">Typisk en mindre forretning med 1-2 behandlere.</p>
           <div class="plan-price">495 kr.<span> / md.</span></div>
-          <div class="plan-actions"><a href="#" data-bestil="Under 300" class="btn-secondary">Bestil nu</a><a href="#kontakt" data-pakke="Under 300" class="plan-talk">eller book en snak først</a></div>
+          <div class="plan-actions"><a href="#" data-bestil="Under 75" class="btn-secondary">Bestil nu</a><a href="#kontakt" data-pakke="Under 75" class="plan-talk">eller book en snak først</a></div>
         </div>
         <div class="plan pop">
           <div class="plan-name">Mellem</div>
-          <div class="plan-size">300-800 bookinger om måneden</div>
+          <div class="plan-size">75-200 bookinger om ugen</div>
           <p class="plan-desc">Typisk en travl forretning med 3-5 behandlere.</p>
           <div class="plan-price">795 kr.<span> / md.</span></div>
-          <div class="plan-actions"><a href="#" data-bestil="300-800" class="btn-primary">Bestil nu</a><a href="#kontakt" data-pakke="300-800" class="plan-talk">eller book en snak først</a></div>
+          <div class="plan-actions"><a href="#" data-bestil="75-200" class="btn-primary">Bestil nu</a><a href="#kontakt" data-pakke="75-200" class="plan-talk">eller book en snak først</a></div>
         </div>
         <div class="plan">
           <div class="plan-name">Stor</div>
-          <div class="plan-size">Over 800 bookinger om måneden</div>
+          <div class="plan-size">Over 200 bookinger om ugen</div>
           <p class="plan-desc">Typisk en stor forretning eller flere afdelinger.</p>
           <div class="plan-price">1.195 kr.<span> / md.</span></div>
-          <div class="plan-actions"><a href="#" data-bestil="Over 800" class="btn-secondary">Bestil nu</a><a href="#kontakt" data-pakke="Over 800" class="plan-talk">eller book en snak først</a></div>
+          <div class="plan-actions"><a href="#" data-bestil="Over 200" class="btn-secondary">Bestil nu</a><a href="#kontakt" data-pakke="Over 200" class="plan-talk">eller book en snak først</a></div>
         </div>
       </div>
       <ul class="plans-notes">
@@ -488,7 +488,7 @@
         <details class="qa-item" name="faq"><summary><h3>Skal jeg skifte bookingsystem?</h3><span class="qa-icon" aria-hidden="true"></span></summary><div class="qa-answer"><p>Nej. Vi bygger videre i det bookingsystem, du allerede bruger. Kan systemet ikke det, der skal til, sætter vi en platform op ved siden af. Så kommer der en opstartspris, som du får at vide på forhånd.</p></div></details>
         <details class="qa-item" name="faq"><summary><h3>Mit bookingsystem sender allerede påmindelser. Giver det så mening?</h3><span class="qa-icon" aria-hidden="true"></span></summary><div class="qa-answer"><p>Ja. En påmindelse om en tid, der allerede er booket, er kun en lille del. Det, der skaber flest besøg, er at hente kunderne tilbage, når det er tid igen, fylde afbud og få flere anmeldelser. Det gør de fleste systemer ikke af sig selv.</p></div></details>
         <details class="qa-item" name="faq"><summary><h3>Må jeg sende beskeder til mine kunder?</h3><span class="qa-icon" aria-hidden="true"></span></summary><div class="qa-answer"><p>Påmindelser om en tid, der allerede er booket, må du altid sende. Beskeder om en ny tid og om anmeldelser er markedsføring og kræver, at kunden har sagt ja, eller at reglerne for egne kunder er opfyldt. Det tjekker vi hos dig ved opstarten, så alt er lovligt fra første besked.</p></div></details>
-        <details class="qa-item" name="faq"><summary><h3>Hvad koster det?</h3><span class="qa-icon" aria-hidden="true"></span></summary><div class="qa-answer"><p>Prisen afhænger af, hvor mange bookinger du har om måneden: ca. 495 kr. under 300 bookinger, 795 kr. ved 300-800 og 1.195 kr. over 800. Der lægges ikke moms oveni. Alle beskeder er med. Den endelige pris får du efter et kort tjek.</p></div></details>
+        <details class="qa-item" name="faq"><summary><h3>Hvad koster det?</h3><span class="qa-icon" aria-hidden="true"></span></summary><div class="qa-answer"><p>Prisen afhænger af, hvor mange bookinger du har om ugen: ca. 495 kr. under 75 bookinger, 795 kr. ved 75-200 og 1.195 kr. over 200. Der lægges ikke moms oveni. Alle beskeder er med. Den endelige pris får du efter et kort tjek.</p></div></details>
         <details class="qa-item" name="faq"><summary><h3>Er jeg bundet?</h3><span class="qa-icon" aria-hidden="true"></span></summary><div class="qa-answer"><p>De første 3 måneder er bindende, så beskederne kan nå at vise resultater. Til gengæld er der ingen opstartspris. Derefter kan du opsige fra måned til måned.</p></div></details>
         <details class="qa-item" name="faq"><summary><h3>Hvad betyder no cure, no pay?</h3><span class="qa-icon" aria-hidden="true"></span></summary><div class="qa-answer"><p>Vi kører efter princippet no cure, no pay. Kan vi ikke vise resultater inden for 90 dage, får du pengene tilbage for de 3 måneder.</p></div></details>
         <details class="qa-item" name="faq"><summary><h3>Jeg er fuldt booket. Hvad får jeg ud af det?</h3><span class="qa-icon" aria-hidden="true"></span></summary><div class="qa-answer"><p>Så handler det om at tjene mere på de samme timer: færre udeblivelser, afbud der bliver fyldt med det samme, kunder der vælger de behandlinger, du helst vil lave, og stille timer, der bliver fyldt, så de travle timer går til det dyre.</p></div></details>
@@ -523,8 +523,8 @@
         <div class="cf-row">
           <div class="cf-field"><label for="f-branche">Branche</label>
             <select id="f-branche" name="branche"><option>Frisør</option><option>Barber</option><option>Negle</option><option>Vipper og bryn</option><option>Hudpleje</option><option>Massage</option><option>Personlig træning</option><option>Hundefrisør</option><option>Bilværksted</option><option>Klinik</option><option>Andet</option></select></div>
-          <div class="cf-field"><label for="f-pakke">Bookinger om måneden</label>
-            <select id="f-pakke" name="bookinger_pr_maaned"><option value="Ved ikke">Ved ikke</option><option>Under 300</option><option>300-800</option><option>Over 800</option></select></div>
+          <div class="cf-field"><label for="f-pakke">Bookinger om ugen</label>
+            <select id="f-pakke" name="bookinger_pr_uge"><option value="Ved ikke">Ved ikke</option><option>Under 75</option><option>75-200</option><option>Over 200</option></select></div>
         </div>
         <div class="cf-field"><label for="f-system">Bookingsystem</label>
           <select id="f-system" name="bookingsystem"><option value="Ved ikke">Ved ikke</option><option>Planway</option><option>Fresha</option><option>Salonized</option><option>Booksy</option><option>Phorest</option><option>Andet</option></select></div>
@@ -561,11 +561,11 @@
     var $ = function (id) { return document.getElementById(id); };
     var fmt = function (n) { return Math.round(n).toLocaleString('da-DK'); };
     function calc() {
-      var b = +$('c-book').value, p = +$('c-pris').value, pct = +$('c-pct').value / 100;
+      var uge = +$('c-book').value, b = uge * 52 / 12, p = +$('c-pris').value, pct = +$('c-pct').value / 100;
       var ekstra = Math.round(b * pct), oms = ekstra * p;
-      var pk = b < 300 ? ['Lille', 495] : b <= 800 ? ['Mellem', 795] : ['Stor', 1195];
+      var pk = uge < 75 ? ['Lille', 495] : uge <= 200 ? ['Mellem', 795] : ['Stor', 1195];
       var net = oms - pk[1];
-      $('o-book-in').textContent = fmt(b);
+      $('o-book-in').textContent = fmt(uge);
       $('o-pris').textContent = fmt(p) + ' kr.';
       $('o-pct').textContent = Math.round(pct * 100) + ' %';
       $('o-ekstra').textContent = fmt(ekstra);
@@ -617,7 +617,7 @@
       web.value = url;
       err.hidden = true;
       var btn = document.getElementById('frSend'); btn.disabled = true; btn.textContent = 'Sender …';
-      var data = new FormData(form); data.append('emne', 'Kundepleje: ' + document.getElementById('f-branche').value + ' (' + pakke.value + ' bookinger/md.)'); data.append('side', 'nexter.dk/kundepleje');
+      var data = new FormData(form); data.append('emne', 'Kundepleje: ' + document.getElementById('f-branche').value + ' (' + pakke.value + ' bookinger/uge)'); data.append('side', 'nexter.dk/kundepleje');
       fetch('https://formspree.io/f/mvzwarkq', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
         .then(function (r) { if (!r.ok) throw new Error(); form.hidden = true; var t = document.getElementById('frThanks'); t.hidden = false; t.focus(); })
         .catch(function () { err.textContent = 'Beskeden kunne ikke sendes. Prøv igen, eller skriv til Kontakt@nexter.dk.'; err.hidden = false; btn.disabled = false; btn.textContent = 'Ring mig op'; });
@@ -629,14 +629,14 @@
      ?betaltest i adressen bruger testlinkene (sandkassen), så ejeren kan prøve et køb. */
   (function () {
     var BETALING = {
-      'Under 300': 'https://buy.stripe.com/8x2cN42KQ2UB7ZN1uE7ok01',
-      '300-800': 'https://buy.stripe.com/28E6oG1GM0MtbbZflu7ok02',
-      'Over 800': 'https://buy.stripe.com/28E14metycvb2Ftehq7ok03'
+      'Under 75': 'https://buy.stripe.com/5kQaEWdpucvb1Bpa1a7ok04',
+      '75-200': 'https://buy.stripe.com/7sYcN4dpu8eVeob8X67ok05',
+      'Over 200': 'https://buy.stripe.com/dRm00i99e2UBa7Vgpy7ok06'
     };
     var TEST = {
-      'Under 300': 'https://buy.stripe.com/test_bJe6oG4TKaCa5Rf6xN7bW05',
-      '300-800': 'https://buy.stripe.com/test_14A9ASfyo4dMenLf4j7bW06',
-      'Over 800': 'https://buy.stripe.com/test_eVq5kCeuk25E4Nb3lB7bW07'
+      'Under 75': 'https://buy.stripe.com/test_bJe6oG4TKaCa5Rf6xN7bW05',
+      '75-200': 'https://buy.stripe.com/test_14A9ASfyo4dMenLf4j7bW06',
+      'Over 200': 'https://buy.stripe.com/test_eVq5kCeuk25E4Nb3lB7bW07'
     };
     var links = new URLSearchParams(location.search).has('betaltest') ? TEST : BETALING;
     var besked = document.getElementById('f-besked'), pakke = document.getElementById('f-pakke'), form = document.getElementById('frForm');
@@ -646,7 +646,7 @@
       a.href = '#kontakt';
       a.addEventListener('click', function () {
         pakke.value = size;
-        if (!/bestille/.test(besked.value)) besked.value = ('Jeg vil gerne bestille Kundepleje (' + size + ' bookinger om måneden). ' + besked.value).trim();
+        if (!/bestille/.test(besked.value)) besked.value = ('Jeg vil gerne bestille Kundepleje (' + size + ' bookinger om ugen). ' + besked.value).trim();
         form.classList.remove('cf-pulse'); void form.offsetWidth; form.classList.add('cf-pulse');
         setTimeout(function () { document.getElementById('f-navn').focus({ preventScroll: true }); }, 600);
       });

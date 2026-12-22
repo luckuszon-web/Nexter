@@ -32,3 +32,13 @@ Konto `acct_1Um8VQAVSejpVzB5` (LEBK HOLDING ApS, samme som Hemmelig Afgang). Ikk
 
 Linkene står i `BETALING` nederst i `kundepleje.html`. Oprettet med en begrænset live-nøgle gemt som netværkshemmelighed for api.stripe.com.
 Bliver selskabet momsregistreret: opret momsregistrering for DK, og slå automatisk moms til på de tre links.
+
+## Størrelser om ugen (22. december 2026)
+Størrelserne er skiftet fra bookinger om måneden til om ugen: Lille under 75, Mellem 75-200, Stor over 200.
+- Priserne er de samme (beløb og id'er). Kaldenavne og metadata er rettet i både live og sandkasse.
+- Beskrivelsen på abonnementet kan ikke ændres på et betalingslink, så der er lavet nye live-links:
+  - Lille: `plink_1UpaseAVSejpVzB5FfnlfBjL`, https://buy.stripe.com/5kQaEWdpucvb1Bpa1a7ok04
+  - Mellem: `plink_1UpaseAVSejpVzB5NhgfGEMR`, https://buy.stripe.com/7sYcN4dpu8eVeob8X67ok05
+  - Stor: `plink_1UpaseAVSejpVzB5LH7ZSL1f`, https://buy.stripe.com/dRm00i99e2UBa7Vgpy7ok06
+- De gamle live-links (…ok01, …ok02, …ok03) er deaktiveret.
+- Sandkassens testlinks er beholdt. Deres abonnementsbeskrivelse siger stadig "om måneden", men det ser kun testkøb.
