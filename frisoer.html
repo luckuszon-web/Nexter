@@ -332,7 +332,10 @@
       </div>
       <form class="cf-form" id="frForm" novalidate>
         <div class="cf-field"><label for="f-navn">Dit navn</label><input id="f-navn" name="navn" autocomplete="name" required /></div>
-        <div class="cf-field"><label for="f-salon">Salonens navn</label><input id="f-salon" name="salon" autocomplete="organization" /></div>
+        <div class="cf-row">
+          <div class="cf-field"><label for="f-salon">Salonens navn</label><input id="f-salon" name="salon" autocomplete="organization" /></div>
+          <div class="cf-field"><label for="f-web">Salonens hjemmeside</label><input id="f-web" name="hjemmeside" type="text" inputmode="url" autocomplete="url" placeholder="salonnavn.dk" required /></div>
+        </div>
         <div class="cf-row">
           <div class="cf-field"><label for="f-tlf">Telefon</label><input id="f-tlf" name="telefon" type="tel" autocomplete="tel" required /></div>
           <div class="cf-field"><label for="f-mail">E-mail (valgfri)</label><input id="f-mail" name="email" type="email" autocomplete="email" /></div>
@@ -402,12 +405,17 @@
     });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var navn = document.getElementById('f-navn'), tlf = document.getElementById('f-tlf'), err = document.getElementById('frErr');
-      navn.classList.toggle('bad', !navn.value.trim()); tlf.classList.toggle('bad', !tlf.value.trim());
-      if (!navn.value.trim() || !tlf.value.trim()) {
-        err.textContent = 'Skriv dit navn og telefonnummer, så vi kan ringe dig op.'; err.hidden = false;
-        (navn.value.trim() ? tlf : navn).focus(); return;
+      var navn = document.getElementById('f-navn'), tlf = document.getElementById('f-tlf'), web = document.getElementById('f-web'), err = document.getElementById('frErr');
+      // Hjemmesiden: godtag fx "salonnavn.dk" eller en fuld adresse, så længe der er et domæne med punktum
+      var url = web.value.trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+      var webOk = /^[^\s\/.]+(\.[^\s\/.]+)+(\/\S*)?$/.test(url);
+      var mangler = [!navn.value.trim() && navn, !webOk && web, !tlf.value.trim() && tlf].filter(Boolean);
+      [navn, web, tlf].forEach(function (f) { f.classList.toggle('bad', mangler.indexOf(f) > -1); });
+      if (mangler.length) {
+        err.textContent = !webOk && web.value.trim() ? 'Skriv salonens hjemmeside som fx salonnavn.dk.' : 'Udfyld navn, salonens hjemmeside og telefon, så vi kan ringe dig op.';
+        err.hidden = false; mangler[0].focus(); return;
       }
+      web.value = url;
       err.hidden = true;
       var btn = document.getElementById('frSend'); btn.disabled = true; btn.textContent = 'Sender …';
       var data = new FormData(form); data.append('emne', 'Kundepleje til frisører (' + pakke.value + ')'); data.append('side', 'nexter.dk/frisoer');
