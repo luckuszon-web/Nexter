@@ -18,7 +18,7 @@ Først bygget i **Nexter sandbox** (testtilstand, `acct_1Ukna5AZL9JNwbp2`). Skal
 ## Før live
 1. Genskab ovenstående i live-kontoen (momsregistrering, produkt, priser, links).
 2. Indsæt live-linkene i `BETALING` nederst i `kundepleje.html`. Så vises "Bestil nu".
-3. Stripe Dashboard: slå "Adaptive Pricing" fra, så kunderne altid betaler i DKK.
+3. Adaptive Pricing kan ikke slås fra på betalingslinks. Danske kunder ser kun DKK, og Nexter modtager altid DKK. Besluttet at det er nok (22. december 2026). Skal det være 100 % DKK, skal der bruges Stripe Checkout med en serverfunktion.
 4. Stripe Dashboard: sæt URL til servicevilkår (nexter.dk/kundepleje-betingelser), hvis betingelserne skal accepteres med et flueben.
 5. Jurist på betingelserne, og sælger (selskab, CVR, adresse) skrevet ind.
 
