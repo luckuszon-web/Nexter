@@ -199,6 +199,7 @@
     /* Garanti */
     .guar { display: grid; grid-template-columns: auto 1fr; gap: 48px; align-items: center; background: #fff; border: 1px solid var(--border); border-radius: 28px; padding: 44px 48px; }
     .guar-num { font-family: var(--font-head); font-size: clamp(80px,9vw,128px); font-weight: 800; letter-spacing: -0.05em; line-height: .85; color: var(--accent2); }
+    #guarCount { display: inline-block; min-width: 2ch; font-variant-numeric: tabular-nums; }
     .guar-num small { display: block; font-size: 15px; letter-spacing: 0; font-weight: 600; color: var(--muted); margin-top: 10px; }
     .guar h2 { font-family: var(--font-head); font-size: clamp(26px,3vw,38px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
     .guar p { margin-top: 12px; font-size: 16px; line-height: 1.65; color: var(--muted); max-width: 640px; }
@@ -553,7 +554,7 @@
   <section class="kp-guar-sec" aria-labelledby="guar-title">
     <div class="wrap">
       <div class="guar">
-        <div class="guar-num">90<small>dage, eller pengene tilbage</small></div>
+        <div class="guar-num"><span id="guarCount">90</span><small>dage, eller pengene tilbage</small></div>
         <div>
           <h2 id="guar-title">No cure, no pay</h2>
           <p>Kan vi ikke vise resultater inden for 90 dage, får du pengene tilbage for de 3 måneder. Vi måler ærligt: en lille del af dine kunder får ingen beskeder, så vi kan vise, hvad beskederne selv har skabt.</p>
@@ -719,6 +720,26 @@
       clearInterval(timer);
       if (e[0].isIntersecting && !stopped) timer = setInterval(next, 3800);
     }, { threshold: 0.4 }).observe(root);
+  })();
+
+  /* No cure, no pay: tallet tæller hurtigt op fra 1 til 90, når boksen kommer frem */
+  (function () {
+    var el = document.getElementById('guarCount');
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      io.disconnect();
+      var t0 = null, dur = 1200;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var k = Math.min(1, (ts - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.max(1, Math.round(90 * ease));
+        if (k < 1) requestAnimationFrame(step);
+      }
+      el.textContent = '1';
+      requestAnimationFrame(step);
+    }, { threshold: 0.6 });
+    io.observe(el);
   })();
 
   /* Beregneren */
