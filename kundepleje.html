@@ -422,6 +422,9 @@
       .ml-grid { grid-template-columns: 1fr; gap: 32px; }
       .ml-frame { height: 560px; }
     }
+    .fl-pick { max-width: 520px; margin-top: 24px; grid-template-columns: repeat(2, 1fr); }
+    .fl-card.swap { animation: kj8in .4s ease; }
+    .ml figcaption b { font-weight: 700; }
   </style>
 </head>
 <body>
@@ -525,46 +528,21 @@
   <section class="fl-sec" aria-labelledby="flow-title">
     <div class="wrap">
       <h2 class="s-title" id="flow-title">Sådan kunne et flow se ud</h2>
-      <p class="fr-sub">Et eksempel: Maja har fået klippet og farvet hos Studio Nord. Herfra sørger fire beskeder for, at hun anmelder, køber, kommer igen og ikke glider væk. Booker hun undervejs, stopper flowet og starter forfra efter næste besøg.</p>
+      <p class="fr-sub" id="flSub">Et eksempel: Mads har fået en herreklipning hos Studio Nord. Herfra sørger fire beskeder for, at han anmelder, køber voksen, kommer igen til tiden og ikke glider væk. Booker han undervejs, stopper flowet og starter forfra efter næste besøg.</p>
+      <div class="calc-seg fl-pick" role="radiogroup" aria-label="Vælg behandling">
+        <button type="button" role="radio" aria-checked="true" data-v="herre">Herreklip<small>ny tid efter ca. 4 uger</small></button>
+        <button type="button" role="radio" aria-checked="false" data-v="dame">Dameklip og farve<small>ny tid efter ca. 6 uger</small></button>
+      </div>
       <div class="fl" id="fl">
         <svg class="fl-lines" aria-hidden="true" focusable="false"></svg>
-        <article class="fl-card fl-tl" data-n="1">
-          <p class="fl-meta"><span class="fl-num">1</span>Dagen efter<span class="fl-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>SMS</span></p>
-          <p class="fl-cond">Alle kunder</p>
-          <h3>Anmeldelse</h3>
-          <p class="fl-sms">Tak for i går, Maja. Vil du give os en anmeldelse? Det tager 30 sekunder: <a>Skriv her</a>. Var noget ikke helt i orden, så svar på denne SMS, så tager Sofie sig af det.</p>
-          <p class="fl-val">Flere anmeldelser og bedre synlighed på Google og i AI-søgning. Utilfredse kunder fanges, før det ender på nettet.</p>
-        </article>
-        <article class="fl-card fl-tr" data-n="2">
-          <p class="fl-meta"><span class="fl-num">2</span>Efter 1 uge<span class="fl-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Mail</span></p>
-          <p class="fl-cond">Kun efter farve</p>
-          <h3>Plejetips og produkter</h3>
-          <div class="fl-mail"><p class="fl-subj">Sådan holder din nye farve længere</p><p>Hej Maja. Her er Sofies 3 bedste råd til din farve, og den shampoo, vi brugte hos dig, kan du hente i salonen.</p></div>
-          <a class="fl-open" href="#mails">Se hele mailen</a>
-          <p class="fl-val">Mersalg af produkter og en kunde, der føler sig husket.</p>
-        </article>
+        <article class="fl-card fl-tl" data-n="1"><p class="fl-meta"><span class="fl-num">1</span>Dagen efter<span class="fl-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>SMS</span></p><p class="fl-cond">Alle kunder</p><h3>Anmeldelse</h3><p class="fl-sms">Tak for i går, Mads. Vil du give os en anmeldelse? Det tager 30 sekunder: <a>Skriv her</a>. Var noget ikke helt i orden, så svar på denne SMS, så tager Jonas sig af det.</p><p class="fl-val">Flere anmeldelser og bedre synlighed på Google og i AI-søgning. Utilfredse kunder fanges, før det ender på nettet.</p></article>
+        <article class="fl-card fl-tr" data-n="2"><p class="fl-meta"><span class="fl-num">2</span>Efter 3 dage<span class="fl-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Mail</span></p><p class="fl-cond">Kun efter herreklip</p><h3>Hårvoksen fra i går</h3><div class="fl-mail"><p class="fl-subj">Sådan får du frisuren hver morgen</p><p>Hej Mads. Jonas stylede dit hår med vores matte voks. Her er 3 trin, så du selv kan gøre det, og voksen kan du hente i salonen.</p></div><a class="fl-open" href="#mails">Se hele mailen</a><p class="fl-val">Mersalg af voks og en kunde, der får frisuren til at holde.</p></article>
         <div class="fl-hub">
           <div class="fl-ava"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88"/><path d="M14.47 14.48L20 20"/><path d="M8.12 8.12L12 12"/></svg></div>
-          <p class="fl-name">Maja</p>
-          <p class="fl-what">Klip og farve hos Sofie</p>
-          <p class="fl-when">Besøg i går</p>
-          <p class="fl-stop">Booker hun, stopper flowet</p>
+          <div id="flHub"><p class="fl-name">Mads</p><p class="fl-what">Herreklip hos Jonas</p><p class="fl-when">Besøg i går</p><p class="fl-stop">Booker han, stopper flowet</p></div>
         </div>
-        <article class="fl-card fl-bl" data-n="4">
-          <p class="fl-meta"><span class="fl-num">4</span>Efter 10 uger<span class="fl-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Mail og SMS</span></p>
-          <p class="fl-cond">Hvis hun stadig ikke har booket</p>
-          <h3>Vi har savnet dig</h3>
-          <div class="fl-mail"><p class="fl-subj">Vi har savnet dig, Maja</p><p>Det er længe siden. Vi har ledige tider i næste uge, og Sofie glæder sig til at se dig igen. <a>Find en tid</a></p></div>
-          <a class="fl-open" href="#mails">Se hele mailen</a>
-          <p class="fl-val">Kunder, der var ved at glide væk, vindes tilbage.</p>
-        </article>
-        <article class="fl-card fl-br" data-n="3">
-          <p class="fl-meta"><span class="fl-num">3</span>Efter 6 uger<span class="fl-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>SMS</span></p>
-          <p class="fl-cond">Hvis hun ikke har booket</p>
-          <h3>Tid igen</h3>
-          <p class="fl-sms">Hej Maja, nu er det 6 uger siden sidst. Sofie har en tid torsdag kl. 15.30. Skal vi holde den til dig? Svar JA</p>
-          <p class="fl-val">Kortere tid mellem besøgene, så hun kommer lidt oftere.</p>
-        </article>
+        <article class="fl-card fl-bl" data-n="4"><p class="fl-meta"><span class="fl-num">4</span>Efter 7 uger<span class="fl-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Mail og SMS</span></p><p class="fl-cond">Hvis han stadig ikke har booket</p><h3>Er det ikke ved at være tid?</h3><div class="fl-mail"><p class="fl-subj">Er det ikke ved at være tid, Mads?</p><p>Klipningen har nok mistet formen nu. Jonas har ledige tider i denne uge. <a>Find en tid</a></p></div><a class="fl-open" href="#mails">Se hele mailen</a><p class="fl-val">Kunder, der var ved at glide væk, vindes tilbage.</p></article>
+        <article class="fl-card fl-br" data-n="3"><p class="fl-meta"><span class="fl-num">3</span>Efter 4 uger<span class="fl-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>SMS</span></p><p class="fl-cond">Hvis han ikke har booket</p><h3>Tid til en ny klipning</h3><p class="fl-sms">Hej Mads, nu er det 4 uger siden sidst. Jonas har en tid torsdag kl. 17.00. Skal vi holde den til dig? Svar JA</p><p class="fl-val">Kortere tid mellem klipningerne, så han kommer lidt oftere.</p></article>
       </div>
     </div>
   </section>
@@ -575,12 +553,12 @@
       <p class="fr-sub">Mailene designes i din forretnings stil med dine farver, dine produkter og dine billeder. Her er de to mails fra flowet ovenfor. Scroll ned i dem.</p>
       <div class="ml-grid">
         <figure class="ml">
-          <figcaption><span>2</span>Efter 1 uge · Plejetips og produkter</figcaption>
-          <div class="ml-frame"><iframe src="eksempler/mail-plejetips.html" title="Eksempel: Sådan holder din nye farve længere" loading="lazy" tabindex="-1"></iframe></div>
+          <figcaption><span>2</span><b class="ml-cap">Efter 3 dage · Hårvoksen fra i går</b></figcaption>
+          <div class="ml-frame"><iframe src="eksempler/mail-voks.html" title="Eksempel: Sådan får du frisuren hver morgen" loading="lazy" tabindex="-1"></iframe></div>
         </figure>
         <figure class="ml">
-          <figcaption><span>4</span>Efter 10 uger · Vi har savnet dig</figcaption>
-          <div class="ml-frame"><iframe src="eksempler/mail-savnet.html" title="Eksempel: Vi har savnet dig, Maja" loading="lazy" tabindex="-1"></iframe></div>
+          <figcaption><span>4</span><b class="ml-cap">Efter 7 uger · Er det ikke ved at være tid?</b></figcaption>
+          <div class="ml-frame"><iframe src="eksempler/mail-savnet-herre.html" title="Eksempel: Er det ikke ved at være tid, Mads?" loading="lazy" tabindex="-1"></iframe></div>
         </figure>
       </div>
     </div>
@@ -896,6 +874,29 @@
       });
     }
     fit(); window.addEventListener('resize', fit);
+  })();
+
+  /* Flow-eksemplet: skift mellem herreklip og dameklip, så tider, indhold og mails følger med */
+  (function () {
+    var D = {"herre": {"sub": "Et eksempel: Mads har fået en herreklipning hos Studio Nord. Herfra sørger fire beskeder for, at han anmelder, køber voksen, kommer igen til tiden og ikke glider væk. Booker han undervejs, stopper flowet og starter forfra efter næste besøg.", "hub": "<p class=\"fl-name\">Mads</p><p class=\"fl-what\">Herreklip hos Jonas</p><p class=\"fl-when\">Besøg i går</p><p class=\"fl-stop\">Booker han, stopper flowet</p>", "cards": {"1": "<p class=\"fl-meta\"><span class=\"fl-num\">1</span>Dagen efter<span class=\"fl-ch\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg>SMS</span></p><p class=\"fl-cond\">Alle kunder</p><h3>Anmeldelse</h3><p class=\"fl-sms\">Tak for i går, Mads. Vil du give os en anmeldelse? Det tager 30 sekunder: <a>Skriv her</a>. Var noget ikke helt i orden, så svar på denne SMS, så tager Jonas sig af det.</p><p class=\"fl-val\">Flere anmeldelser og bedre synlighed på Google og i AI-søgning. Utilfredse kunder fanges, før det ender på nettet.</p>", "2": "<p class=\"fl-meta\"><span class=\"fl-num\">2</span>Efter 3 dage<span class=\"fl-ch\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/></svg>Mail</span></p><p class=\"fl-cond\">Kun efter herreklip</p><h3>Hårvoksen fra i går</h3><div class=\"fl-mail\"><p class=\"fl-subj\">Sådan får du frisuren hver morgen</p><p>Hej Mads. Jonas stylede dit hår med vores matte voks. Her er 3 trin, så du selv kan gøre det, og voksen kan du hente i salonen.</p></div><a class=\"fl-open\" href=\"#mails\">Se hele mailen</a><p class=\"fl-val\">Mersalg af voks og en kunde, der får frisuren til at holde.</p>", "3": "<p class=\"fl-meta\"><span class=\"fl-num\">3</span>Efter 4 uger<span class=\"fl-ch\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg>SMS</span></p><p class=\"fl-cond\">Hvis han ikke har booket</p><h3>Tid til en ny klipning</h3><p class=\"fl-sms\">Hej Mads, nu er det 4 uger siden sidst. Jonas har en tid torsdag kl. 17.00. Skal vi holde den til dig? Svar JA</p><p class=\"fl-val\">Kortere tid mellem klipningerne, så han kommer lidt oftere.</p>", "4": "<p class=\"fl-meta\"><span class=\"fl-num\">4</span>Efter 7 uger<span class=\"fl-ch\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/></svg>Mail og SMS</span></p><p class=\"fl-cond\">Hvis han stadig ikke har booket</p><h3>Er det ikke ved at være tid?</h3><div class=\"fl-mail\"><p class=\"fl-subj\">Er det ikke ved at være tid, Mads?</p><p>Klipningen har nok mistet formen nu. Jonas har ledige tider i denne uge. <a>Find en tid</a></p></div><a class=\"fl-open\" href=\"#mails\">Se hele mailen</a><p class=\"fl-val\">Kunder, der var ved at glide væk, vindes tilbage.</p>"}, "mails": [["Efter 3 dage · Hårvoksen fra i går", "eksempler/mail-voks.html", "Eksempel: Sådan får du frisuren hver morgen"], ["Efter 7 uger · Er det ikke ved at være tid?", "eksempler/mail-savnet-herre.html", "Eksempel: Er det ikke ved at være tid, Mads?"]]}, "dame": {"sub": "Et eksempel: Maja har fået klippet og farvet hos Studio Nord. Herfra sørger fire beskeder for, at hun anmelder, køber pleje til farven, kommer igen og ikke glider væk. Booker hun undervejs, stopper flowet og starter forfra efter næste besøg.", "hub": "<p class=\"fl-name\">Maja</p><p class=\"fl-what\">Klip og farve hos Sofie</p><p class=\"fl-when\">Besøg i går</p><p class=\"fl-stop\">Booker hun, stopper flowet</p>", "cards": {"1": "<p class=\"fl-meta\"><span class=\"fl-num\">1</span>Dagen efter<span class=\"fl-ch\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg>SMS</span></p><p class=\"fl-cond\">Alle kunder</p><h3>Anmeldelse</h3><p class=\"fl-sms\">Tak for i går, Maja. Vil du give os en anmeldelse? Det tager 30 sekunder: <a>Skriv her</a>. Var noget ikke helt i orden, så svar på denne SMS, så tager Sofie sig af det.</p><p class=\"fl-val\">Flere anmeldelser og bedre synlighed på Google og i AI-søgning. Utilfredse kunder fanges, før det ender på nettet.</p>", "2": "<p class=\"fl-meta\"><span class=\"fl-num\">2</span>Efter 1 uge<span class=\"fl-ch\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/></svg>Mail</span></p><p class=\"fl-cond\">Kun efter farve</p><h3>Plejetips og produkter</h3><div class=\"fl-mail\"><p class=\"fl-subj\">Sådan holder din nye farve længere</p><p>Hej Maja. Her er Sofies 3 bedste råd til din farve, og den pleje, vi brugte hos dig, kan du hente i salonen.</p></div><a class=\"fl-open\" href=\"#mails\">Se hele mailen</a><p class=\"fl-val\">Mersalg af produkter og en kunde, der føler sig husket.</p>", "3": "<p class=\"fl-meta\"><span class=\"fl-num\">3</span>Efter 6 uger<span class=\"fl-ch\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/></svg>SMS</span></p><p class=\"fl-cond\">Hvis hun ikke har booket</p><h3>Tid igen</h3><p class=\"fl-sms\">Hej Maja, nu er det 6 uger siden sidst. Sofie har en tid torsdag kl. 15.30. Skal vi holde den til dig? Svar JA</p><p class=\"fl-val\">Kortere tid mellem besøgene, så hun kommer lidt oftere.</p>", "4": "<p class=\"fl-meta\"><span class=\"fl-num\">4</span>Efter 10 uger<span class=\"fl-ch\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M3 7l9 6 9-6\"/></svg>Mail og SMS</span></p><p class=\"fl-cond\">Hvis hun stadig ikke har booket</p><h3>Vi har savnet dig</h3><div class=\"fl-mail\"><p class=\"fl-subj\">Vi har savnet dig, Maja</p><p>Det er længe siden. Vi har ledige tider i næste uge, og Sofie glæder sig til at se dig igen. <a>Find en tid</a></p></div><a class=\"fl-open\" href=\"#mails\">Se hele mailen</a><p class=\"fl-val\">Kunder, der var ved at glide væk, vindes tilbage.</p>"}, "mails": [["Efter 1 uge · Plejetips og produkter", "eksempler/mail-plejetips.html", "Eksempel: Sådan holder din nye farve længere"], ["Efter 10 uger · Vi har savnet dig", "eksempler/mail-savnet.html", "Eksempel: Vi har savnet dig, Maja"]]}};
+    var btns = document.querySelectorAll('.fl-pick button'); if (!btns.length) return;
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = D[b.getAttribute('data-v')];
+        btns.forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); });
+        document.getElementById('flSub').textContent = v.sub;
+        document.getElementById('flHub').innerHTML = v.hub;
+        document.querySelectorAll('#fl .fl-card').forEach(function (c) {
+          c.innerHTML = v.cards[c.getAttribute('data-n')];
+          c.classList.remove('swap'); void c.offsetWidth; c.classList.add('swap');
+        });
+        document.querySelectorAll('#mails .ml').forEach(function (f, i) {
+          f.querySelector('.ml-cap').textContent = v.mails[i][0];
+          var ifr = f.querySelector('iframe'); ifr.title = v.mails[i][2]; ifr.src = v.mails[i][1];
+        });
+        window.dispatchEvent(new Event('resize'));
+      });
+    });
   })();
 
   /* Beregneren */
