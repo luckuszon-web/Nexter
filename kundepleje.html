@@ -408,6 +408,16 @@
       .fl-hub { margin: 0 0 8px; }
     }
     @media (prefers-reduced-motion: reduce) { .fl.anim .fl-card { opacity: 1; transform: none; transition: none; } }
+    .fl-open { margin-top: 12px; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; font-weight: 700; color: var(--accent2); background: none; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .fl-open::after { content: '→'; text-decoration: none; }
+    .fl-dlg { margin: auto; width: min(680px, calc(100vw - 24px)); height: min(860px, calc(100vh - 40px)); padding: 0; border: 0; border-radius: 20px; background: #efe6da; box-shadow: 0 40px 100px -20px rgba(15,23,42,.5); overflow: hidden; }
+    .fl-dlg[open] { display: flex; flex-direction: column; }
+    .fl-dlg::backdrop { background: rgba(15,23,42,.55); }
+    .fl-dlg-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 18px; background: #fff; border-bottom: 1px solid var(--border); }
+    .fl-dlg-from { font-size: 13px; color: var(--muted); }
+    .fl-dlg-subj { font-weight: 800; font-size: 16px; }
+    .fl-dlg-x { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: #fff; font-size: 22px; line-height: 1; cursor: pointer; flex: none; }
+    .fl-dlg iframe { flex: 1; width: 100%; border: 0; background: #efe6da; }
   </style>
 </head>
 <body>
@@ -526,6 +536,7 @@
           <p class="fl-cond">Kun efter farve</p>
           <h3>Plejetips og produkter</h3>
           <div class="fl-mail"><p class="fl-subj">Sådan holder din nye farve længere</p><p>Hej Maja. Her er Sofies 3 bedste råd til din farve, og den shampoo, vi brugte hos dig, kan du hente i salonen.</p></div>
+          <button type="button" class="fl-open" data-mail="eksempler/mail-plejetips.html" data-subj="Sådan holder din nye farve længere">Se hele mailen</button>
           <p class="fl-val">Mersalg af produkter og en kunde, der føler sig husket.</p>
         </article>
         <div class="fl-hub">
@@ -540,6 +551,7 @@
           <p class="fl-cond">Hvis hun stadig ikke har booket</p>
           <h3>Vi har savnet dig</h3>
           <div class="fl-mail"><p class="fl-subj">Vi har savnet dig, Maja</p><p>Det er længe siden. Vi har ledige tider i næste uge, og Sofie glæder sig til at se dig igen. <a>Find en tid</a></p></div>
+          <button type="button" class="fl-open" data-mail="eksempler/mail-savnet.html" data-subj="Vi har savnet dig, Maja">Se hele mailen</button>
           <p class="fl-val">Kunder, der var ved at glide væk, vindes tilbage.</p>
         </article>
         <article class="fl-card fl-br" data-n="3">
@@ -551,6 +563,13 @@
         </article>
       </div>
     </div>
+    <dialog class="fl-dlg" id="flDlg" aria-labelledby="flDlgSubj">
+      <div class="fl-dlg-bar">
+        <div><p class="fl-dlg-from">Fra Studio Nord · eksempel</p><p class="fl-dlg-subj" id="flDlgSubj"></p></div>
+        <button type="button" class="fl-dlg-x" aria-label="Luk">&times;</button>
+      </div>
+      <iframe title="Eksempel på mail" loading="lazy"></iframe>
+    </dialog>
   </section>
 
   <section id="beregner" aria-labelledby="calc-title">
@@ -850,6 +869,21 @@
     fl.classList.add('anim');
     var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { fl.classList.add('in'); io.disconnect(); } }, { threshold: 0.2 });
     io.observe(fl);
+  })();
+
+  /* Se hele mailen: åbner eksempelmailen i en forhåndsvisning */
+  (function () {
+    var dlg = document.getElementById('flDlg'); if (!dlg || !dlg.showModal) return;
+    var frame = dlg.querySelector('iframe');
+    document.querySelectorAll('.fl-open').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.getElementById('flDlgSubj').textContent = b.getAttribute('data-subj');
+        frame.src = b.getAttribute('data-mail');
+        dlg.showModal();
+      });
+    });
+    dlg.querySelector('.fl-dlg-x').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   })();
 
   /* Beregneren */
