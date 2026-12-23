@@ -366,6 +366,48 @@
       .kj-bg-grid { grid-template-columns: 1fr; gap: 20px; }
     }
     @media (prefers-reduced-motion: reduce) { .kj8-flow, .kj8-panel.swap > * { animation: none; } }
+    /* Flow-eksempel som mindmap */
+    .fl { position: relative; display: grid; grid-template-columns: 1fr 230px 1fr; grid-template-areas: "tl hub tr" "bl hub br"; gap: 36px 96px; align-items: center; margin-top: 40px; }
+    .fl-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .fl-lines path { fill: none; stroke: var(--accent2); stroke-width: 2; stroke-dasharray: 4 6; opacity: .7; }
+    .fl-lines circle { fill: var(--accent2); }
+    .fl-tl { grid-area: tl; } .fl-tr { grid-area: tr; } .fl-bl { grid-area: bl; } .fl-br { grid-area: br; }
+    .fl-card { position: relative; z-index: 1; background: #fff; border: 1px solid var(--border); border-radius: 22px; padding: 22px 24px; box-shadow: 0 24px 50px -36px rgba(15,23,42,.35); }
+    .fl-meta { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--accent2); }
+    .fl-num { width: 24px; height: 24px; border-radius: 50%; background: var(--accent2); color: #fff; display: grid; place-items: center; font: 800 12px var(--font-head); }
+    .fl-ch { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-weight: 600; }
+    .fl-ch svg { width: 15px; height: 15px; }
+    .fl-cond { margin-top: 12px; font-size: 13px; color: var(--muted); }
+    .fl-card h3 { margin-top: 2px; font-family: var(--font-head); font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+    .fl-sms { margin-top: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 16px 16px 16px 5px; padding: 11px 13px; font-size: 13.5px; line-height: 1.45; }
+    .fl-sms a, .fl-mail a { color: var(--accent2); font-weight: 700; text-decoration: underline; }
+    .fl-mail { margin-top: 12px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 13.5px; line-height: 1.45; }
+    .fl-mail .fl-subj { background: var(--bg); padding: 9px 13px; font-weight: 700; border-bottom: 1px solid var(--border); }
+    .fl-mail p + p { padding: 10px 13px; color: var(--text); }
+    .fl-val { position: relative; margin-top: 14px; padding-left: 24px; font-size: 14px; line-height: 1.5; font-weight: 600; color: var(--text); }
+    .fl-val::before { content: ''; position: absolute; left: 2px; top: 5px; width: 12px; height: 7px; border-left: 2px solid var(--accent2); border-bottom: 2px solid var(--accent2); transform: rotate(-45deg); }
+    .fl-hub { grid-area: hub; position: relative; z-index: 1; text-align: center; background: #fff; border: 2px solid var(--accent2); border-radius: 28px; padding: 28px 20px; box-shadow: 0 30px 60px -30px rgba(37,99,235,.35); }
+    .fl-ava { width: 56px; height: 56px; margin: 0 auto 12px; border-radius: 50%; background: linear-gradient(135deg,#c78b6a,#8f4f3a); color: #fff; display: grid; place-items: center; }
+    .fl-ava svg { width: 26px; height: 26px; }
+    .fl-name { font-family: var(--font-head); font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+    .fl-what { margin-top: 2px; font-size: 14px; color: var(--text); }
+    .fl-when { margin-top: 2px; font-size: 13px; color: var(--muted); }
+    .fl-stop { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 13px; font-weight: 700; color: var(--accent2); }
+    .fl.anim .fl-card { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .6s cubic-bezier(0.16,1,0.3,1); }
+    .fl.anim.in .fl-card { opacity: 1; transform: none; }
+    .fl.anim.in .fl-card[data-n="2"] { transition-delay: .15s; } .fl.anim.in .fl-card[data-n="3"] { transition-delay: .3s; } .fl.anim.in .fl-card[data-n="4"] { transition-delay: .45s; }
+    @media (max-width: 1100px) { .fl { grid-template-columns: 1fr 200px 1fr; gap: 28px 56px; } }
+    @media (max-width: 900px) {
+      .fl { grid-template-columns: 1fr; grid-template-areas: "hub" "tl" "tr" "br" "bl"; gap: 18px; padding-left: 0; }
+      .fl-lines { display: none; }
+      .fl-hub { max-width: 280px; }
+      .fl-card { margin-left: 22px; }
+      .fl-card::before { content: ''; position: absolute; left: -14px; top: -27px; bottom: -19px; border-left: 2px dashed rgba(37,99,235,.55); }
+      .fl-card[data-n="4"]::before { bottom: 50%; }
+      .fl-card::after { content: ''; position: absolute; left: -14px; top: 50%; width: 14px; border-top: 2px dashed rgba(37,99,235,.55); }
+      .fl-hub { margin: 0 0 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .fl.anim .fl-card { opacity: 1; transform: none; transition: none; } }
   </style>
 </head>
 <body>
@@ -462,6 +504,51 @@
           <div><h3>Afbud bliver fyldt</h3><p>Bliver en tid ledig, får de rigtige kunder besked med det samme.</p></div>
           <div><h3>Resultatet hver måned</h3><p>Du får én linje, fx: "Jeres beskeder skaffede 14 bookinger. Det er 12 besøg mere, end I betalte for."</p></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fl-sec" aria-labelledby="flow-title">
+    <div class="wrap">
+      <h2 class="s-title" id="flow-title">Sådan ser et flow ud</h2>
+      <p class="fr-sub">Et eksempel: Maja har fået klippet og farvet hos Studio Nord. Herfra sørger fire beskeder for, at hun anmelder, køber, kommer igen og ikke glider væk. Booker hun undervejs, stopper flowet og starter forfra efter næste besøg.</p>
+      <div class="fl" id="fl">
+        <svg class="fl-lines" aria-hidden="true" focusable="false"></svg>
+        <article class="fl-card fl-tl" data-n="1">
+          <p class="fl-meta"><span class="fl-num">1</span>Dagen efter<span class="fl-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>SMS</span></p>
+          <p class="fl-cond">Alle kunder</p>
+          <h3>Anmeldelse</h3>
+          <p class="fl-sms">Tak for i går, Maja. Vil du give os en anmeldelse? Det tager 30 sekunder: <a>Skriv her</a>. Var noget ikke helt i orden, så svar på denne SMS, så tager Sofie sig af det.</p>
+          <p class="fl-val">Flere anmeldelser og bedre synlighed på Google og i AI-søgning. Utilfredse kunder fanges, før det ender på nettet.</p>
+        </article>
+        <article class="fl-card fl-tr" data-n="2">
+          <p class="fl-meta"><span class="fl-num">2</span>Efter 1 uge<span class="fl-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Mail</span></p>
+          <p class="fl-cond">Kun efter farve</p>
+          <h3>Plejetips og produkter</h3>
+          <div class="fl-mail"><p class="fl-subj">Sådan holder din nye farve længere</p><p>Hej Maja. Her er Sofies 3 bedste råd til din farve, og den shampoo, vi brugte hos dig, kan du hente i salonen.</p></div>
+          <p class="fl-val">Mersalg af produkter og en kunde, der føler sig husket.</p>
+        </article>
+        <div class="fl-hub">
+          <div class="fl-ava"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88"/><path d="M14.47 14.48L20 20"/><path d="M8.12 8.12L12 12"/></svg></div>
+          <p class="fl-name">Maja</p>
+          <p class="fl-what">Klip og farve hos Sofie</p>
+          <p class="fl-when">Besøg i går</p>
+          <p class="fl-stop">Booker hun, stopper flowet</p>
+        </div>
+        <article class="fl-card fl-bl" data-n="4">
+          <p class="fl-meta"><span class="fl-num">4</span>Efter 10 uger<span class="fl-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Mail og SMS</span></p>
+          <p class="fl-cond">Hvis hun stadig ikke har booket</p>
+          <h3>Vi har savnet dig</h3>
+          <div class="fl-mail"><p class="fl-subj">Vi har savnet dig, Maja</p><p>Det er længe siden. Vi har ledige tider i næste uge, og Sofie glæder sig til at se dig igen. <a>Find en tid</a></p></div>
+          <p class="fl-val">Kunder, der var ved at glide væk, vindes tilbage.</p>
+        </article>
+        <article class="fl-card fl-br" data-n="3">
+          <p class="fl-meta"><span class="fl-num">3</span>Efter 6 uger<span class="fl-ch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>SMS</span></p>
+          <p class="fl-cond">Hvis hun ikke har booket</p>
+          <h3>Tid igen</h3>
+          <p class="fl-sms">Hej Maja, nu er det 6 uger siden sidst. Sofie har en tid torsdag kl. 15.30. Skal vi holde den til dig? Svar JA</p>
+          <p class="fl-val">Kortere tid mellem besøgene, så hun kommer lidt oftere.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -740,6 +827,29 @@
       requestAnimationFrame(step);
     }, { threshold: 0.6 });
     io.observe(el);
+  })();
+
+  /* Flow-eksemplet: kurver fra Maja ud til de fire beskeder */
+  (function () {
+    var fl = document.getElementById('fl'); if (!fl) return;
+    var svg = fl.querySelector('.fl-lines'), hub = fl.querySelector('.fl-hub');
+    function draw() {
+      if (window.innerWidth <= 900) { svg.innerHTML = ''; return; }
+      var b = fl.getBoundingClientRect(), hr = hub.getBoundingClientRect(), out = '';
+      fl.querySelectorAll('.fl-card').forEach(function (c) {
+        var r = c.getBoundingClientRect(), left = r.right < hr.left;
+        var x1 = (left ? hr.left : hr.right) - b.left, y1 = hr.top + hr.height * (r.top < hr.top + hr.height / 2 - 20 ? 0.3 : 0.7) - b.top;
+        var x2 = (left ? r.right : r.left) - b.left, y2 = r.top + r.height / 2 - b.top, mx = (x1 + x2) / 2;
+        out += '<path d="M' + x1 + ',' + y1 + ' C' + mx + ',' + y1 + ' ' + mx + ',' + y2 + ' ' + x2 + ',' + y2 + '"/><circle cx="' + x2 + '" cy="' + y2 + '" r="4"/>';
+      });
+      svg.innerHTML = out;
+    }
+    draw(); window.addEventListener('resize', draw);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    fl.classList.add('anim');
+    var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { fl.classList.add('in'); io.disconnect(); } }, { threshold: 0.2 });
+    io.observe(fl);
   })();
 
   /* Beregneren */
