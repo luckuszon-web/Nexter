@@ -42,3 +42,8 @@ Størrelserne er skiftet fra bookinger om måneden til om ugen: Lille under 75, 
   - Stor: `plink_1UpaseAVSejpVzB5LH7ZSL1f`, https://buy.stripe.com/dRm00i99e2UBa7Vgpy7ok06
 - De gamle live-links (…ok01, …ok02, …ok03) er deaktiveret.
 - Sandkassens testlinks er beholdt. Deres abonnementsbeskrivelse siger stadig "om måneden", men det ser kun testkøb.
+
+## Kundeportal (mangler)
+Den begrænsede nøgle har ikke adgang til kundeportalen. Slå den til i Stripe: Indstillinger, Billing, Kundeportal.
+Tillad skift af kort, fakturahistorik og ret af e-mail, adresse og CVR. Slå opsigelse fra (3 måneders binding; opsigelse sker på mail).
+Aktivér login-linket og sæt det ind på takkesiden og i betingelserne.
